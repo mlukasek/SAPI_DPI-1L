@@ -129,6 +129,8 @@ def eff(size=1.27, justify=None, hide=False):
 # ref -> (Manufacturer, MPN, Mouser PN)   (Mouser numbers: see docs/navrh.md, verify in the Mouser cart)
 PARTS = {
     'A1': ('Raspberry Pi', 'SC1634 (Pico 2 WH)', '358-SC1634'),
+    'J3': ('Würth Elektronik', '61304011121 (lámací lišta 1x40)', '710-61304011121'),
+    'J4': ('Würth Elektronik', '61304011121 (lámací lišta 1x40)', '710-61304011121'),
     'J1': ('Tesla', 'TY 517 62 11', ''),
     'J2': ('Molex', '104031-0811', '538-104031-0811'),
     'SW1': ('Omron', 'B3F-3150', '653-B3F-3150'),
@@ -317,8 +319,8 @@ def build():
             '15': 'A3', '16': 'A4', '17': 'A5', '18': 'GND', '19': 'A6', '20': 'A7',
             '21': '~{IOR}', '22': '~{IOW}', '23': 'GND', '24': 'RDY', '25': '~{INT0}', '26': '~{INTA}',
             '27': '~{RES}', '28': 'GND', '29': '~{P_RTL}', '30': '~{RUN}', '31': 'SD_SCK', '32': 'SD_MOSI',
-            '33': 'GND', '34': 'SD_MISO', '35': None, '36': '+3V3', '37': None, '38': 'GND', '39': 'VSYS',
-            '40': None}
+            '33': 'GND', '34': 'SD_MISO', '35': None, '36': '+3V3', '37': '3V3_EN', '38': 'GND', '39': 'VSYS',
+            '40': 'VBUS'}
     place('MCU_Module:RaspberryPi_Pico_W', 'A1', 'Raspberry Pi Pico 2 W', 228.6, 101.6, pico,
           fp='Module:RaspberryPi_Pico_Common_THT', ref_at=(210.82, 60.96, 'left'), val_at=(233.68, 60.96, 'left'))
     add_text('Pico 2 W v patici (2x dutá lišta 1x20), anténa k přední hraně', 228.6, 146.05)
@@ -352,6 +354,17 @@ def build():
     place('Switch:SW_Push', 'SW1', 'RESET Pico', 228.6, 182.88, {'1': '~{RUN}', '2': 'GND'},
           fp='Button_Switch_THT:SW_SPST_Omron_B3F-315x_Angled', ref_at=(228.6, 179.07), val_at=(228.6, 186.69))
     add_text('RESET Pico (s BOOTSEL na Pico = nahrání firmwaru). Volitelné.', 228.6, 173.99)
+
+    # ---- logic analyser headers, parallel to the Pico socket rows (same physical order as the Pico pins)
+    place('Connector:Conn_01x20_Pin', 'J3', 'Pico 1-20', 101.6, 228.6,
+          {str(i): pico[str(i)] for i in range(1, 21)},
+          fp='Connector_PinHeader_2.54mm:PinHeader_1x20_P2.54mm_Vertical',
+          ref_at=(101.6, 200.66), val_at=(101.6, 256.54))
+    place('Connector:Conn_01x20_Pin', 'J4', 'Pico 40-21', 152.4, 228.6,
+          {str(i): pico[str(41 - i)] for i in range(1, 21)},
+          fp='Connector_PinHeader_2.54mm:PinHeader_1x20_P2.54mm_Vertical',
+          ref_at=(152.4, 200.66), val_at=(152.4, 256.54))
+    add_text('Měřicí lišty souběžně s paticí Pico (logický analyzátor), 5,08 mm od řad patice', 127.0, 195.58, 1.5)
 
 
 def write():

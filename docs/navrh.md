@@ -17,7 +17,7 @@ sdílet firmware.
 | Formát | Plný **150 × 140 mm**, jako DPI-1 (sedí ve vodítkách). Anténa k přední hraně nad výřezem v DPS. |
 | Sběrnice | A0–A7, D0–D7, /IOR, /IOW, RDY, /INT0, /INTA, /RES, /RTL. Všechno **přímo na GPIO**, bez bufferů. |
 | Napájení | +5 V sběrnice → **1N5817** → VSYS, kondenzátor. USB a sběrnici lze připojit současně. |
-| Volitelné | Slot microSD (SMD, jako DPI-1), tlačítko RUN (reset Pico), **sériové rezistory na D0–D7** |
+| Volitelné | Slot microSD (SMD, jako DPI-1), tlačítko RUN (reset Pico), **sériové rezistory na D0–D7**, měřicí lišty J3/J4 pro logický analyzátor (doplněno 2026-10-01) |
 | Nutné | **R1 330 Ω v sérii s /RTL** (omezí proud do GPIO při vybíjení 20 µF na JPR-1V, viz níže) |
 | Bez | bus master, emulace paměti, MAP1/2, /INT1 (NMI), /M1, stavový registr, latche, OLED, UART |
 
@@ -195,9 +195,11 @@ tlačítko BOOTSEL. Firmware ho umí číst přes QSPI CS (viz pico-examples `pi
 | RN1 | 8× 100 Ω DIP16 v patici | (108; 113) | piny 1–8 = D0–D7 (sběrnice), 16–9 = GP0–7. Bez odporů lze do patice zasunout propojky (piny 1↔16 … 8↔9). |
 | R1 | 330 Ω | (72; 82,5) | u pinu 1 (/RTL) |
 | C1, C2 | 47 µF, 100 nF | u pinů +5V | |
-| D1 | 1N5817 | (152,54; 88) | nad VSYS (pin 39) |
+| D1 | 1N5817 | (146; 80) | nad Pico (VSYS, pin 39) |
 | J2, RN2, C3 | microSD, 4× 10k SIP5, 100 nF | přední hrana pod Pico | volitelné (SD) |
 | SW1 | Omron B3F-3150 | přední hrana | volitelné (RESET Pico) |
+| J3 | lišta 1×20, 2,54 mm | pin 1 (150; 118,08), rot 90 | souběžně s piny Pico 1–20 (D0–7, A0–7, GND), 5,08 mm od řady patice (místo pro Dupont) |
+| J4 | lišta 1×20, 2,54 mm | pin 1 (150; 90,14), rot 90 | souběžně s piny Pico 40–21 (VBUS, VSYS, 3V3, EN, SD, /RUN, /RTL, /RES, /INTA, /INT0, RDY, /IOW, /IOR, GND). Pin 6 (ADC_VREF) NC. |
 
 - **Kusovník (BOM) Mouser:** čísla 4116R (652-4116R-1LF-100), 330R a patice DIP-16 (571-1-2199298-4) jsou podle shodné řady,
   potvrdí je košík Mouseru. FRB konektor Mouser nemá.
@@ -212,4 +214,5 @@ tlačítko BOOTSEL. Firmware ho umí číst přes QSPI CS (viz pico-examples `pi
 - [x] Footprint FRB ověřen podle katalogu TESLA a desky DTR-1 (viz podklady.md). Kupovat **TY 517 6211/62** (M1,6, ne varianta 6241 s M2,5).
 - [ ] Před objednáním: čísla v košíku Mouseru.
 - [ ] Společné portové rozhraní DPI-1 / DPI-1L (adresa, např. okno v 80h–BFh, konfigurovatelné).
-- [ ] Měřicí lišta pro logický analyzátor (jako J3/J4 na DPI-1)? Zatím ne, vše je přímo na pinech Pico.
+- [x] Měřicí lišty pro logický analyzátor: J3/J4 souběžně s paticí Pico (jako DPI-1), na potisku je u každého pinu název signálu.
+  Datové piny jsou na straně Pico od RN1, tedy za odpory 100 Ω, ne přímo na sběrnici.

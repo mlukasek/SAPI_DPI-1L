@@ -5,6 +5,8 @@
 "D1","1N5817","Diode_THT:D_DO-41_SOD81_P10.16mm_Horizontal","onsemi","1N5817G","863-1N5817G","1"
 "J1","SAPI bus (TY 517 6211)","SAPI:FRB_TY5176211_SAPI","Tesla","TY 517 62 11","","1"
 "J2","microSD (SPI, CS=GND)","Connector_Card:microSD_HC_Molex_104031-0811","Molex","104031-0811","538-104031-0811","1"
+"J3","Pico 1-20","Connector_PinHeader_2.54mm:PinHeader_1x20_P2.54mm_Vertical","Würth Elektronik","61304011121 (lámací lišta 1x40)","710-61304011121","1"
+"J4","Pico 40-21","Connector_PinHeader_2.54mm:PinHeader_1x20_P2.54mm_Vertical","Würth Elektronik","61304011121 (lámací lišta 1x40)","710-61304011121","1"
 "R1","330R","Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal","Yageo","MFR-25FBF52-330R","603-MFR-25FBF52-330R","1"
 "RN1","8x 100R","Package_DIP:DIP-16_W7.62mm_Socket","Bourns","4116R-1-101LF","652-4116R-1LF-100","1"
 "RN2","10k","Resistor_THT:R_Array_SIP5","Bourns","4605X-101-103LF","652-4605X-1LF-10K","1"

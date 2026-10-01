@@ -32,13 +32,13 @@ Náhledy jsou v `docs/DPI-1L_3d.png` a `docs/DPI-1L_3d_bottom.png`.
 ## BOM pro Mouser
 
 `DPI-1L_BOM_Mouser.csv` se nahrává do Mouser BOM Tool (https://www.mouser.com/bom/). Obsahuje i díly, které
-nejsou ve schématu: patici DIP-16 pro RN1 a dutinkové lišty pod Pico. Generuje se skriptem
+nejsou ve schématu: patici DIP-16 pro RN1 a dutinkové lišty pod Pico. Měřicí lišty J3/J4 se lámou z jedné lišty 1×40. Generuje se skriptem
 `python tools/gen_bom.py` z polí Manufacturer, MPN a Mouser ve schématu.
 
 - Čísla 4116R (652-4116R-1LF-100), 330R a patice DIP-16 (571-1-2199298-4) jsou odvozená z řady, potvrdí je košík Mouseru.
   Ostatní jsou převzatá z DPI-1.
 - Konektor FRB TY 517 62 11 Mouser nemá, je třeba ho sehnat jinde.
-- Volitelné díly: J2 + RN2 + C3 (microSD), SW1 (RESET Pico), RN1 (místo něj propojky v patici).
+- Volitelné díly: J2 + RN2 + C3 (microSD), SW1 (RESET Pico), J3/J4 (měřicí lišty), RN1 (místo něj propojky v patici).
 
 Regenerace (KiCad 10):
 ```

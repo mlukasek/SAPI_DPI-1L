@@ -42,7 +42,10 @@ PLACE = {
     # power: bulk + ceramic at the +5V bus pins, Schottky next to Pico VSYS (pin 39)
     'C1': (71.5, 96.0, 270),
     'C2': (72.0, 108.0, 0),
-    'D1': (152.54, 88.0, 180),
+    'D1': (146.0, 80.0, 180),
+    # logic analyser headers parallel to the Pico socket, 5.08 mm from the rows (room for Dupont plugs)
+    'J3': (150.0, PICO_Y + 5.08, 90),           # pin i = Pico pin i (1..20)
+    'J4': (150.0, PICO_Y - 17.78 - 5.08, 90),   # pin i = Pico pin 41-i (40..21)
     # SD card at the front edge below the Pico, card opening at the edge (sticks out ~3 mm)
     'J2': (193.5, 131.0, 270),
     'RN2': (168.0, 145.0, 0),
@@ -134,6 +137,27 @@ def outline(board):
         seg(board, a[0], a[1], b[0], b[1])
 
 
+def label(net):
+    n = net.lstrip('/')
+    if n.startswith('~{') and n.endswith('}'):
+        n = '/' + n[2:-1]
+    if n.startswith('PD'):          # Pico side of RN1 = data bus
+        n = 'D' + n[2:]
+    return {'SD_SCK': 'SCK', 'SD_MOSI': 'MOSI', 'SD_MISO': 'MISO', '3V3_EN': 'EN', '/P_RTL': '/RTL',
+            '+3V3': '3V3'}.get(n, n)
+
+
+def pin_labels(board, nets):
+    """Signal names next to every pin of the analyser headers (rotated, pointing away from the Pico)."""
+    for ref, side in (('J3', 1), ('J4', -1)):
+        x0, y0, _ = PLACE[ref]
+        for i in range(1, 21):
+            n = nets.get((ref, str(i)))
+            t = label(n) if n and not n.startswith('unconnected') else 'NC'
+            text(board, t, x0 + 2.54 * (i - 1), y0 + side * 1.6, 0.8, thick=0.12, rot=90,
+                 justify='right' if side > 0 else 'left')
+
+
 def main():
     comps, nets = netlist()
     board = pcbnew.BOARD()
@@ -171,6 +195,7 @@ def main():
             if n:
                 pad.SetNet(netinfo[n])
     outline(board)
+    pin_labels(board, nets)
 
     # texts
     text(board, 'SAPI-1  DPI-1L', 157.0, 172.0, 3.0, thick=0.5)
