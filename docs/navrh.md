@@ -170,17 +170,43 @@ tlačítko BOOTSEL. Firmware ho umí číst přes QSPI CS (viz pico-examples `pi
 ## Mechanika
 
 - Karta 150 × 140 mm, 2 vrstvy, konektor FRB TY 517 6211 (rozteč 2,5 mm), klíč C6. Footprint a symbol
-  převzít z `..\SAPI_DPI-1\lib` (SAPI_Bus_62, FRB_TY5176211_SAPI, keepout kolem děr M1,6).
-- Pico v patici u přední hrany jako na DPI-1, anténa nad výřezem v DPS. Pod anténou ani kolem ní není měď.
+  jsou převzaté z DPI-1 (`lib/`: SAPI_Bus_62, FRB_TY5176211_SAPI, keepout kolem děr M1,6).
+- Pico v patici u přední hrany jako na DPI-1 (anténa nad výřezem v DPS), jen o 30 mm níž, blíž k datům a adrese
+  na konektoru. Pod anténou ani kolem ní není měď.
 - Výška ≤ 15 mm (rozteč slotů 20 mm). Pico v patici má ~13–14 mm.
-- Vedení D0–D7 a A0–A7 od konektoru k Pico držet krátké. Pico proto umístit blíž ke konektoru než na DPI-1? Rozhodnout
-  při rozmístění. Anténa ale musí zůstat u přední hrany.
+- Vedení sběrnice ke Pico je dlouhé ~90 mm. Při 2 MHz a pomalém slew rate to nevadí, backplane je delší.
+
+## Deska rev 1.0 – stav (2026-10-01)
+
+- Soubory: `DPI-1L.kicad_pro`, `.kicad_sch` (A3, 1 list), `.kicad_pcb`. Vygenerováno skripty v `tools/`
+  (převzaté z DPI-1), od teď se upravuje ručně v KiCadu.
+- **ERC:** 0 chyb, 1 varování (DAT3 microSD na GND, záměr, stejně jako DPI-1).
+- **DRC:** 0 chyb, 0 nespojených padů, 2 kosmetická varování potisku Pico u výřezu antény (jako DPI-1).
+- Routing: Freerouting 2.4.1, 100 %. GND polygony na obou vrstvách. Netclassy jako DPI-1: signály 0,25 mm,
+  +3V3/GND 0,6 mm, +5V/VSYS 1,0 mm.
+- Výstupy: `docs/DPI-1L_schema.pdf`, `docs/DPI-1L_BOM.csv`, `docs/DPI-1L_top.png`, `_bottom.png`, `_3d.png`,
+  `production/DPI-1L_BOM_Mouser.csv`. Gerbery zatím negenerované.
+
+| Ref | Díl | Pozice (KiCad mm, karta 50..200 × 50..190) | Pozn. |
+|---|---|---|---|
+| J1 | FRB TY 517 6211 | pin 1 (60; 82,5) | sběrnicová hrana |
+| A1 | Pico 2 W v patici | pin 1 (150; 113), rot 90 | piny 1–20 (GP0–15) dole, 40–21 nahoře (y 95,22), výřez antény x 191–200, y 97–111,2 |
+| RN1 | 8× 100 Ω DIP16 v patici | (110; 114) | piny 1–8 = D0–D7 (sběrnice), 16–9 = GP0–7. Bez odporů lze do patice zasunout propojky (piny 1↔16 … 8↔9). |
+| R1 | 330 Ω | (72; 82,5) | u pinu 1 (/RTL) |
+| C1, C2 | 47 µF, 100 nF | u pinů +5V | |
+| D1 | 1N5817 | (152,54; 88) | nad VSYS (pin 39) |
+| J2, RN2, C3 | microSD, 4× 10k SIP5, 100 nF | přední hrana pod Pico | volitelné (SD) |
+| SW1 | Omron B3F-3150 | přední hrana | volitelné (RESET Pico) |
+
+- **Kusovník (BOM) Mouser:** čísla 4116R (652-4116R-1LF-100), 330R a patice DIP-16 (571-1-2199298-4) jsou podle shodné řady,
+  potvrdí je košík Mouseru. FRB konektor Mouser nemá.
 
 ## Otevřené body
 
 - [x] Pull-upy /INT0 a RDY: 1k na JPR-1V (R8). /RTL: 10k + 20 µF na JPR-1V, proto je na kartě R1 330 Ω.
 - [x] Datasheet RP2350: FT piny GP0–25 do 5,5 V při IOVDD 3,3 V, VIH 2,0 V a VIL 0,8 V, ADC piny nejsou FT.
 - [ ] Délka pulzu /RES po /RTL změřit (74LS123, R10 15k, CA 1 nF → odhad 5–7 µs).
-- [ ] Rozmístění: Pico u přední hrany (anténa) vs. krátké vedení sběrnice.
+- [x] Rozmístění: Pico u přední hrany (anténa), o 30 mm níž než na DPI-1.
+- [ ] Před výrobou: ověřit footprint FRB proti konektoru (stejný jako DPI-1), čísla Mouseru, pak gerbery.
 - [ ] Společné portové rozhraní DPI-1 / DPI-1L (adresa, např. okno v 80h–BFh, konfigurovatelné).
 - [ ] Měřicí lišta pro logický analyzátor (jako J3/J4 na DPI-1)? Zatím ne, vše je přímo na pinech Pico.
