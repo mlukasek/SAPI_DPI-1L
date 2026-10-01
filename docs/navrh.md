@@ -209,6 +209,7 @@ tlačítko BOOTSEL. Firmware ho umí číst přes QSPI CS (viz pico-examples `pi
 - [ ] Délka pulzu /RES po /RTL změřit (74LS123, R10 15k, CA 1 nF → odhad 5–7 µs).
 - [x] Rozmístění: Pico u přední hrany (anténa), o 30 mm níž než na DPI-1.
 - [x] Gerbery pro JLCPCB vygenerované (2026-10-01).
-- [ ] Před objednáním: ověřit footprint FRB proti konektoru (stejný jako DPI-1) a čísla v košíku Mouseru.
+- [x] Footprint FRB ověřen podle katalogu TESLA a desky DTR-1 (viz podklady.md). Kupovat **TY 517 6211/62** (M1,6, ne varianta 6241 s M2,5).
+- [ ] Před objednáním: čísla v košíku Mouseru.
 - [ ] Společné portové rozhraní DPI-1 / DPI-1L (adresa, např. okno v 80h–BFh, konfigurovatelné).
 - [ ] Měřicí lišta pro logický analyzátor (jako J3/J4 na DPI-1)? Zatím ne, vše je přímo na pinech Pico.
