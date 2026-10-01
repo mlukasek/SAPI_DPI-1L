@@ -23,6 +23,7 @@ Autor: Martin Lukášek (mlukasek, 8bity.cz). Komunikace s autorem **česky**.
 ## Stav
 
 - 2026-10-01: návrh a rozhodnutí v `docs/navrh.md`. **HW rev 1.0 hotový:** schéma a DPS (ERC/DRC bez chyb),
-  naroutováno Freeroutingem. Gerbery zatím negenerovat.
+  naroutováno Freeroutingem. Výrobní data v `production/` vygenerovaná 2026-10-01 na pokyn autora
+  (gerber zip JLCPCB, BOM Mouser, STEP). Push jen na výslovný pokyn.
 - Úpravy dělat ručně v KiCadu. `tools/build_pcb.sh` desku přegeneruje a ruční změny ztratí (viz `tools/README.md`).
 - Další krok: firmware (společný s DPI-1, typ desky se volí při překladu), společné portové rozhraní pro Z80.

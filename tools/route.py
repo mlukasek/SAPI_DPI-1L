@@ -52,7 +52,7 @@ def add_gnd_zones(board):
 def main():
     cmd, path = sys.argv[1], sys.argv[2]
     board = pcbnew.LoadBoard(PCB)
-    apply_rules(board)
+    apply_rules(board, routing=(cmd == 'export'))
     if cmd == 'export':
         for z in list(board.Zones()):
             if z.GetNetname() == 'GND':

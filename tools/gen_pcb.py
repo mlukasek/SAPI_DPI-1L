@@ -36,7 +36,7 @@ PLACE = {
     # Pico 2 W: rotated 90 deg, antenna end flush with the front edge (as on DPI-1, 30 mm lower)
     'A1': (150.0, PICO_Y, 90),
     # D0-D7 series resistors (DIP16 socket), pins 1-8 bus side, 16-9 Pico side
-    'RN1': (110.0, 114.0, 0),
+    'RN1': (108.0, 113.0, 0),
     # /RTL series resistor next to bus pin 1
     'R1': (72.0, 82.5, 0),
     # power: bulk + ceramic at the +5V bus pins, Schottky next to Pico VSYS (pin 39)

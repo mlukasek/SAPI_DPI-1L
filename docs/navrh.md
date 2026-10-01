@@ -182,16 +182,17 @@ tlačítko BOOTSEL. Firmware ho umí číst přes QSPI CS (viz pico-examples `pi
   (převzaté z DPI-1), od teď se upravuje ručně v KiCadu.
 - **ERC:** 0 chyb, 1 varování (DAT3 microSD na GND, záměr, stejně jako DPI-1).
 - **DRC:** 0 chyb, 0 nespojených padů, 2 kosmetická varování potisku Pico u výřezu antény (jako DPI-1).
-- Routing: Freerouting 2.4.1, 100 %. GND polygony na obou vrstvách. Netclassy jako DPI-1: signály 0,25 mm,
-  +3V3/GND 0,6 mm, +5V/VSYS 1,0 mm.
-- Výstupy: `docs/DPI-1L_schema.pdf`, `docs/DPI-1L_BOM.csv`, `docs/DPI-1L_top.png`, `_bottom.png`, `_3d.png`,
-  `production/DPI-1L_BOM_Mouser.csv`. Gerbery zatím negenerované.
+- Routing: Freerouting 2.4.1, 100 %. GND polygony na obou vrstvách. Netclassy: signály 0,25 mm s izolační mezerou
+  **0,3 mm** (Freerouting dostává 0,32 mm, protože zaokrouhluje pod limit), signály SD karty mezera 0,2 mm (pady microSD mají
+  mezery 0,25 mm), +3V3 a GND 0,6 mm, +5V a VSYS 1,0 mm.
+- Výstupy: `docs/DPI-1L_schema.pdf`, `docs/DPI-1L_BOM.csv`, náhledy `docs/DPI-1L_top.png`, `_bottom.png`, `_3d.png`,
+  `_3d_bottom.png`. Výroba: `production/` (gerber zip pro JLCPCB, BOM Mouser, STEP, README), vygenerováno 2026-10-01.
 
 | Ref | Díl | Pozice (KiCad mm, karta 50..200 × 50..190) | Pozn. |
 |---|---|---|---|
 | J1 | FRB TY 517 6211 | pin 1 (60; 82,5) | sběrnicová hrana |
 | A1 | Pico 2 W v patici | pin 1 (150; 113), rot 90 | piny 1–20 (GP0–15) dole, 40–21 nahoře (y 95,22), výřez antény x 191–200, y 97–111,2 |
-| RN1 | 8× 100 Ω DIP16 v patici | (110; 114) | piny 1–8 = D0–D7 (sběrnice), 16–9 = GP0–7. Bez odporů lze do patice zasunout propojky (piny 1↔16 … 8↔9). |
+| RN1 | 8× 100 Ω DIP16 v patici | (108; 113) | piny 1–8 = D0–D7 (sběrnice), 16–9 = GP0–7. Bez odporů lze do patice zasunout propojky (piny 1↔16 … 8↔9). |
 | R1 | 330 Ω | (72; 82,5) | u pinu 1 (/RTL) |
 | C1, C2 | 47 µF, 100 nF | u pinů +5V | |
 | D1 | 1N5817 | (152,54; 88) | nad VSYS (pin 39) |
@@ -207,6 +208,7 @@ tlačítko BOOTSEL. Firmware ho umí číst přes QSPI CS (viz pico-examples `pi
 - [x] Datasheet RP2350: FT piny GP0–25 do 5,5 V při IOVDD 3,3 V, VIH 2,0 V a VIL 0,8 V, ADC piny nejsou FT.
 - [ ] Délka pulzu /RES po /RTL změřit (74LS123, R10 15k, CA 1 nF → odhad 5–7 µs).
 - [x] Rozmístění: Pico u přední hrany (anténa), o 30 mm níž než na DPI-1.
-- [ ] Před výrobou: ověřit footprint FRB proti konektoru (stejný jako DPI-1), čísla Mouseru, pak gerbery.
+- [x] Gerbery pro JLCPCB vygenerované (2026-10-01).
+- [ ] Před objednáním: ověřit footprint FRB proti konektoru (stejný jako DPI-1) a čísla v košíku Mouseru.
 - [ ] Společné portové rozhraní DPI-1 / DPI-1L (adresa, např. okno v 80h–BFh, konfigurovatelné).
 - [ ] Měřicí lišta pro logický analyzátor (jako J3/J4 na DPI-1)? Zatím ne, vše je přímo na pinech Pico.
