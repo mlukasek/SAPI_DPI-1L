@@ -96,6 +96,8 @@ tlačítko BOOTSEL. Firmware ho umí číst přes QSPI CS (viz pico-examples `pi
 
 ### Co DPI-1L umí a co ne
 
+Podrobný seznam všech desek SAPI-1 (kategorie A/B/C, porty, jak emulovat): [emulace_desek.md](emulace_desek.md).
+
 - **Umí:** libovolné I/O porty 00h–FFh (dekód v softwaru), WAIT, přerušení /INT0 s vektorem IM2,
   reset SAPI, detekci resetu. Dále WiFi, USB a microSD. Příklady emulací portových karet:
   - DSM-1/DTR-1 (10h–13h) jako terminál přes WiFi (telnet/web),

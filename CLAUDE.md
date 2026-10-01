@@ -7,6 +7,7 @@ Autor: Martin Lukášek (mlukasek, 8bity.cz). Komunikace s autorem **česky**.
 ## Kde co je
 
 - Návrh, rozhodnutí, mapa GPIO, pravidla pro firmware, otevřené body: `docs/navrh.md`. **Začni tady.**
+- Seznam desek SAPI-1 emulovatelných na DPI-1L: `docs/emulace_desek.md`.
 - Rešerše (pinout FRB, formát karty, mapa I/O): `docs/podklady.md` (kopie z DPI-1).
 - Plná verze `..\SAPI_DPI-1`: KiCad 10 projekt, knihovna `lib/` (SAPI_Bus_62, FRB_TY5176211_SAPI) a generační skripty
   `tools/`, které jde převzít. Jinak ji ber jako referenci.
