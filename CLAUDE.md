@@ -1,0 +1,26 @@
+# SAPI_DPI-1L – kontext projektu
+
+Light verze karty **DPI-1** pro SAPI-1 (sběrnice ARB-1C, CPU deska JPR-1V se Z80): **Raspberry Pi Pico 2 W**
+přímo na sběrnici, bez logických obvodů (jako MZPico-800-Frugal-Board), jen I/O porty.
+Autor: Martin Lukášek (mlukasek, 8bity.cz). Komunikace s autorem **česky**.
+
+## Kde co je
+
+- Návrh, rozhodnutí, mapa GPIO, pravidla pro firmware, otevřené body: `docs/navrh.md`. **Začni tady.**
+- Rešerše (pinout FRB, formát karty, mapa I/O): `docs/podklady.md` (kopie z DPI-1).
+- Plná verze `..\SAPI_DPI-1`: KiCad 10 projekt, knihovna `lib/` (SAPI_Bus_62, FRB_TY5176211_SAPI) a generační skripty
+  `tools/`, které jde převzít. Jinak ji ber jako referenci.
+
+## Preference autora (dodržovat)
+
+- Formát 150 × 140 mm, THT, DIL (SAPI styl). SMD jen microSD.
+- **Výrobní data (gerbery, zip) negenerovat a negit-pushovat, dokud to autor výslovně neřekne.**
+  Lokální commity jsou v pořádku.
+- Důležité poznatky zapisovat do `docs/` (na projektu se pracuje z více počítačů).
+- Česky správně: „routovat, naroutovat, přeroutovat“ (bez háčku nad r).
+- Ptát se na cokoli nejasného. Doporučení dávat jako první možnost.
+
+## Stav
+
+- 2026-10-01: návrh a rozhodnutí sepsané v `docs/navrh.md`. Dalším krokem je KiCad 10 projekt (schéma, DPS), převzít `lib/`
+  a nástroje z DPI-1.
