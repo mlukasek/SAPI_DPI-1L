@@ -18,17 +18,39 @@ sdílet firmware.
 | Sběrnice | A0–A7, D0–D7, /IOR, /IOW, RDY, /INT0, /INTA, /RES, /RTL. Všechno **přímo na GPIO**, bez bufferů. |
 | Napájení | +5 V sběrnice → **1N5817** → VSYS, kondenzátor. USB a sběrnici lze připojit současně. |
 | Volitelné | Slot microSD (SMD, jako DPI-1), tlačítko RUN (reset Pico), **sériové rezistory na D0–D7** |
+| Nutné | **R1 330 Ω v sérii s /RTL** (omezí proud do GPIO při vybíjení 20 µF na JPR-1V, viz níže) |
 | Bez | bus master, emulace paměti, MAP1/2, /INT1 (NMI), /M1, stavový registr, latche, OLED, UART |
 
-## Proč to jde bez převodníků úrovní
+## Proč to jde bez převodníků úrovní (ověřeno v datasheetu RP2350)
 
-- **RP2350 má GPIO 5V tolerantní** (fault tolerant), **pokud je napájené IOVDD = 3,3 V**. Neplatí to pro ADC piny
-  GP26–GP29. RP2040 (Frugal) tohle oficiálně nemá, proto tam je varování „use at your own risk“.
-- Pico je napájené ze sběrnice, takže při zapnutém SAPI je IOVDD vždy přítomné. Výjimkou je náběh zdroje
-  (krátké okno, kdy +5 V roste dřív než 3V3 z měniče Pico). Proudy jsou omezené pull-upy 10k na backplane.
-- Pico budí sběrnici 3,3 V. To pro TTL vstupy (VIH 2,0 V) stačí.
-- Vstupní prahy Pico proti TTL výstupům (VOH LS ≥ 2,7 V) mají menší, ale dostatečnou rezervu. Ověřit
-  v datasheetu RP2350 (VIH při IOVDD 3,3 V).
+Zdroj: RP2350 Datasheet (https://datasheets.raspberrypi.com/rp2350/rp2350-datasheet.pdf), kap. 14.8.2 (typy pinů),
+14.9.1 (absolutní maxima), 14.9.4 (Table 1436), 9.6 a 9.7 (pady, izolační latche), errata E9.
+
+| Parametr | Hodnota | Pozn. |
+|---|---|---|
+| Typ pinů GP0–GP25 | **Digital IO (FT)**, fault tolerant | „tolerate voltages up to 5.5 V, provided IOVDD is powered to 3.3 V“ |
+| Typ pinů GP26–GP29 | Digital IO / Analogue | **nejsou FT**, max. IOVDD + 0,5 V. Proto je na nich SD karta (3,3 V). |
+| VPIN_FT, IOVDD = 3,3 V | −0,5 … **5,5 V** | IOVDD musí být přítomné |
+| VPIN_FT, IOVDD = 0 V | −0,5 … **3,63 V** | nenapájené Pico 5 V nesnese |
+| VIH / VIL (IOVDD 3,3 V) | **2,0 V** / **0,8 V** | přesně prahy TTL |
+| Hystereze (Schmitt) | ≥ 0,2 V | Schmitt je po resetu zapnutý, nechat ho |
+| VOH / VOL | ≥ 2,62 V / ≤ 0,5 V | při zatížení 2/4/8/12 mA podle nastavení |
+| Součet proudu do GND (IIOVSS_MAX) | 100 mA | všechny GPIO dohromady |
+| Stav po resetu | vstup **vypnutý** (IE = 0), pull-down | výstupy nebudí nic |
+
+- **Rezervy TTL:**
+  - LS výstup H ≥ 2,7 V proti VIH 2,0 V dává rezervu 0,7 V.
+  - LS výstup L ≤ 0,5 V proti VIL 0,8 V dává 0,3 V.
+  - Pico budí 3,3 V proti TTL VIH 2,0 V.
+  - Na sběrnici jsou jen TTL vstupy (vstupní proud jednotky mA v L), takže stačí síla výstupu 8 mA.
+- **Náběh napájení:** nenapájený FT pin snese jen 3,63 V. Pico je napájené ze sběrnice a měnič Pico (buck-boost)
+  dává 3,3 V už od VSYS ~1,8 V. Během náběhu sběrnice je CPU v resetu (MCP100 drží /RES ~350 ms) a strobe jsou
+  v H jen s úrovní +5 V, která teprve roste. Riziko je malé a proudy omezují pull-upy 10k.
+- **Erratum RP2350-E9** (zvýšený svod vstupu v neurčité oblasti, pull-down nefunguje) se týká jen steppingu **A2**,
+  A3 a A4 ho mají opravené. Na pinech sběrnice (buzených TTL) by stejně nevadilo. Starší Pico 2 může mít A2, firmware
+  může stepping zjistit z CHIP_ID.REVISION.
+- **Izolační latche padů (RP2350):** po resetu jsou piny izolované, dokud firmware nevynuluje bit ISO. SDK to dělá
+  v `gpio_set_function()`. Nenaprogramované nebo bootující Pico je vůči sběrnici pasivní.
 
 ## Přiřazení GPIO (Pico 2 W)
 
@@ -42,10 +64,10 @@ SD kartě (3,3 V).
 | GP16 | /IOR | 10 | IN | pull-up 10k je na backplane |
 | GP17 | /IOW | 12 | IN | pull-up 10k je na backplane |
 | GP18 | RDY | 3 | OD | L = WAIT. Pull-up 1k na JPR-1V (→ ~5 mA). **Stejný GPIO jako DPI-1.** |
-| GP19 | /INT0 | 62 | OD | → Z80 /INT |
-| GP20 | /INTA | 61 | IN | potvrzení přerušení. Pico může dodat vektor (IM2) |
-| GP21 | /RES | 8 | IN | reset systému. Zároveň indikuje vypnuté SAPI (viz pravidla) |
-| GP22 | /RTL | 1 | OD | reset SAPI (jako tlačítko) |
+| GP19 | /INT0 | 62 | OD | → Z80 /INT. Pull-up 1k na JPR-1V (R8). |
+| GP20 | /INTA | 61 | IN | potvrzení přerušení (= /IORQ + /M1 na JPR-1V). Pico může dodat vektor (IM2). |
+| GP21 | /RES | 8 | IN | reset systému (= /CLR z JPR-1V, buzený LS125). Zároveň indikuje vypnuté SAPI (viz pravidla). |
+| GP22 | /RTL | 1 | OD | žádost o reset SAPI (jako tlačítko), **přes R1 330 Ω** |
 | GP26 | SD_SCK | – | | SPI1. **Shodné s DPI-1 a MZPico.** |
 | GP27 | SD_MOSI | – | | SPI1 TX (CMD) |
 | GP28 | SD_MISO | – | | SPI1 RX (DAT0). CS (DAT3) trvale na GND |
@@ -93,14 +115,42 @@ tlačítko BOOTSEL. Firmware ho umí číst přes QSPI CS (viz pico-examples `pi
    s dalšími OC výstupy na sběrnici.
 3. **D0–D7 budit jen během vlastního /IOR** (nebo /INTA při dodání vektoru). Po náběžné hraně /IOR co nejdřív
    do Z. Použít INPUT_SYNC_BYPASS na vstupech sběrnice (jinak přidává 2 takty zpoždění).
-4. Na pinech sběrnice **nezapínat vnitřní pull-upy** (pin je tažen na 5 V). Pull-down na GP0–7 také ne
-   (RP2350-E9).
-5. Síla výstupu 8–12 mA (RDY: pull-up 1k na JPR → ~5 mA). Slew rate pomalý, menší zvonění.
-6. Po resetu má Pico všechny piny jako vstupy. Nenaprogramované Pico je pro sběrnici **pasivní** (na rozdíl od
+4. Na pinech sběrnice **nezapínat vnitřní pull-upy ani pull-downy**. Sběrnici budí TTL a vnitřní odpory jsou zbytečná
+   zátěž. Schmitt nechat zapnutý.
+5. Síla výstupu 8 mA pro D0–D7, 12 mA pro RDY a /INT0 (pull-up 1k na JPR-1V, tedy ~5 mA). Slew rate pomalý, menší zvonění.
+   Součet proudů do GND všech GPIO max. 100 mA (IIOVSS_MAX).
+6. Po resetu má Pico všechny piny jako vstupy (IE = 0, izolované). Nenaprogramované Pico je pro sběrnici **pasivní** (na rozdíl od
    DTR-1, které drželo RDY v L až do inicializace).
 7. Časování: T = 500 ns při 2 MHz, 250 ns při TURBO 4 MHz. PIO buď dekóduje okno portů samo
    (porovnání A[7:n] s Y), nebo vloží RDY ke každému /IOR a /IOW a rozhodnutí nechá na jádru
    (zpomalí všechny I/O cykly systému). Rozhodne se ve firmwaru.
+
+8. **/RES při resetu z /RTL je krátký pulz** (jednotky µs, viz níže). Zachytávat ho hranou (PIO nebo GPIO IRQ),
+   ne dotazováním. Po zapnutí drží /RES = L supervisor MCP100 ~350 ms.
+9. **Reset SAPI přes /RTL:** nejdřív uvolnit RDY (a /INT0). Reset se provede až v nejbližším cyklu /M1, takže při
+   trvalém WAIT by nenastal. /RTL držet v L **≥ 100 ms** (kondenzátor 20 µF na JPR-1V se vybíjí přes R1, viz níže),
+   pak uvolnit. Pulz /RES přijde už během držení /RTL, ne až po uvolnění.
+
+## Reset na JPR-1V: /RTL a /RES (podle schématu JPR-1V rev 1.1, list 1 a 2)
+
+- **/RTL (pin 1)** je vstup žádosti o reset, tedy tlačítko nebo OC k zemi. Na JPR-1V je zapojení
+  R13 100 Ω → uzel s R14 10k na +5 V a **CC 20 µF na GND** → 74LS14 → D a /R klopného obvodu 74LS74 (IC24A), hodiny = **/M1**.
+  - Q spouští monostabilní klopný obvod 74LS123 (IC16A, R10 15k, CA 1 nF), který dává pulz jednotky µs.
+  - Jeho /Q jde spolu s /RST supervisoru MCP100-475 (IC13) přes 74LS10 a 74LS14 na **/CLR**, tedy na reset Z80 a reset portů.
+- **/RES (pin 8)** = /CLR přes 74LS125 (IC22D, trvale povolený). Je to tedy **informace, že systém je v resetu**:
+  - po zapnutí ~350 ms (MCP100),
+  - po /RTL krátký pulz synchronizovaný s /M1,
+  - při vypnutém SAPI 0 V.
+- **Proč R1 330 Ω:**
+  - Bez rezistoru by GPIO při stažení /RTL vybíjel 20 µF nabitý na 5 V jen přes R13 100 Ω, tedy špičkou ~35 mA
+    po dobu jednotek ms. To je mimo rozsah výstupu (max. 12 mA).
+  - S R1 330 Ω je špička ~10 mA a ustálená úroveň uzlu 5 V × 470 / 10 470 ≈ 0,22 V. To je bezpečně pod prahem 74LS14
+    (VT− ≥ 0,6 V).
+  - Vybití na 0,6 V trvá ~20 ms (τ ≈ 20 µF × 470 Ω), odtud ≥ 100 ms držení s rezervou.
+  - DTR-1 řešilo totéž tranzistorem BS170.
+- **Pull-upy na JPR-1V (R8 1k):** /INT0, /INT1, RDY a /HOLD. Na kartě proto žádné pull-upy nejsou.
+- **Datová sběrnice JPR-1V:** 74LS245, DIR k CPU při /MR, /IOR a /INTA. Karta tedy smí budit D0–D7 během svého
+  /IOR a při /INTA (vektor IM2).
 
 ## Sériové rezistory D0–D7 (volitelné)
 
@@ -128,8 +178,9 @@ tlačítko BOOTSEL. Firmware ho umí číst přes QSPI CS (viz pico-examples `pi
 
 ## Otevřené body
 
-- [ ] Ověřit pull-upy /INT0 a /RTL na JPR-1V (jinak přidat pull-up na kartu, ale na 3,3 V ne, jedině na +5 V).
-- [ ] Ověřit v datasheetu RP2350: VIH při IOVDD 3,3 V a chování pull-upů na 5V tolerantním padu.
+- [x] Pull-upy /INT0 a RDY: 1k na JPR-1V (R8). /RTL: 10k + 20 µF na JPR-1V, proto je na kartě R1 330 Ω.
+- [x] Datasheet RP2350: FT piny GP0–25 do 5,5 V při IOVDD 3,3 V, VIH 2,0 V a VIL 0,8 V, ADC piny nejsou FT.
+- [ ] Délka pulzu /RES po /RTL změřit (74LS123, R10 15k, CA 1 nF → odhad 5–7 µs).
 - [ ] Rozmístění: Pico u přední hrany (anténa) vs. krátké vedení sběrnice.
 - [ ] Společné portové rozhraní DPI-1 / DPI-1L (adresa, např. okno v 80h–BFh, konfigurovatelné).
 - [ ] Měřicí lišta pro logický analyzátor (jako J3/J4 na DPI-1)? Zatím ne, vše je přímo na pinech Pico.

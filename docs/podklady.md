@@ -23,6 +23,13 @@ Sepsáno 2026-10-01.
   Napájení ATX/AT, −5 V z 7905 nebo ATX, S4 (pin 48) může být +5VSB.
 - Logika sběrnice: **5 V TTL (LS)**.
 
+- **Doplněno pro DPI-1L 2026-10-01 ze schématu JPR-1V rev 1.1 (`..\JPR-1V\schema\schema1–4.png`):**
+  - R8 1k pull-up na /INT0, /INT1, RDY a /HOLD.
+  - /RTL: R13 100 Ω, R14 10k na +5 V, CC 20 µF na GND, 74LS14 a 74LS74 s hodinami /M1, pak 74LS123 (pulz µs).
+    Spolu s MCP100-475 tvoří /CLR.
+  - /RES na sběrnici = /CLR přes 74LS125 (trvale povolený).
+  - /IOR = /IORQ + /RD, /IOW = /IORQ + /WR, /INTA = /IORQ + /M1 (74LS32). /MR, /MW, /IOR, /IOW, /INTA, /M1 a /HLDA budí 74LS125.
+
 ## 2. Konektor sběrnice a pinout (slot periferie X2–X8)
 
 Konektor karty: **Tesla FRB TY 517 6211** (alt. TY5256211), 62 pin, vidlice úhlová s vodicím kolíkem,
