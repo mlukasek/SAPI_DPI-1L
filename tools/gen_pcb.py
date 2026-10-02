@@ -36,7 +36,7 @@ PLACE = {
     # Pico 2 W: rotated 90 deg, antenna end flush with the front edge (as on DPI-1, 30 mm lower)
     'A1': (150.0, PICO_Y, 90),
     # D0-D7 series resistors (DIP16 socket), pins 1-8 bus side, 16-9 Pico side
-    'RN1': (108.0, 113.0, 0),
+    'RN1': (90.0, 121.0, 0),   # rev 1.1: away from the Pico USB plug
     # /RTL series resistor next to bus pin 1
     'R1': (72.0, 82.5, 0),
     # power: bulk + ceramic at the +5V bus pins, Schottky next to Pico VSYS (pin 39)
@@ -215,7 +215,8 @@ def main():
     # card name along the bus edge above the connector, like the original SAPI cards (AND-1Z ...)
     text(board, 'DPI-1L', 53.2, 63.0, 3.0, rot=-90, thick=0.5)
     text(board, 'anténa', 196.5, 104.1, 1.0, rot=90, thick=0.15)
-    text(board, 'RN1: 8x100R, nebo propojky', 113.81, 136.0, 1.0, thick=0.15)
+    rx, ry, _ = PLACE['RN1']
+    text(board, 'RN1: 8x100R, nebo propojky', rx + 3.81, ry + 23.0, 1.0, thick=0.15)
 
     path = os.path.join(ROOT, 'DPI-1L.kicad_pcb')
     apply_rules(board)

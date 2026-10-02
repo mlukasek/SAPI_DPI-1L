@@ -220,6 +220,7 @@ které dekódují jen A0–A7.
 - Pico v patici u přední hrany jako na DPI-1 (anténa nad výřezem v DPS), jen o 30 mm níž, blíž k datům a adrese
   na konektoru. Pod anténou ani kolem ní není měď.
 - Výška ≤ 15 mm (rozteč slotů 20 mm). Pico v patici má ~13–14 mm.
+- **Prostor před USB konektorem Pico je volný** (x ~90–148, y ~94–116), aby se vešly i široké USB konektory. Proto je RN1 v rev 1.1 posunutá doleva dolů.
 - Vedení sběrnice ke Pico je dlouhé ~90 mm. Při 2 MHz a pomalém slew rate to nevadí, backplane je delší.
 
 ## Deska – stav (rev 1.0 2026-10-01, rev 1.1 2026-10-02)
@@ -238,7 +239,7 @@ které dekódují jen A0–A7.
 |---|---|---|---|
 | J1 | FRB TY 517 6211 | pin 1 (60; 82,5) | sběrnicová hrana |
 | A1 | Pico 2 W v patici | pin 1 (150; 113), rot 90 | piny 1–20 (GP0–15) dole, 40–21 nahoře (y 95,22), výřez antény x 191–200, y 97–111,2 |
-| RN1 | 8× 100 Ω DIP16 v patici | (108; 113) | piny 1–8 = D0–D7 (sběrnice), 16–9 = GP0–7. Bez odporů lze do patice zasunout propojky (piny 1↔16 … 8↔9). |
+| RN1 | 8× 100 Ω DIP16 v patici | (90; 121) | piny 1–8 = D0–D7 (sběrnice), 16–9 = GP0–7. Bez odporů lze do patice zasunout propojky (piny 1↔16 … 8↔9). |
 | R1 | 330 Ω | (72; 82,5) | u pinu 1 (/RTL) |
 | C1, C2 | 47 µF, 100 nF | u pinů +5V | |
 | D1 | 1N5817 | (146; 80) | nad Pico (VSYS, pin 39) |
