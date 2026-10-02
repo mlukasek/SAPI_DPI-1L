@@ -212,7 +212,6 @@ def main():
     text(board, 'INTA', 190.3, 67.0, 0.8, thick=0.12, justify='left')
     text(board, 'HLDA', 190.3, 72.08, 0.8, thick=0.12, justify='left')
     text(board, 'USB', 140.0, 104.1, 1.2, thick=0.18)
-    text(board, 'SBERNICE', 69.0, 170.0, 1.2, rot=90, thick=0.18)
     # card name along the bus edge above the connector, like the original SAPI cards (AND-1Z ...)
     text(board, 'DPI-1L', 53.2, 63.0, 3.0, rot=-90, thick=0.5)
     text(board, 'anténa', 196.5, 104.1, 1.0, rot=90, thick=0.15)
