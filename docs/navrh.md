@@ -210,7 +210,7 @@ které dekódují jen A0–A7.
 
 - +5 V ze sběrnice (piny 15–18), GND (19, 20, 53, 54). ±12 V, −5 V ani S3–S6 se nepoužívají.
 - D1 1N5817: +5 V → VSYS. Na Pico je interní Schottky z VBUS, takže USB a sběrnice tvoří diodové OR.
-- C1 elektrolyt 10–47 µF + C2 100 nF na +5 V u konektoru.
+- C1 elektrolyt 47 µF + C2 100 nF na +5 V u D1, tedy u Pico. Na +5 V jiná zátěž není, proto patří k Pico, ne ke konektoru (rev 1.1).
 - Odběr: Pico 2 W s WiFi špičkově ~300 mA, SD karta ~100 mA.
 
 ## Mechanika
@@ -241,9 +241,9 @@ které dekódují jen A0–A7.
 | A1 | Pico 2 W v patici | pin 1 (150; 113), rot 90 | piny 1–20 (GP0–15) dole, 40–21 nahoře (y 95,22), výřez antény x 191–200, y 97–111,2 |
 | RN1 | 8× 100 Ω DIP16 v patici | (90; 121) | piny 1–8 = D0–D7 (sběrnice), 16–9 = GP0–7. Bez odporů lze do patice zasunout propojky (piny 1↔16 … 8↔9). |
 | R1 | 330 Ω | (72; 82,5) | u pinu 1 (/RTL) |
-| C1, C2 | 47 µF, 100 nF | u pinů +5V | |
+| C1, C2 | 47 µF, 100 nF | u anody D1 (130,5; 81) a (136; 85,5) | rev 1.1: u Pico, jediné zátěže na +5 V (proudové špičky WiFi), ne u konektoru |
 | D1 | 1N5817 | (146; 80) | nad Pico (VSYS, pin 39) |
-| J2, RN2, C3 | microSD, 4× 10k SIP5, 100 nF | přední hrana pod Pico | volitelné (SD) |
+| J2, RN2, C3 | microSD, 4× 10k SIP5, 100 nF | přední hrana pod Pico, C3 těsně pod slotem (192; 141,5) | volitelné (SD). VDD karty (pin 4) je u hrany slotu. |
 | SW1 | Omron B3F-3150 | přední hrana | volitelné (RESET Pico) |
 | JP1, JP2 | lišta 1×3 + zkratovací propojka | (183; 67) a (188; 67), nad J4 | rev 1.1: volba režimu INT (1–2, nahoře) / BM (2–3, dole) |
 | J3 | lišta 1×20, 2,54 mm | pin 1 (150; 118,08), rot 90 | souběžně s piny Pico 1–20 (D0–7, A0–7, GND), 5,08 mm od řady patice (místo pro Dupont) |

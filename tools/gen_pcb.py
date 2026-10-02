@@ -39,9 +39,9 @@ PLACE = {
     'RN1': (90.0, 121.0, 0),   # rev 1.1: away from the Pico USB plug
     # /RTL series resistor next to bus pin 1
     'R1': (72.0, 82.5, 0),
-    # power: bulk + ceramic at the +5V bus pins, Schottky next to Pico VSYS (pin 39)
-    'C1': (71.5, 96.0, 270),
-    'C2': (72.0, 108.0, 0),
+    # power: bulk + ceramic next to D1 / Pico VSYS (the only +5V load), Schottky next to Pico VSYS (pin 39)
+    'C1': (130.5, 81.0, 270),   # rev 1.1: at D1 / Pico VSYS (the only +5V load), not at the bus connector
+    'C2': (136.0, 85.5, 0),
     'D1': (146.0, 80.0, 180),
     # logic analyser headers parallel to the Pico socket, 5.08 mm from the rows (room for Dupont plugs)
     'J3': (150.0, PICO_Y + 5.08, 90),           # pin i = Pico pin i (1..20)
@@ -52,7 +52,7 @@ PLACE = {
     # SD card at the front edge below the Pico, card opening at the edge (sticks out ~3 mm)
     'J2': (193.5, 131.0, 270),
     'RN2': (168.0, 145.0, 0),
-    'C3': (183.0, 145.0, 0),
+    'C3': (192.0, 141.5, 0),   # rev 1.1: right below the microSD slot (VDD = pin 4 at the slot edge)
     # Pico reset button at the front edge (plunger ~0.5 mm over the edge)
     'SW1': (194.08, 152.0, 270),
 }
