@@ -3,7 +3,8 @@ Light verze desky DPI-1: připojení Raspberry Pi Pico 2 W k počítačovému sy
 
 **DPI-1L** je karta na vnitřní sběrnici SAPI-1 (ARB-1C, CPU deska JPR-1V se Z80), na které je jen Pico 2 W,
 konektor sběrnice a pár pasivních dílů. Logické obvody na ní nejsou. Pico má přímo na GPIO
-A0–A7, D0–D7, /IOR, /IOW, RDY (WAIT), /INT0, /INTA, /RES a /RTL. Umí tedy emulovat libovolné **I/O porty**,
+A0–A7, D0–D7, /IOR, /IOW, RDY (WAIT), /RES a /RTL a podle propojek buď přerušení /INT0 a /INTA, nebo /HOLD a /HLDA
+(rev 1.1: částečný bus master pro I/O cykly, např. přístup k RAM disku ZRMD-1). Umí tedy emulovat libovolné **I/O porty**,
 ne paměť. Využívá toho, že GPIO RP2350 jsou při napájení 5V tolerantní. Volitelně se osazuje slot microSD
 a sériové rezistory na datové sběrnici.
 

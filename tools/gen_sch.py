@@ -131,6 +131,8 @@ PARTS = {
     'A1': ('Raspberry Pi', 'SC1634 (Pico 2 WH)', '358-SC1634'),
     'J3': ('Würth Elektronik', '61304011121 (lámací lišta 1x40)', '710-61304011121'),
     'J4': ('Würth Elektronik', '61304011121 (lámací lišta 1x40)', '710-61304011121'),
+    'JP1': ('Würth Elektronik', '61304011121 (lámací lišta 1x40)', '710-61304011121'),
+    'JP2': ('Würth Elektronik', '61304011121 (lámací lišta 1x40)', '710-61304011121'),
     'J1': ('Tesla', 'TY 517 62 11', ''),
     'J2': ('Molex', '104031-0811', '538-104031-0811'),
     'SW1': ('Omron', 'B3F-3150', '653-B3F-3150'),
@@ -276,7 +278,7 @@ FP_CP = 'Capacitor_THT:CP_Radial_D5.0mm_P2.00mm'
 
 # only I/O port signals are used, the rest of the bus stays unconnected
 BUSNET = {
-    1: '~{RTL}', 2: None, 3: 'RDY', 4: None, 5: None, 6: None, 7: None, 8: '~{RES}',
+    1: '~{RTL}', 2: '~{HOLD}', 3: 'RDY', 4: None, 5: '~{HLDA}', 6: None, 7: None, 8: '~{RES}',
     9: None, 10: '~{IOR}', 11: None, 12: '~{IOW}', 13: None, 14: None,
     15: '+5V', 16: '+5V', 17: '+5V', 18: '+5V', 19: 'GND', 20: 'GND', 21: None, 22: None,
     23: None, 24: None, 25: None, 26: None, 27: None, 28: None, 29: None, 30: None,
@@ -317,7 +319,7 @@ def build():
     pico = {'1': 'PD0', '2': 'PD1', '3': 'GND', '4': 'PD2', '5': 'PD3', '6': 'PD4', '7': 'PD5', '8': 'GND',
             '9': 'PD6', '10': 'PD7', '11': 'A0', '12': 'A1', '13': 'GND', '14': 'A2',
             '15': 'A3', '16': 'A4', '17': 'A5', '18': 'GND', '19': 'A6', '20': 'A7',
-            '21': '~{IOR}', '22': '~{IOW}', '23': 'GND', '24': 'RDY', '25': '~{INT0}', '26': '~{INTA}',
+            '21': '~{IOR}', '22': '~{IOW}', '23': 'GND', '24': 'RDY', '25': 'P_INT0_HOLD', '26': 'P_INTA_HLDA',
             '27': '~{RES}', '28': 'GND', '29': '~{P_RTL}', '30': '~{RUN}', '31': 'SD_SCK', '32': 'SD_MOSI',
             '33': 'GND', '34': 'SD_MISO', '35': None, '36': '+3V3', '37': '3V3_EN', '38': 'GND', '39': 'VSYS',
             '40': 'VBUS'}
@@ -325,7 +327,7 @@ def build():
           fp='Module:RaspberryPi_Pico_Common_THT', ref_at=(210.82, 60.96, 'left'), val_at=(233.68, 60.96, 'left'))
     add_text('Pico 2 W v patici (2x dutá lišta 1x20), anténa k přední hraně', 228.6, 146.05)
     add_text('GP0-22 jsou 5V tolerantní (FT) při napájeném IOVDD, GP26-28 ne (jen SD karta)', 228.6, 149.86)
-    add_text('RDY, /INT0, /RTL: open-drain (výstup 0, přepíná se směr). Pull-upy jsou na JPR-1V.', 228.6, 153.67)
+    add_text('RDY, /INT0, /HOLD, /RTL: open-drain (výstup 0, přepíná se směr). Pull-upy jsou na JPR-1V.', 228.6, 153.67)
 
     # ---- power
     place('Device:D_Schottky', 'D1', '1N5817', 330.2, 63.5, {'2': '+5V', '1': 'VSYS'}, rot=0,
@@ -366,6 +368,18 @@ def build():
           ref_at=(152.4, 200.66), val_at=(152.4, 256.54))
     add_text('Měřicí lišty souběžně s paticí Pico (logický analyzátor), 5,08 mm od řad patice', 127.0, 195.58, 1.5)
 
+    # ---- rev 1.1: mode jumpers - interrupts (INT) or partial bus master for I/O cycles (BM)
+    place('Connector_Generic:Conn_01x03', 'JP1', 'INT0 / HOLD', 114.3, 160.02,
+          {'1': '~{INT0}', '2': 'P_INT0_HOLD', '3': '~{HOLD}'},
+          fp='Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical',
+          ref_at=(114.3, 153.67), val_at=(114.3, 166.37))
+    place('Connector_Generic:Conn_01x03', 'JP2', 'INTA / HLDA', 142.24, 160.02,
+          {'1': '~{INTA}', '2': 'P_INTA_HLDA', '3': '~{HLDA}'},
+          fp='Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical',
+          ref_at=(142.24, 153.67), val_at=(142.24, 166.37))
+    add_text('Režim (rev 1.1): propojky 1-2 = přerušení INT0/INTA, 2-3 = bus master pro I/O (HOLD/HLDA)', 127.0, 146.05)
+    add_text('Obě propojky přepínat současně, režim je nutné nastavit i ve firmwaru', 127.0, 149.86)
+
 
 def write():
     build()
@@ -373,10 +387,10 @@ def write():
     sch = [S('kicad_sch'), [S('version'), 20250114], [S('generator'), 'eeschema'], [S('generator_version'), '9.0'],
            [S('uuid'), ROOT_UUID], [S('paper'), 'A3'],
            [S('title_block'), [S('title'), 'DPI-1L - Raspberry Pi Pico 2 W pro SAPI-1 (light, jen I/O porty)'],
-            [S('date'), '2026-10-01'], [S('rev'), '1.0'], [S('company'), 'SAPI-1 / 8bity.cz'],
+            [S('date'), '2026-10-02'], [S('rev'), '1.1'], [S('company'), 'SAPI-1 / 8bity.cz'],
             [S('comment'), 1, 'Karta na sběrnici ARB-1C (JPR-1V, Z80), bez logických obvodů. Popis: docs/navrh.md'],
             [S('comment'), 2, 'GP0-7 D0-7, GP8-15 A0-7, GP16 /IOR, GP17 /IOW, GP18 RDY'],
-            [S('comment'), 3, 'GP19 /INT0, GP20 /INTA, GP21 /RES, GP22 /RTL, GP26-28 SD (SPI1)']],
+            [S('comment'), 3, 'GP19 /INT0 nebo /HOLD (JP1), GP20 /INTA nebo /HLDA (JP2), GP21 /RES, GP22 /RTL, GP26-28 SD']],
            lib_syms] + items + [[S('sheet_instances'), [S('path'), '/', [S('page'), '1']]],
                                 [S('embedded_fonts'), S('no')]]
     path = os.path.join(ROOT, 'DPI-1L.kicad_sch')

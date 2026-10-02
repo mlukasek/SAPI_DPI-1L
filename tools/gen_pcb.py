@@ -46,6 +46,9 @@ PLACE = {
     # logic analyser headers parallel to the Pico socket, 5.08 mm from the rows (room for Dupont plugs)
     'J3': (150.0, PICO_Y + 5.08, 90),           # pin i = Pico pin i (1..20)
     'J4': (150.0, PICO_Y - 17.78 - 5.08, 90),   # pin i = Pico pin 41-i (40..21)
+    # rev 1.1 mode jumpers above J4 (GP19 = Pico pin 25, GP20 = pin 26): pin 1 = INT side, pin 3 = BM side
+    'JP1': (183.0, 67.0, 0),
+    'JP2': (188.0, 67.0, 0),
     # SD card at the front edge below the Pico, card opening at the edge (sticks out ~3 mm)
     'J2': (193.5, 131.0, 270),
     'RN2': (168.0, 145.0, 0),
@@ -144,7 +147,7 @@ def label(net):
     if n.startswith('PD'):          # Pico side of RN1 = data bus
         n = 'D' + n[2:]
     return {'SD_SCK': 'SCK', 'SD_MOSI': 'MOSI', 'SD_MISO': 'MISO', '3V3_EN': 'EN', '/P_RTL': '/RTL',
-            '+3V3': '3V3'}.get(n, n)
+            '+3V3': '3V3', 'P_INT0_HOLD': 'INT0/HOLD', 'P_INTA_HLDA': 'INTA/HLDA'}.get(n, n)
 
 
 def pin_labels(board, nets):
@@ -200,7 +203,14 @@ def main():
     # texts
     text(board, 'SAPI-1  DPI-1L', 157.0, 172.0, 3.0, thick=0.5)
     text(board, 'Raspberry Pi Pico 2 W interface (light, I/O)', 157.0, 176.5, 1.5)
-    text(board, 'rev 1.0  2026-10  8bity.cz', 157.0, 179.8, 1.2, thick=0.18)
+    text(board, 'rev 1.1  2026-10  8bity.cz', 157.0, 179.8, 1.2, thick=0.18)
+    # mode jumpers: 1-2 = interrupts, 2-3 = bus master (both jumpers in the same position)
+    text(board, 'INT', 185.5, 64.6, 1.0, thick=0.15)
+    text(board, 'BM', 185.5, 74.6, 1.0, thick=0.15)
+    text(board, 'INT0', 180.7, 67.0, 0.8, thick=0.12, justify='right')
+    text(board, 'HOLD', 180.7, 72.08, 0.8, thick=0.12, justify='right')
+    text(board, 'INTA', 190.3, 67.0, 0.8, thick=0.12, justify='left')
+    text(board, 'HLDA', 190.3, 72.08, 0.8, thick=0.12, justify='left')
     text(board, 'USB', 140.0, 104.1, 1.2, thick=0.18)
     text(board, 'SBERNICE', 69.0, 170.0, 1.2, rot=90, thick=0.18)
     # card name along the bus edge above the connector, like the original SAPI cards (AND-1Z ...)

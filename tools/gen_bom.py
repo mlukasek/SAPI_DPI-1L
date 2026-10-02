@@ -20,6 +20,7 @@ HEADER_PN = '710-61304011121'   # break-away strip 1x40, pins counted below
 EXTRA = [
     ('571-1-2199298-4', 'TE Connectivity', '1-2199298-4', 1, 'Patice DIP-16 300 mil (RN1, nebo propojky)', 'RN1'),
     ('200-SSW12001GS', 'Samtec', 'SSW-120-01-G-S', 2, 'Dutinková lišta 1x20 2,54 mm (patice Pico)', 'A1'),
+    ('200-SNT100BKT', 'Samtec', 'SNT-100-BK-T', 2, 'Zkratovací propojka (jumper) 2,54 mm, volba režimu INT/BM', 'JP1,JP2'),
 ]
 
 

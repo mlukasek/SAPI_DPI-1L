@@ -15,11 +15,12 @@ sdílet firmware.
 |---|---|
 | Modul | Raspberry Pi Pico 2 W (RP2350A + CYW43439) v patici (2× dutinková lišta 1×20) |
 | Formát | Plný **150 × 140 mm**, jako DPI-1 (sedí ve vodítkách). Anténa k přední hraně nad výřezem v DPS. |
-| Sběrnice | A0–A7, D0–D7, /IOR, /IOW, RDY, /INT0, /INTA, /RES, /RTL. Všechno **přímo na GPIO**, bez bufferů. |
+| Sběrnice | A0–A7, D0–D7, /IOR, /IOW, RDY, /RES, /RTL a podle propojek JP1/JP2 buď /INT0 + /INTA (režim INT), nebo /HOLD + /HLDA (režim BM, rev 1.1). Všechno **přímo na GPIO**, bez bufferů. |
 | Napájení | +5 V sběrnice → **1N5817** → VSYS, kondenzátor. USB a sběrnici lze připojit současně. |
 | Volitelné | Slot microSD (SMD, jako DPI-1), tlačítko RUN (reset Pico), **sériové rezistory na D0–D7**, měřicí lišty J3/J4 pro logický analyzátor (doplněno 2026-10-01) |
 | Nutné | **R1 330 Ω v sérii s /RTL** (omezí proud do GPIO při vybíjení 20 µF na JPR-1V, viz níže) |
-| Bez | bus master, emulace paměti, MAP1/2, /INT1 (NMI), /M1, stavový registr, latche, OLED, UART |
+| Bez | plný bus master (A8–A15, /MR, /MW), emulace paměti, MAP1/2, /INT1 (NMI), /M1, stavový registr, latche, OLED, UART |
+| Rev 1.1 (2026-10-02) | **Částečný bus master** jen pro I/O cykly: přes /HOLD a /HLDA zastavit CPU a přistupovat na portové karty (např. číst a zapisovat obsah RAM disku ZRMD-1). Volí se propojkami JP1/JP2 místo /INT0 a /INTA. /RTL zůstává. |
 
 ## Proč to jde bez převodníků úrovní (ověřeno v datasheetu RP2350)
 
@@ -64,8 +65,8 @@ SD kartě (3,3 V).
 | GP16 | /IOR | 10 | IN | pull-up 10k je na backplane |
 | GP17 | /IOW | 12 | IN | pull-up 10k je na backplane |
 | GP18 | RDY | 3 | OD | L = WAIT. Pull-up 1k na JPR-1V (→ ~5 mA). **Stejný GPIO jako DPI-1.** |
-| GP19 | /INT0 | 62 | OD | → Z80 /INT. Pull-up 1k na JPR-1V (R8). |
-| GP20 | /INTA | 61 | IN | potvrzení přerušení (= /IORQ + /M1 na JPR-1V). Pico může dodat vektor (IM2). |
+| GP19 | /INT0 **nebo** /HOLD (JP1) | 62 / 2 | OD | /INT0 → Z80 /INT, /HOLD → Z80 /BUSRQ. Pull-up 1k na JPR-1V (R8) mají oba. |
+| GP20 | /INTA **nebo** /HLDA (JP2) | 61 / 5 | IN | /INTA = potvrzení přerušení (= /IORQ + /M1 na JPR-1V), Pico může dodat vektor (IM2). /HLDA = Z80 /BUSAK (74LS125 na JPR-1V). |
 | GP21 | /RES | 8 | IN | reset systému (= /CLR z JPR-1V, buzený LS125). Zároveň indikuje vypnuté SAPI (viz pravidla). |
 | GP22 | /RTL | 1 | OD | žádost o reset SAPI (jako tlačítko), **přes R1 330 Ω** |
 | GP26 | SD_SCK | – | | SPI1. **Shodné s DPI-1 a MZPico.** |
@@ -113,7 +114,7 @@ Podrobný seznam všech desek SAPI-1 (kategorie A/B/C, porty, jak emulovat): [em
 1. **SAPI vypnuté, Pico na USB:** sběrnice je bez napětí, takže /IOR a /IOW se čtou jako L (aktivní).
    Firmware **nesmí budit D0–D7**, dokud je /RES = L, ani když jsou /IOR a /IOW aktivní současně.
    Jinak by napájel nenapájené SAPI přes ochranné diody vstupů. /RES = L současně znamená „SAPI v resetu nebo vypnuté“.
-2. **Open-drain výstupy RDY, /INT0 a /RTL:** OUT = 0 trvale, ovládat jen směr. **Nikdy nebudit H**, bojovalo by to
+2. **Open-drain výstupy RDY, /INT0, /HOLD a /RTL:** OUT = 0 trvale, ovládat jen směr. **Nikdy nebudit H**, bojovalo by to
    s dalšími OC výstupy na sběrnici.
 3. **D0–D7 budit jen během vlastního /IOR** (nebo /INTA při dodání vektoru). Po náběžné hraně /IOR co nejdřív
    do Z. Použít INPUT_SYNC_BYPASS na vstupech sběrnice (jinak přidává 2 takty zpoždění).
@@ -154,6 +155,49 @@ Podrobný seznam všech desek SAPI-1 (kategorie A/B/C, porty, jak emulovat): [em
 - **Datová sběrnice JPR-1V:** 74LS245, DIR k CPU při /MR, /IOR a /INTA. Karta tedy smí budit D0–D7 během svého
   /IOR a při /INTA (vektor IM2).
 
+## Rev 1.1: režim INT / BM (částečný bus master)
+
+Propojky JP1 (GP19) a JP2 (GP20), lišty 1×3 se zkratovací propojkou. **Obě musí být ve stejné poloze** a stejný režim
+musí být nastavený i ve firmwaru, protože firmware polohu propojek nepozná.
+
+| Poloha | JP1 (GP19) | JP2 (GP20) | Režim |
+|---|---|---|---|
+| 1–2 (INT, nahoře) | /INT0 (pin 62) | /INTA (pin 61) | přerušení pro emulované karty, vektor IM2 |
+| 2–3 (BM, dole) | /HOLD (pin 2) | /HLDA (pin 5) | částečný bus master pro I/O cykly |
+
+/INTA podle rešerše žádná emulovatelná karta nepotřebuje (viz `emulace_desek.md`). /INT0 používají hlavně sériové karty
+a RTC, řada ovladačů se ale na stav jen dotazuje. /RTL zůstává vždy, protože je to jediný skutečný reset (doplňuje bus master: po
+nahrání dat do RAM disku lze SAPI resetovat).
+
+### Proč stačí /HOLD a /HLDA
+
+Při /HLDA = L je JPR-1V odpojená:
+- /IOR, /IOW, /MR a /MW jsou v Z a drží je pull-upy 10k na backplane.
+- Datový buffer 74LS245 je vypnutý.
+- Adresní buffery 8282 na ARB-1C se odpojí přes /AEN. **JP3 na ARB-1C musí být v poloze 2–3**, což je standard a stejný požadavek jako u DPI-1.
+
+Pico pak budí A0–A7, D0–D7, /IOR a /IOW samo. A8–A15 plavou a /MR a /MW zůstanou neaktivní, takže to stačí na karty,
+které dekódují jen A0–A7.
+
+**ZRMD-1** (ověřeno z rovnic GAL na sapi.cz):
+- Dekóduje jen A0–A7, /IOR a /IOW, **/AEN nepoužívá**. Cykly od Pico proto obslouží.
+- Registry 61h–63h (adresa) jsou **jen zápisové**, 60h jsou data s autoinkrementem. Bity 6 a 7 v 63h jsou **MAP1/MAP2**.
+
+### Pravidla pro firmware v režimu BM
+
+1. Začít jen při /RES = H a /HLDA = H. Je-li /HLDA v L už předem, sběrnici má jiný DMA master (např. MFC-1A), a pak nic nedělat.
+2. /HOLD stáhnout do L a čekat na /HLDA = L s timeoutem. Z80 uvolní sběrnici na konci aktuálního strojového cyklu.
+3. Nejdřív /IOR a /IOW přepnout na výstup v H, pak A0–A7. Cykly dělat se stroby ≥ 300–500 ns (jako sběrnice 2 MHz),
+   D0–D7 budit jen při zápisu.
+4. Konec: A0–A7, D0–D7, /IOR a /IOW vrátit do Z, **teprve potom** uvolnit /HOLD.
+5. **Krátké dávky.** Během HOLD Z80 neobnovuje DRAM (RAM-1Z apod.), proto držet HOLD nejvýš stovky µs a pak nechat CPU běžet.
+6. **Obnovit stav ZRMD-1, který program rozpracoval.** DPI-1L vidí všechny cykly na sběrnici. Průběžně si pamatuje
+   poslední zápisy do 61h–63h a počet přístupů na 60h a po dávce zapíše zpět stejný ukazatel a hlavně stejné bity MAP1/MAP2.
+   Pokud zápis do 63h od posledního /RES neviděl, do 63h zapisovat nesmí.
+7. Zastavení CPU zdrží přerušení a příjem skutečných sériových karet a nesmí přijít během operace s disketou.
+   Přenosy dělat, když systém nic nedělá, nebo s potvrzením z webu.
+8. Při /RES = L (SAPI v resetu nebo vypnuté) se /HLDA čte jako L. Proto rozhoduje vždy nejdřív /RES.
+
 ## Sériové rezistory D0–D7 (volitelné)
 
 - **RN1 = 8× 100 Ω izolovaná síť v DIP16** (např. Bourns 4116R-1-101), DIL v SAPI stylu.
@@ -178,7 +222,7 @@ Podrobný seznam všech desek SAPI-1 (kategorie A/B/C, porty, jak emulovat): [em
 - Výška ≤ 15 mm (rozteč slotů 20 mm). Pico v patici má ~13–14 mm.
 - Vedení sběrnice ke Pico je dlouhé ~90 mm. Při 2 MHz a pomalém slew rate to nevadí, backplane je delší.
 
-## Deska rev 1.0 – stav (2026-10-01)
+## Deska – stav (rev 1.0 2026-10-01, rev 1.1 2026-10-02)
 
 - Soubory: `DPI-1L.kicad_pro`, `.kicad_sch` (A3, 1 list), `.kicad_pcb`. Vygenerováno skripty v `tools/`
   (převzaté z DPI-1), od teď se upravuje ručně v KiCadu.
@@ -200,6 +244,7 @@ Podrobný seznam všech desek SAPI-1 (kategorie A/B/C, porty, jak emulovat): [em
 | D1 | 1N5817 | (146; 80) | nad Pico (VSYS, pin 39) |
 | J2, RN2, C3 | microSD, 4× 10k SIP5, 100 nF | přední hrana pod Pico | volitelné (SD) |
 | SW1 | Omron B3F-3150 | přední hrana | volitelné (RESET Pico) |
+| JP1, JP2 | lišta 1×3 + zkratovací propojka | (183; 67) a (188; 67), nad J4 | rev 1.1: volba režimu INT (1–2, nahoře) / BM (2–3, dole) |
 | J3 | lišta 1×20, 2,54 mm | pin 1 (150; 118,08), rot 90 | souběžně s piny Pico 1–20 (D0–7, A0–7, GND), 5,08 mm od řady patice (místo pro Dupont) |
 | J4 | lišta 1×20, 2,54 mm | pin 1 (150; 90,14), rot 90 | souběžně s piny Pico 40–21 (VBUS, VSYS, 3V3, EN, SD, /RUN, /RTL, /RES, /INTA, /INT0, RDY, /IOW, /IOR, GND). Pin 6 (ADC_VREF) NC. |
 
@@ -212,7 +257,8 @@ Podrobný seznam všech desek SAPI-1 (kategorie A/B/C, porty, jak emulovat): [em
 - [x] Datasheet RP2350: FT piny GP0–25 do 5,5 V při IOVDD 3,3 V, VIH 2,0 V a VIL 0,8 V, ADC piny nejsou FT.
 - [ ] Délka pulzu /RES po /RTL změřit (74LS123, R10 15k, CA 1 nF → odhad 5–7 µs).
 - [x] Rozmístění: Pico u přední hrany (anténa), o 30 mm níž než na DPI-1.
-- [x] Gerbery pro JLCPCB vygenerované (2026-10-01).
+- [x] Gerbery pro JLCPCB vygenerované (rev 1.0 2026-10-01, objednáno; rev 1.1 2026-10-02).
+- [ ] Ze schématu ZRMD-1 ověřit, zda /RES nuluje registry 61h–63h (a tím MAP1/MAP2). Důležité pro pravidlo 6 režimu BM.
 - [x] Footprint FRB ověřen podle katalogu TESLA a desky DTR-1 (viz podklady.md). Kupovat **TY 517 6211/62** (M1,6, ne varianta 6241 s M2,5).
 - [ ] Před objednáním: čísla v košíku Mouseru.
 - [ ] Společné portové rozhraní DPI-1 / DPI-1L (adresa, např. okno v 80h–BFh, konfigurovatelné).

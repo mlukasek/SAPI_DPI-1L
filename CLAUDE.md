@@ -26,5 +26,7 @@ Autor: Martin Lukášek (mlukasek, 8bity.cz). Komunikace s autorem **česky**.
 - 2026-10-01: návrh a rozhodnutí v `docs/navrh.md`. **HW rev 1.0 hotový:** schéma a DPS (ERC/DRC bez chyb),
   naroutováno Freeroutingem. Výrobní data v `production/` vygenerovaná 2026-10-01 na pokyn autora
   (gerber zip JLCPCB, BOM Mouser, STEP). Push jen na výslovný pokyn.
+- 2026-10-02: **rev 1.1** – propojky JP1/JP2: režim INT (/INT0, /INTA) nebo BM (částečný bus master /HOLD, /HLDA pro I/O
+  cykly, např. přístup k ZRMD-1). Rev 1.0 objednána, rev 1.1 doobjednána. Pravidla pro firmware v `docs/navrh.md`.
 - Úpravy dělat ručně v KiCadu. `tools/build_pcb.sh` desku přegeneruje a ruční změny ztratí (viz `tools/README.md`).
 - Další krok: firmware (společný s DPI-1, typ desky se volí při překladu), společné portové rozhraní pro Z80.

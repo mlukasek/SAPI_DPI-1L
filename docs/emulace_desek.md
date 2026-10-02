@@ -7,7 +7,8 @@ stránka neuvádí, je to poznamenáno (např. „odvozeno z PROM“). Před imp
 ## Co DPI-1L umí (kritéria)
 
 - **Vidí:** A0–A7, D0–D7, /IOR, /IOW, tedy libovolné I/O porty 00h–FFh s dekódováním v softwaru. Dále RDY (WAIT), /INT0 včetně vektoru IM2 při /INTA, čtení /RES a buzení /RTL.
-- **Nevidí:** A8–A15, /MR, /MW (žádná paměť ROM/RAM/videopaměť), MAP1/MAP2, /INT1 (NMI), /HOLD /HLDA (žádné DMA), /M1, FI2, STSTB.
+- **Nevidí:** A8–A15, /MR, /MW (žádná paměť ROM/RAM/videopaměť), MAP1/MAP2, /INT1 (NMI), /M1, FI2, STSTB.
+- **Rev 1.1:** propojkami JP1/JP2 jde místo /INT0 a /INTA zapojit /HOLD a /HLDA, tedy částečný bus master jen pro I/O cykly. Karta pak umí zastavit CPU a sama přistupovat na skutečné portové karty, např. číst a zapisovat RAM disk ZRMD-1. DMA do paměti (náhrada 8257) to neumožní, chybí A8–A15, /MR a /MW.
 - **Fyzicky má jen** WiFi, USB (CDC/MSC), microSD a flash Pico. Emulovaná funkce proto musí být virtuální: soubor nebo obraz na SD, síť (telnet/TCP, web, MQTT), USB terminál, čas z NTP.
 
 | Kategorie | Význam | Počet |

@@ -1,6 +1,8 @@
-# Výrobní data DPI-1L rev 1.0 (JLCPCB)
+# Výrobní data DPI-1L rev 1.1 (JLCPCB)
 
-`DPI-1L_rev1.0_JLCPCB_gerber.zip` nahrát na https://cart.jlcpcb.com/quote (obsah zipu je i ve složce `gerber/`).
+`DPI-1L_rev1.1_JLCPCB_gerber.zip` nahrát na https://cart.jlcpcb.com/quote (obsah zipu je i ve složce `gerber/`).
+
+Rev 1.1 (2026-10-02) přidává propojky JP1/JP2 (režim INT/BM, /HOLD a /HLDA). Rev 1.0 byla objednána 2026-10-01, její data jsou v historii gitu.
 
 ## Parametry objednávky
 
@@ -32,13 +34,14 @@ Náhledy jsou v `docs/DPI-1L_3d.png` a `docs/DPI-1L_3d_bottom.png`.
 ## BOM pro Mouser
 
 `DPI-1L_BOM_Mouser.csv` se nahrává do Mouser BOM Tool (https://www.mouser.com/bom/). Obsahuje i díly, které
-nejsou ve schématu: patici DIP-16 pro RN1 a dutinkové lišty pod Pico. Měřicí lišty J3/J4 se lámou z jedné lišty 1×40. Generuje se skriptem
+nejsou ve schématu: patici DIP-16 pro RN1, dutinkové lišty pod Pico a 2 zkratovací propojky pro JP1/JP2. Měřicí lišty J3/J4 se lámou z jedné lišty 1×40. Generuje se skriptem
 `python tools/gen_bom.py` z polí Manufacturer, MPN a Mouser ve schématu.
 
 - Čísla 4116R (652-4116R-1LF-100), 330R a patice DIP-16 (571-1-2199298-4) jsou odvozená z řady, potvrdí je košík Mouseru.
   Ostatní jsou převzatá z DPI-1.
 - Konektor FRB TY 517 62 11 Mouser nemá, je třeba ho sehnat jinde.
 - Volitelné díly: J2 + RN2 + C3 (microSD), SW1 (RESET Pico), J3/J4 (měřicí lišty), RN1 (místo něj propojky v patici).
+  JP1/JP2 osadit vždy, případně je nahradit drátovou propojkou ve zvoleném režimu.
 
 Regenerace (KiCad 10):
 ```

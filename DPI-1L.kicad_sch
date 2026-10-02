@@ -6,12 +6,12 @@
 	(paper "A3")
 	(title_block
 		(title "DPI-1L - Raspberry Pi Pico 2 W pro SAPI-1 (light, jen I/O porty)")
-		(date "2026-10-01")
-		(rev "1.0")
+		(date "2026-10-02")
+		(rev "1.1")
 		(company "SAPI-1 / 8bity.cz")
 		(comment 1 "Karta na sběrnici ARB-1C (JPR-1V, Z80), bez logických obvodů. Popis: docs/navrh.md")
 		(comment 2 "GP0-7 D0-7, GP8-15 A0-7, GP16 /IOR, GP17 /IOW, GP18 RDY")
-		(comment 3 "GP19 /INT0, GP20 /INTA, GP21 /RES, GP22 /RTL, GP26-28 SD (SPI1)")
+		(comment 3 "GP19 /INT0 nebo /HOLD (JP1), GP20 /INTA nebo /HLDA (JP2), GP21 /RES, GP22 /RTL, GP26-28 SD")
 	)
 	(lib_symbols
 		(symbol "SAPI:SAPI_Bus_62"
@@ -5970,6 +5970,193 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "Connector_Generic:Conn_01x03"
+			(pin_names
+				(offset 1.016)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "J"
+				(at 0 5.08 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "Conn_01x03"
+				(at 0 -5.08 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "connector"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "Connector*:*_1x??_*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "Conn_01x03_1_1"
+				(rectangle
+					(start -1.27 3.81)
+					(end 1.27 -3.81)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(rectangle
+					(start -1.27 2.667)
+					(end 0 2.413)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -1.27 0.127)
+					(end 0 -0.127)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -1.27 -2.413)
+					(end 0 -2.667)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(pin passive line
+					(at -5.08 2.54 0)
+					(length 3.81)
+					(name "Pin_1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 0 0)
+					(length 3.81)
+					(name "Pin_2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 -2.54 0)
+					(length 3.81)
+					(name "Pin_3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 	)
 	(symbol
 		(lib_id "SAPI:SAPI_Bus_62")
@@ -6257,9 +6444,26 @@
 		)
 		(uuid "05161333-123c-5497-8f70-fac9da9fc9b4")
 	)
-	(no_connect
-		(at 71.12 72.39)
-		(uuid "06dc4fcb-e215-502e-a91f-74d7fbce90b7")
+	(wire
+		(pts
+			(xy 71.12 72.39)
+			(xy 73.66 72.39)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "39a7e515-2d74-5240-92d5-8fab61f30d1b")
+	)
+	(label "~{HOLD}"
+		(at 73.66 72.39 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "859352e7-0e5f-58f3-9665-d8293c7c0eff")
 	)
 	(wire
 		(pts
@@ -6286,9 +6490,26 @@
 		(at 71.12 74.93)
 		(uuid "1217613b-2fb0-5909-b7f2-8f8cb530f2eb")
 	)
-	(no_connect
-		(at 30.48 77.47)
-		(uuid "af019836-f1dd-556b-8a94-a906d04c7d85")
+	(wire
+		(pts
+			(xy 30.48 77.47)
+			(xy 27.94 77.47)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "382dbb81-4f37-5603-ad4e-06d6d658c4b2")
+	)
+	(label "~{HLDA}"
+		(at 27.94 77.47 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "02712f2d-e424-5bed-981e-18bdbb40eefe")
 	)
 	(no_connect
 		(at 71.12 77.47)
@@ -8531,7 +8752,7 @@
 		)
 		(uuid "59dfc2cb-fcfb-5711-9786-e0e2bc26e99b")
 	)
-	(label "~{INT0}"
+	(label "P_INT0_HOLD"
 		(at 254 96.52 0)
 		(effects
 			(font
@@ -8539,7 +8760,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "0b3932d7-3168-53cb-b551-c812c57affcf")
+		(uuid "c192f77a-6cd4-52ae-9d2d-6712a71ed2bc")
 	)
 	(wire
 		(pts
@@ -8552,7 +8773,7 @@
 		)
 		(uuid "c5b9c0b3-0ffd-5d2d-a6bd-2e11757def40")
 	)
-	(label "~{INTA}"
+	(label "P_INTA_HLDA"
 		(at 254 99.06 0)
 		(effects
 			(font
@@ -8560,7 +8781,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "9b17a2ce-8092-521e-804b-afe364378ba8")
+		(uuid "bb64994c-1f00-5dcb-874d-8761d3437e4c")
 	)
 	(wire
 		(pts
@@ -8965,7 +9186,7 @@
 		)
 		(uuid "637a0568-c73e-5452-9e54-3dd611b10fb1")
 	)
-	(text "RDY, /INT0, /RTL: open-drain (výstup 0, přepíná se směr). Pull-upy jsou na JPR-1V."
+	(text "RDY, /INT0, /HOLD, /RTL: open-drain (výstup 0, přepíná se směr). Pull-upy jsou na JPR-1V."
 		(exclude_from_sim no)
 		(at 228.6 153.67 0)
 		(effects
@@ -8973,7 +9194,7 @@
 				(size 1.27 1.27)
 			)
 		)
-		(uuid "963bfc5c-f431-59a0-a67f-41d777e279ee")
+		(uuid "3b4531b9-3ecd-59a7-ae7b-0da15d6a85bb")
 	)
 	(symbol
 		(lib_id "Device:D_Schottky")
@@ -11986,7 +12207,7 @@
 		)
 		(uuid "5b25fca9-579e-5329-a6a8-1ef94acd92dc")
 	)
-	(label "~{INTA}"
+	(label "P_INTA_HLDA"
 		(at 160.02 241.3 0)
 		(effects
 			(font
@@ -11994,7 +12215,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "c1e3c821-d6b2-5ecf-92dd-f25fd76d4627")
+		(uuid "30f141f2-39c0-52f7-8b16-679ac918a795")
 	)
 	(wire
 		(pts
@@ -12007,7 +12228,7 @@
 		)
 		(uuid "438e4469-2dfb-53d1-9bd6-c4045c0b073c")
 	)
-	(label "~{INT0}"
+	(label "P_INT0_HOLD"
 		(at 160.02 243.84 0)
 		(effects
 			(font
@@ -12015,7 +12236,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "4a47196e-31a7-5789-92ab-f6f4b87ce88a")
+		(uuid "a291b98a-02ba-54bc-a3ea-151a7d5acecc")
 	)
 	(wire
 		(pts
@@ -12380,6 +12601,328 @@
 			)
 		)
 		(uuid "b522a5a6-7777-5469-9370-faa420d994be")
+	)
+	(symbol
+		(lib_id "Connector_Generic:Conn_01x03")
+		(at 114.3 160.02 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "e50499ba-9f2e-524e-9845-e00c7cf0e4d0")
+		(property "Reference" "JP1"
+			(at 114.3 153.67 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "INT0 / HOLD"
+			(at 114.3 166.37 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical"
+			(at 114.3 160.02 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 114.3 160.02 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer" "Würth Elektronik"
+			(at 114.3 160.02 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "61304011121 (lámací lišta 1x40)"
+			(at 114.3 160.02 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Mouser" "710-61304011121"
+			(at 114.3 160.02 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "4157d6b4-b0a1-533f-8cfa-874cb1f7462d")
+		)
+		(pin "2"
+			(uuid "8bf1c8d3-b2e3-54cb-835b-731e97ba8698")
+		)
+		(pin "3"
+			(uuid "fba5d2eb-9c70-5a27-8f88-b6c78386d6d5")
+		)
+		(instances
+			(project "DPI-1L"
+				(path "/b70de5b9-d59b-57ef-8fed-22d28c754496"
+					(reference "JP1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 109.22 157.48)
+			(xy 106.68 157.48)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ae525822-44ba-5aad-9165-ee9073c5b07e")
+	)
+	(label "~{INT0}"
+		(at 106.68 157.48 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "8a1099c2-cd67-5b35-a0ba-db46b7f205aa")
+	)
+	(wire
+		(pts
+			(xy 109.22 160.02)
+			(xy 106.68 160.02)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "45cde176-9709-517f-842d-862af50f02fa")
+	)
+	(label "P_INT0_HOLD"
+		(at 106.68 160.02 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "5effb5f7-71b5-5e48-931d-35d7eb4f5e9b")
+	)
+	(wire
+		(pts
+			(xy 109.22 162.56)
+			(xy 106.68 162.56)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1c756896-47b4-5cd9-ad32-094f73e29374")
+	)
+	(label "~{HOLD}"
+		(at 106.68 162.56 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "3216207e-edf1-5a0c-b5ee-d8e07ebcd350")
+	)
+	(symbol
+		(lib_id "Connector_Generic:Conn_01x03")
+		(at 142.24 160.02 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "ff410a74-0e06-5b48-91ee-269fcd7c33a8")
+		(property "Reference" "JP2"
+			(at 142.24 153.67 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "INTA / HLDA"
+			(at 142.24 166.37 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical"
+			(at 142.24 160.02 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 142.24 160.02 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer" "Würth Elektronik"
+			(at 142.24 160.02 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "61304011121 (lámací lišta 1x40)"
+			(at 142.24 160.02 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Mouser" "710-61304011121"
+			(at 142.24 160.02 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "2ecd7269-f25c-5a99-a1b8-1d02a6c504cf")
+		)
+		(pin "2"
+			(uuid "8733cf2b-3c45-586c-bc47-397ed1155bdf")
+		)
+		(pin "3"
+			(uuid "d6ffe8cc-f993-5e6c-bcb9-767205bfa8d8")
+		)
+		(instances
+			(project "DPI-1L"
+				(path "/b70de5b9-d59b-57ef-8fed-22d28c754496"
+					(reference "JP2")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 137.16 157.48)
+			(xy 134.62 157.48)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "21df8a5b-407e-5b29-8227-31433262e9a0")
+	)
+	(label "~{INTA}"
+		(at 134.62 157.48 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "6d2116b5-167e-5d0e-bda4-e34199b9d663")
+	)
+	(wire
+		(pts
+			(xy 137.16 160.02)
+			(xy 134.62 160.02)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c72fb898-222b-5d41-a8b9-33ed54c1aa97")
+	)
+	(label "P_INTA_HLDA"
+		(at 134.62 160.02 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "e66af99a-269f-5b78-9a88-827b6639e16b")
+	)
+	(wire
+		(pts
+			(xy 137.16 162.56)
+			(xy 134.62 162.56)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4ec5b677-2cd3-5150-8a0d-39120e6dbe59")
+	)
+	(label "~{HLDA}"
+		(at 134.62 162.56 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "e1b82de5-f202-536c-a1e0-8082a5405dc9")
+	)
+	(text "Režim (rev 1.1): propojky 1-2 = přerušení INT0/INTA, 2-3 = bus master pro I/O (HOLD/HLDA)"
+		(exclude_from_sim no)
+		(at 127 146.05 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+		(uuid "4edce4ac-0c34-5775-b672-ff3e3566d7e2")
+	)
+	(text "Obě propojky přepínat současně, režim je nutné nastavit i ve firmwaru"
+		(exclude_from_sim no)
+		(at 127 149.86 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+		(uuid "0fa76cdd-7e25-561c-abcc-f3f35f2ce7b0")
 	)
 	(sheet_instances
 		(path "/"

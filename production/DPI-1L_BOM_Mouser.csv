@@ -9,6 +9,7 @@
 652-4116R-1LF-100,Bourns,4116R-1-101LF,1,"Odporová síť 8x 100R izolovaná DIP16 (volitelné, jinak propojky)",RN1
 652-4605X-1LF-10K,Bourns,4605X-101-103LF,1,"Odporová síť 4x 10k SIP5 (pull-upy SD), jen se SD",RN2
 653-B3F-3150,Omron,B3F-3150,1,"Tlačítko pravoúhlé (RESET Pico), volitelné",SW1
-710-61304011121,Würth Elektronik,61304011121,1,"Kolíková lišta 1x40 2,54 mm, lámací (40 pinů potřeba)","J3,J4"
+710-61304011121,Würth Elektronik,61304011121,2,"Kolíková lišta 1x40 2,54 mm, lámací (46 pinů potřeba)","J3,J4,JP1,JP2"
 571-1-2199298-4,TE Connectivity,1-2199298-4,1,"Patice DIP-16 300 mil (RN1, nebo propojky)",RN1
 200-SSW12001GS,Samtec,SSW-120-01-G-S,2,"Dutinková lišta 1x20 2,54 mm (patice Pico)",A1
+200-SNT100BKT,Samtec,SNT-100-BK-T,2,"Zkratovací propojka (jumper) 2,54 mm, volba režimu INT/BM","JP1,JP2"
