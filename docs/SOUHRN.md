@@ -1,4 +1,4 @@
-# DPI-1L – souhrn práce a předávka (stav k 2026-10-02)
+# DPI-1L – souhrn práce a předávka (stav k 2026-10-02, desky i součástky objednány)
 
 Shrnutí rozhodnutí a stavu, abychom mohli pokračovat z jiného počítače. Podrobnosti:
 - [navrh.md](navrh.md) – rozhodnutí, mapa GPIO, pravidla pro firmware (režim INT i BM), reset, rozmístění, otevřené body
@@ -11,6 +11,7 @@ Shrnutí rozhodnutí a stavu, abychom mohli pokračovat z jiného počítače. P
 |---|---|
 | HW rev 1.0 | navrženo 2026-10-01, **objednáno** (JLCPCB) |
 | HW rev 1.1 | navrženo 2026-10-02, **objednáno** (JLCPCB, jedna zásilka s rev 1.0). Výrobní data v `production/`. |
+| Součástky | **objednány 2026-10-02 u Mouseru**, jedna sada DPI-1 + jedna DPI-1L v jednom košíku. Náhrady za díly, které nebyly skladem, jsou už v BOM: C1 **EEU-FC1E470H** (místo EEU-FR1E470) a pro DPI-1 U7/U8 **SN74HCT574N** (místo CD74HCT574E). Všechna čísla Mouser přijal. **Chybí konektory FRB TY 517 6211/62** (2 ks), sehnat jinde. |
 | Firmware | zatím nezačato, odloženo do osazení desek. Výukový nástřel `01_hello` je zatím jen lokálně v `..\SAPI_DPI-1\firmware\` (nepushnuto). |
 
 ## Hlavní rozhodnutí (s důvody)
@@ -59,7 +60,8 @@ V režimu BM umí zastavit CPU a číst nebo zapisovat skutečný RAM disk ZRMD-
 - [ ] Kam s firmwarem: **samostatné repo `SAPI_DPI-firmware`** společné pro DPI-1 i DPI-1L (doporučeno, typ desky se volí při
   překladu), nebo `firmware/` v DPI-1L. Nerozhodnuto.
 - [ ] Společné portové rozhraní DPI-1 / DPI-1L viditelné ze Z80 (okno portů, např. v 80h–BFh).
-- [ ] Mouser: v košíku potvrdit čísla 4116R (652-4116R-1LF-100), 330R a patice DIP-16 (571-1-2199298-4). Konektor FRB sehnat jinde.
+- [x] Mouser: všechna čísla platná, objednáno 2026-10-02.
+- [ ] Sehnat 2× konektor FRB TY 517 6211/62 (Mouser je nemá).
 
 ## Až budou desky osazené (oživení)
 
@@ -79,3 +81,6 @@ V režimu BM umí zastavit CPU a číst nebo zapisovat skutečný RAM disk ZRMD-
   Freerouting je deterministický. Když zůstane nespojená síť, posunout nepatrně součástku v `tools/gen_pcb.py` (naposledy RN1).
 - Náhled PDF pro kontrolu: `python -m pip install pymupdf` (na Windows chybí pdftoppm).
 - Výrobní data a kusovník (BOM): postup je v `production/README.md`, BOM generuje `python tools/gen_bom.py`.
+- Košík Mouseru jde naplnit přes Claude in Chrome: pole rychlého přidání v košíku (č. Mouser + počet + Přidat) funguje jen se skutečnými
+  kliknutími, ne skriptem. Odebrání položky otevírá **potvrzovací dialog prohlížeče**, takže ho dělá autor ručně. Automatické dotazy
+  (curl) Mouser blokuje.

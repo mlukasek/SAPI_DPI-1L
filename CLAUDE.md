@@ -26,6 +26,7 @@ Autor: Martin Lukášek (mlukasek, 8bity.cz). Komunikace s autorem **česky**.
 
 - 2026-10-01: rev 1.0 navržena a **objednána**. 2026-10-02: **rev 1.1** (propojky JP1/JP2 INT/BM, RN1 mimo USB, C1/C2 u D1,
   C3 u SD, bez nápisu SBERNICE) navržena a **objednána**. Výrobní data v `production/` odpovídají rev 1.1.
+- 2026-10-02: součástky objednány u Mouseru (sada DPI-1 + DPI-1L), BOM odpovídá objednaným dílům. Chybí konektory FRB.
 - Úpravy dělat ručně v KiCadu. `tools/build_pcb.sh` desku přegeneruje a ruční změny ztratí (viz `tools/README.md`).
 - Další krok: osazení a oživení (postup v `docs/SOUHRN.md`), pak firmware (kam s ním, není rozhodnuto, viz SOUHRN).
 - Push na GitHub jen na výslovný pokyn autora.

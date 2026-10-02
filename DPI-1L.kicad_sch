@@ -9480,7 +9480,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "EEU-FR1E470"
+		(property "MPN" "EEU-FC1E470H"
 			(at 304.8 68.58 0)
 			(effects
 				(font
@@ -9489,7 +9489,7 @@
 				(hide yes)
 			)
 		)
-		(property "Mouser" "667-EEU-FR1E470"
+		(property "Mouser" "667-EEU-FC1E470H"
 			(at 304.8 68.58 0)
 			(effects
 				(font

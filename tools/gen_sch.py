@@ -140,7 +140,7 @@ PARTS = {
     'R1': ('Yageo', 'MFR-25FBF52-330R', '603-MFR-25FBF52-330R'),
     'RN1': ('Bourns', '4116R-1-101LF', '652-4116R-1LF-100'),
     'RN2': ('Bourns', '4605X-101-103LF', '652-4605X-1LF-10K'),
-    'C1': ('Panasonic', 'EEU-FR1E470', '667-EEU-FR1E470'),
+    'C1': ('Panasonic', 'EEU-FC1E470H', '667-EEU-FC1E470H'),
     'C2': ('KEMET', 'C322C104K5R5TA', '80-C322C104K5R'),
     'C3': ('KEMET', 'C322C104K5R5TA', '80-C322C104K5R'),
 }

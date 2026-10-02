@@ -1,6 +1,6 @@
 "Reference","Value","Footprint","Manufacturer","MPN","Mouser","QUANTITY"
 "A1","Raspberry Pi Pico 2 W","Module:RaspberryPi_Pico_Common_THT","Raspberry Pi","SC1634 (Pico 2 WH)","358-SC1634","1"
-"C1","47u/25V","Capacitor_THT:CP_Radial_D5.0mm_P2.00mm","Panasonic","EEU-FR1E470","667-EEU-FR1E470","1"
+"C1","47u/25V","Capacitor_THT:CP_Radial_D5.0mm_P2.00mm","Panasonic","EEU-FC1E470H","667-EEU-FC1E470H","1"
 "C2,C3","100n","Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm","KEMET","C322C104K5R5TA","80-C322C104K5R","2"
 "D1","1N5817","Diode_THT:D_DO-41_SOD81_P10.16mm_Horizontal","onsemi","1N5817G","863-1N5817G","1"
 "J1","SAPI bus (TY 517 6211)","SAPI:FRB_TY5176211_SAPI","Tesla","TY 517 62 11","","1"
