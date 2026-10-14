@@ -1,3 +1,7 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
 # SAPI_DPI-1L – kontext projektu
 
 Light verze karty **DPI-1** pro SAPI-1 (sběrnice ARB-1C, CPU deska JPR-1V se Z80): **Raspberry Pi Pico 2 W**
@@ -12,6 +16,20 @@ Autor: Martin Lukášek (mlukasek, 8bity.cz). Komunikace s autorem **česky**.
 - Rešerše (pinout FRB, formát karty, mapa I/O): `docs/podklady.md` (kopie z DPI-1).
 - Plná verze `..\SAPI_DPI-1`: KiCad 10 projekt, knihovna `lib/` (SAPI_Bus_62, FRB_TY5176211_SAPI) a generační skripty
   `tools/`, které jde převzít. Jinak ji ber jako referenci.
+
+## Nástroje a příkazy
+
+Projekt je hardware (KiCad 10), bez firmwaru, build ani testy nejsou. Zdrojem pravdy jsou `DPI-1L.kicad_sch`
+a `DPI-1L.kicad_pcb`.
+
+- KiCad CLI: `C:/Program Files/KiCad/10.0/bin/kicad-cli.exe`. Skripty, které pracují s DPS (`gen_pcb.py`,
+  `route.py`, `silk.py`), se spouštějí KiCad Pythonem `C:/Program Files/KiCad/10.0/bin/python.exe`.
+- BOM pro Mouser: `python tools/gen_bom.py` → `production/DPI-1L_BOM_Mouser.csv`, z polí Manufacturer, MPN
+  a Mouser ve schématu.
+- Gerbery, vrtání a STEP: přesné příkazy `kicad-cli` jsou v `production/README.md`. Spouštět jen na pokyn autora.
+- Náhled PDF: `python -m pip install pymupdf` (na Windows chybí pdftoppm).
+- Skripty v `tools/` (`gen_sch.py`, `gen_pcb.py`, `build_pcb.sh`) vytvořily rev 1.0 a **přepíšou ruční změny**.
+  Nespouštět je na hlavní soubory projektu.
 
 ## Preference autora (dodržovat)
 

@@ -12,7 +12,7 @@ Shrnutí rozhodnutí a stavu, abychom mohli pokračovat z jiného počítače. P
 | HW rev 1.0 | navrženo 2026-10-01, **objednáno** (JLCPCB) |
 | HW rev 1.1 | navrženo 2026-10-02, **objednáno** (JLCPCB, jedna zásilka s rev 1.0). Výrobní data v `production/`. |
 | Součástky | **objednány 2026-10-02 u Mouseru**, jedna sada DPI-1 + jedna DPI-1L v jednom košíku. Náhrady za díly, které nebyly skladem, jsou už v BOM: C1 **EEU-FC1E470H** (místo EEU-FR1E470) a pro DPI-1 U7/U8 **SN74HCT574N** (místo CD74HCT574E). Všechna čísla Mouser přijal. **Chybí konektory FRB TY 517 6211/62** (2 ks), sehnat jinde. |
-| Firmware | zatím nezačato, odloženo do osazení desek. Výukový nástřel `01_hello` je zatím jen lokálně v `..\SAPI_DPI-1\firmware\` (nepushnuto). |
+| Firmware | od 2026-10-14 v samostatném repu `..\SAPI_DPI-firmware` (lokálně, nepushnuto), výukové kroky podle `docs/plan.md` tamtéž. 01_hello (LED, USB jako COM14) a ladění přes Debug Probe na DPI-1L fungují. |
 
 ## Hlavní rozhodnutí (s důvody)
 
@@ -57,8 +57,8 @@ V režimu BM umí zastavit CPU a číst nebo zapisovat skutečný RAM disk ZRMD-
 - [ ] Ze schématu ZRMD-1 (`https://sapi.cz/sapi/pdf/zrmd-1.pdf`) ověřit, zda /RES nuluje registry 61h–63h, a tím i MAP1/MAP2
   (pravidlo 6 režimu BM).
 - [ ] Změřit délku pulzu /RES po /RTL (odhad 5–7 µs, 74LS123 s R10 15k a CA 1 nF).
-- [ ] Kam s firmwarem: **samostatné repo `SAPI_DPI-firmware`** společné pro DPI-1 i DPI-1L (doporučeno, typ desky se volí při
-  překladu), nebo `firmware/` v DPI-1L. Nerozhodnuto.
+- [x] Kam s firmwarem: **samostatné repo `SAPI_DPI-firmware`** společné pro DPI-1 i DPI-1L, typ desky se volí při překladu
+  (rozhodnuto 2026-10-14).
 - [ ] Společné portové rozhraní DPI-1 / DPI-1L viditelné ze Z80 (okno portů, např. v 80h–BFh).
 - [x] Mouser: všechna čísla platná, objednáno 2026-10-02.
 - [ ] Sehnat 2× konektor FRB TY 517 6211/62 (Mouser je nemá).
@@ -67,6 +67,8 @@ V režimu BM umí zastavit CPU a číst nebo zapisovat skutečný RAM disk ZRMD-
 
 1. Bez Pico a bez zasunutí do SAPI: zkontrolovat zkraty +5V a +3V3 proti GND.
 2. Pico jen na USB, deska mimo SAPI: nahrát testovací firmware, ověřit LED a USB. Všechny piny sběrnice musí zůstat vstupy.
+   *Hotovo 2026-10-14 (01_hello). Pico na první desce má RP2350 **A2** (CHIP_ID 0x20004927), přestože bylo koupené u Mouseru
+   v říjnu 2026. Kvůli erratu E9 nepoužívat interní pull-down. Náhradu s A3/A4 Martin řeší.*
 3. Zasunout do SAPI (JP3 na ARB-1C v poloze 2–3): napájení přes D1, pak jen pasivně poslouchat. Logickým analyzátorem na J3/J4
    ověřit /IOR, /IOW, A0–A7 a D0–D7 při běžném provozu.
 4. Teprve potom první emulovaný port (čtení), RDY a nakonec /INT0 a režim BM. Pravidla pro firmware jsou v `navrh.md`.
