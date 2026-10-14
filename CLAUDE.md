@@ -46,5 +46,9 @@ a `DPI-1L.kicad_pcb`.
   C3 u SD, bez nápisu SBERNICE) navržena a **objednána**. Výrobní data v `production/` odpovídají rev 1.1.
 - 2026-10-02: součástky objednány u Mouseru (sada DPI-1 + DPI-1L), BOM odpovídá objednaným dílům. Chybí konektory FRB.
 - Úpravy dělat ručně v KiCadu. `tools/build_pcb.sh` desku přegeneruje a ruční změny ztratí (viz `tools/README.md`).
-- Další krok: osazení a oživení (postup v `docs/SOUHRN.md`), pak firmware (kam s ním, není rozhodnuto, viz SOUHRN).
+- 2026-10-14: deska osazená a oživená. Firmware je v samostatném repu `..\SAPI_DPI-firmware`
+  (`github.com/mlukasek/SAPI_DPI-firmware`), tam je stav, plán (`docs/plan.md`) a měření (`docs/mereni.md`).
+  Ověřeno v SAPI: všechny vstupy A0–A7, D0–D7, /IOR, /IOW, /RES, /RTL a reset SAPI z Pico přes /RTL.
+  Pico na první desce má RP2350 **A2** (erratum E9).
+- Další krok: firmware, první emulovaný port (výstup D0–D7), pak RDY, BM, INT a microSD.
 - Push na GitHub jen na výslovný pokyn autora.

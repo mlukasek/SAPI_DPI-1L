@@ -12,7 +12,7 @@ Shrnutí rozhodnutí a stavu, abychom mohli pokračovat z jiného počítače. P
 | HW rev 1.0 | navrženo 2026-10-01, **objednáno** (JLCPCB) |
 | HW rev 1.1 | navrženo 2026-10-02, **objednáno** (JLCPCB, jedna zásilka s rev 1.0). Výrobní data v `production/`. |
 | Součástky | **objednány 2026-10-02 u Mouseru**, jedna sada DPI-1 + jedna DPI-1L v jednom košíku. Náhrady za díly, které nebyly skladem, jsou už v BOM: C1 **EEU-FC1E470H** (místo EEU-FR1E470) a pro DPI-1 U7/U8 **SN74HCT574N** (místo CD74HCT574E). Všechna čísla Mouser přijal. **Chybí konektory FRB TY 517 6211/62** (2 ks), sehnat jinde. |
-| Firmware | od 2026-10-14 v samostatném repu `..\SAPI_DPI-firmware` (lokálně, nepushnuto), výukové kroky podle `docs/plan.md` tamtéž. 01_hello (LED, USB jako COM14) a ladění přes Debug Probe na DPI-1L fungují. |
+| Firmware | od 2026-10-14 v samostatném repu `..\SAPI_DPI-firmware` (`github.com/mlukasek/SAPI_DPI-firmware`, soukromé, GPLv3), výukové kroky podle `docs/plan.md` tamtéž. Hotovo 01_hello, 02_pins, 03_sniffer: všechny vstupy ověřené v SAPI, reset přes /RTL funguje. Další: první emulovaný port. |
 
 ## Hlavní rozhodnutí (s důvody)
 
