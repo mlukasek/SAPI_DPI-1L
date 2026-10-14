@@ -121,7 +121,7 @@ DTR-1 (`SAPI_DTR-1/HW/Eagle/DTR-1_v2021-05-06.brd`, balíček TY5176211/DTR-1_X1
 | 20–25, 3C–3F | RPD-1 |
 | 2C–2F | DPP-1 (PMD 32-SD) |
 | 40–43 | RMD-1 |
-| 43–4C | RKD-1 |
+| 40–4C | RKD-1 (8253 40–43, 8255 44–47; opraveno 2026-10-15, úplná mapa v `..SAPI_DPI-firmwaredocsporty.md`) |
 | 58–5F | IDE-1 (IDE 8255 / PMD 32-SD 8255) |
 | 60h–63h | ZRMD-1 / ZRD-1V (60 data auto-inc, 61–63 adresa) |
 | 70–7F | ZRMD-1 RTC |

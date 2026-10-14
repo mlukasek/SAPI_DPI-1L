@@ -61,7 +61,9 @@ V režimu BM umí zastavit CPU a číst nebo zapisovat skutečný RAM disk ZRMD-
   /RTL se po uvolnění vrací pomalu (20 µF a 10k, τ ≈ 200 ms). Podrobnosti v `..\SAPI_DPI-firmware\docs\mereni.md`.
 - [x] Kam s firmwarem: **samostatné repo `SAPI_DPI-firmware`** společné pro DPI-1 i DPI-1L, typ desky se volí při překladu
   (rozhodnuto 2026-10-14).
-- [ ] Společné portové rozhraní DPI-1 / DPI-1L viditelné ze Z80 (okno portů, např. v 80h–BFh).
+- [ ] Společné portové rozhraní DPI-1 / DPI-1L viditelné ze Z80. **Analýza všech karet 2026-10-15**
+  (`..SAPI_DPI-firmwaredocsporty.md`): doporučeno okno **B0–BFh**, Repository API na **B0h/B1h**, záloha D8–DFh.
+  80–8Fh ne (DMT-1 zrcadlí), A0h je RTC-1. Čeká na rozhodnutí autora.
 - [x] Mouser: všechna čísla platná, objednáno 2026-10-02.
 - [ ] Sehnat 2× konektor FRB TY 517 6211/62 (Mouser je nemá).
 
