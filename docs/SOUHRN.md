@@ -63,7 +63,7 @@ V režimu BM umí zastavit CPU a číst nebo zapisovat skutečný RAM disk ZRMD-
   (rozhodnuto 2026-10-14).
 - [ ] Společné portové rozhraní DPI-1 / DPI-1L viditelné ze Z80. **Analýza všech karet 2026-10-15**
   (`../SAPI_DPI-firmware/docs/porty.md`): doporučeno okno **B0–BFh**, Repository API na **B0h/B1h**, záloha D8–DFh.
-  80–8Fh ne (DMT-1 zrcadlí), A0h je RTC-1. Čeká na rozhodnutí autora.
+  80–8Fh ne (DMT-1 zrcadlí), A0h je RTC-1. **Rozhodnuto 2026-10-15: okno B0–BFh, API B0h/B1h.**
 - [x] Mouser: všechna čísla platná, objednáno 2026-10-02.
 - [ ] Sehnat 2× konektor FRB TY 517 6211/62 (Mouser je nemá).
 
