@@ -114,6 +114,9 @@ Podrobný seznam všech desek SAPI-1 (kategorie A/B/C, porty, jak emulovat): [em
 1. **SAPI vypnuté, Pico na USB:** sběrnice je bez napětí, takže /IOR a /IOW se čtou jako L (aktivní).
    Firmware **nesmí budit D0–D7**, dokud je /RES = L, ani když jsou /IOR a /IOW aktivní současně.
    Jinak by napájel nenapájené SAPI přes ochranné diody vstupů. /RES = L současně znamená „SAPI v resetu nebo vypnuté“.
+   **Změřeno 2026-10-15: při vypnutém SAPI čte /RES 1** (74LS125 na JPR-1V bez napájení, vstup plave, na RP2350 A2
+   kvůli erratu E9 1). Spolehlivé je /IOR a /IOW současně v L. Firmware proto bere „SAPI běží“ jako /RES = 1
+   **a** ne obě /IOR a /IOW v L (`dpi_bus_sapi_running()` ve firmwaru).
 2. **Open-drain výstupy RDY, /INT0, /HOLD a /RTL:** OUT = 0 trvale, ovládat jen směr. **Nikdy nebudit H**, bojovalo by to
    s dalšími OC výstupy na sběrnici.
 3. **D0–D7 budit jen během vlastního /IOR** (nebo /INTA při dodání vektoru). Po náběžné hraně /IOR co nejdřív
