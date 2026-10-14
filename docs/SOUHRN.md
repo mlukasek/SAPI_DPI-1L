@@ -73,6 +73,8 @@ V režimu BM umí zastavit CPU a číst nebo zapisovat skutečný RAM disk ZRMD-
    v říjnu 2026. Kvůli erratu E9 nepoužívat interní pull-down. Náhradu s A3/A4 Martin řeší.*
 3. Zasunout do SAPI (JP3 na ARB-1C v poloze 2–3): napájení přes D1, pak jen pasivně poslouchat. Logickým analyzátorem na J3/J4
    ověřit /IOR, /IOW, A0–A7 a D0–D7 při běžném provozu.
+   *Hotovo 2026-10-14 bez analyzátoru: PIO odposlech (krok 03_sniffer) a testovací ROM `iotest` přes PicoROM ověřily všechny
+   vstupy A0–A7, D0–D7 a /IOW, přerušení GPIO /IOR, /RES a /RTL, reset SAPI z Pico přes /RTL funguje.*
 4. Teprve potom první emulovaný port (čtení), RDY a nakonec /INT0 a režim BM. Pravidla pro firmware jsou v `navrh.md`.
 
 ## Nástroje na novém PC
