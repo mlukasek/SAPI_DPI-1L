@@ -56,7 +56,9 @@ V režimu BM umí zastavit CPU a číst nebo zapisovat skutečný RAM disk ZRMD-
 
 - [ ] Ze schématu ZRMD-1 (`https://sapi.cz/sapi/pdf/zrmd-1.pdf`) ověřit, zda /RES nuluje registry 61h–63h, a tím i MAP1/MAP2
   (pravidlo 6 režimu BM).
-- [ ] Změřit délku pulzu /RES po /RTL (odhad 5–7 µs, 74LS123 s R10 15k a CA 1 nF).
+- [x] Změřit délku pulzu /RES po /RTL (odhad 5–7 µs, 74LS123 s R10 15k a CA 1 nF). **2026-10-14:** reset z DPI-1L přes
+  R1 funguje, /RES klesne 20,7 ms po stažení /RTL, pulz asi 5 µs (přerušení, ±2 µs; analyzátorem dříve 6,2 µs).
+  /RTL se po uvolnění vrací pomalu (20 µF a 10k, τ ≈ 200 ms). Podrobnosti v `..\SAPI_DPI-firmware\docs\mereni.md`.
 - [x] Kam s firmwarem: **samostatné repo `SAPI_DPI-firmware`** společné pro DPI-1 i DPI-1L, typ desky se volí při překladu
   (rozhodnuto 2026-10-14).
 - [ ] Společné portové rozhraní DPI-1 / DPI-1L viditelné ze Z80 (okno portů, např. v 80h–BFh).
