@@ -12,7 +12,7 @@ Shrnutí rozhodnutí a stavu, abychom mohli pokračovat z jiného počítače. P
 | HW rev 1.0 | navrženo 2026-10-01, **objednáno** (JLCPCB) |
 | HW rev 1.1 | navrženo 2026-10-02, **objednáno** (JLCPCB, jedna zásilka s rev 1.0). Výrobní data v `production/`. |
 | Součástky | **objednány 2026-10-02 u Mouseru**, jedna sada DPI-1 + jedna DPI-1L v jednom košíku. Náhrady za díly, které nebyly skladem, jsou už v BOM: C1 **EEU-FC1E470H** (místo EEU-FR1E470) a pro DPI-1 U7/U8 **SN74HCT574N** (místo CD74HCT574E). Všechna čísla Mouser přijal. **Chybí konektory FRB TY 517 6211/62** (2 ks), sehnat jinde. |
-| Firmware | od 2026-10-14 v samostatném repu `..\SAPI_DPI-firmware` (`github.com/mlukasek/SAPI_DPI-firmware`, soukromé, GPLv3), výukové kroky podle `docs/plan.md` tamtéž. Hotovo 01_hello, 02_pins, 03_sniffer: všechny vstupy ověřené v SAPI, reset přes /RTL funguje. Další: první emulovaný port. |
+| Firmware | od 2026-10-14 v samostatném repu `..\SAPI_DPI-firmware` (`github.com/mlukasek/SAPI_DPI-firmware`, soukromé, GPLv3), výukové kroky podle `docs/plan.md` tamtéž. **Oživení (fáze 1) hotové 2026-10-15:** ověřené všechny vstupy i výstupy desky v SAPI, tedy A0–A7, D0–D7 (čtení i buzení), /IOR, /IOW, /RES, /RTL (reset z Pico), RDY (WAIT), /HOLD+/HLDA, /INT0+/INTA a microSD (funguje i s CS na GND). Časování v `docs/casovani.md` firmwaru. Další: fáze 2 (bus master, čtení ZRD-1V, Repository API). |
 
 ## Hlavní rozhodnutí (s důvody)
 
@@ -76,6 +76,8 @@ V režimu BM umí zastavit CPU a číst nebo zapisovat skutečný RAM disk ZRMD-
    *Hotovo 2026-10-14 bez analyzátoru: PIO odposlech (krok 03_sniffer) a testovací ROM `iotest` přes PicoROM ověřily všechny
    vstupy A0–A7, D0–D7 a /IOW, přerušení GPIO /IOR, /RES a /RTL, reset SAPI z Pico přes /RTL funguje.*
 4. Teprve potom první emulovaný port (čtení), RDY a nakonec /INT0 a režim BM. Pravidla pro firmware jsou v `navrh.md`.
+   *Hotovo 2026-10-15 (firmware kroky 04–08): emulovaný port (data 120–128 ns po /IOR), RDY, /HOLD+/HLDA (bez buzení
+   sběrnice, JP3 na ARB-1C v AEN), /INT0+/INTA (IM 1) a microSD. Vlastní cykly bus masteru jsou ve fázi 2.*
 
 ## Nástroje na novém PC
 
