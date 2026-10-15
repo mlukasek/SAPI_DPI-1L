@@ -15,7 +15,8 @@ Shrnutí rozhodnutí a stavu, abychom mohli pokračovat z jiného počítače. P
 | Firmware | od 2026-10-14 v samostatném repu `..\SAPI_DPI-firmware` (`github.com/mlukasek/SAPI_DPI-firmware`, soukromé, GPLv3), výukové kroky podle `docs/plan.md` tamtéž. **Oživení (fáze 1) hotové 2026-10-15:** ověřené všechny vstupy i výstupy desky v SAPI, tedy A0–A7, D0–D7 (čtení i buzení), /IOR, /IOW, /RES, /RTL (reset z Pico), RDY (WAIT), /HOLD+/HLDA, /INT0+/INTA a microSD (funguje i s CS na GND). Časování v `docs/casovani.md` firmwaru. **Fáze 2 (2026-10-15):** bus master funguje, záloha ZRD-1V (4 MB za 8,6 s na SD, i do PC) a zápis do ZRD-1V (ze SD i z PC, ověřený). **2026-10-15 rozbor:** Repository API podle originálu Unicardu NOBOMI (včetně větve `net-bombernet`), emulace karet s propojkami trvale v BM (software přerušení karet nepoužívá), nejlepší kandidáti IDE-1 a PMD32-SD. **Hotovo 2026-10-15 (kroky 13–16):** rámec portů (PIO + DMA, jádro 1, takt 250 MHz), Repository API na B0h/B1h se soubory na microSD (jména v KOI-8čs2), `DPI.COM` pod CP/M, Wi-Fi, TCP/DNS a NET (síťová hra přes `api.mzpico.com`), konfigurace `/DPI/DPI.INI` (heslo v `SECRET.INI`), SD karta jako USB disk pro PC (`DPI SDCARD PC/SAPI`). **Kroky 17–19:** emulované karty DPP-1 s PMD32-SD (28–2Fh),
 IDE-1 (58–5Fh, disky B: a C: z obrazu na SD) a DSM-1 / DSM-1V (linka na druhém COM portu USB nebo přes telnet,
 kazeta DSM-1 jako soubor `.DTP`), vše s propojkami v BM. **Krok 20:** RAM disk ZRD-1V / ZRMD-1 z obrazu 4 MB na SD
-(cache 192 KB s předčítáním, sekvenční čtení bez čekání). **Další:** RTC ze ZRMD-1 (krok 21+). Podrobnosti v `README.md` a `docs/plan_faze2.md` firmwaru. |
+(cache 192 KB s předčítáním, sekvenční čtení bez čekání). **Krok 21:** hodiny RTC 72421 ze ZRMD-1 na 70h, čas DPI
+z NTP (i pro Unicard a časy souborů). **Další:** kontrola kolizí portů, další karty (krok 22+). Podrobnosti v `README.md` a `docs/plan_faze2.md` firmwaru. |
 
 ## Hlavní rozhodnutí (s důvody)
 

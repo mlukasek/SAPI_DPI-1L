@@ -60,5 +60,6 @@ a `DPI-1L.kicad_pcb`.
   SD karta jako USB disk pro PC). Další: emulace karet, propojky JP1/JP2 zůstávají v BM. Stav v repu firmwaru.
 - 2026-10-15 večer: firmware kroky 17–19 hotové, první emulované karty: DPP-1 s PMD32-SD (28–2Fh), IDE-1 (58–5Fh,
   disky B: a C:), DSM-1 / DSM-1V (druhý COM port USB nebo telnet, kazeta `.DTP`). Propojky JP1/JP2 v BM.
-  Krok 20: RAM disk ZRD-1V / ZRMD-1 z obrazu na SD s cache a předčítáním.
+  Krok 20: RAM disk ZRD-1V / ZRMD-1 z obrazu na SD s cache a předčítáním. Krok 21: hodiny RTC ze ZRMD-1 (70h),
+  čas DPI z NTP.
 - Push na GitHub jen na výslovný pokyn autora.
