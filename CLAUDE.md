@@ -58,4 +58,6 @@ a `DPI-1L.kicad_pcb`.
   (`CLAUDE.md`, `docs/plan_faze2.md`). Zjištění pro hardware: /RES při vypnutém SAPI plave (zapsáno v `docs/navrh.md`).
 - 2026-10-15 večer: firmware kroky 13–16 hotové (Repository API, `DPI.COM`, Wi-Fi, TCP/DNS, NET, `/DPI/DPI.INI`,
   SD karta jako USB disk pro PC). Další: emulace karet, propojky JP1/JP2 zůstávají v BM. Stav v repu firmwaru.
+- 2026-10-15 večer: firmware kroky 17–19 hotové, první emulované karty: DPP-1 s PMD32-SD (28–2Fh), IDE-1 (58–5Fh,
+  disky B: a C:), DSM-1 / DSM-1V (druhý COM port USB nebo telnet, kazeta `.DTP`). Propojky JP1/JP2 v BM.
 - Push na GitHub jen na výslovný pokyn autora.
