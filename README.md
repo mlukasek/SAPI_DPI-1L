@@ -1,22 +1,128 @@
 # SAPI_DPI-1L
-Light verze desky DPI-1: připojení Raspberry Pi Pico 2 W k počítačovému systému SAPI-1.
 
-**DPI-1L** je karta na vnitřní sběrnici SAPI-1 (ARB-1C, CPU deska JPR-1V se Z80), na které je jen Pico 2 W,
-konektor sběrnice a pár pasivních dílů. Logické obvody na ní nejsou. Pico má přímo na GPIO
-A0–A7, D0–D7, /IOR, /IOW, RDY (WAIT), /RES a /RTL a podle propojek buď přerušení /INT0 a /INTA, nebo /HOLD a /HLDA
-(rev 1.1: částečný bus master pro I/O cykly, např. přístup k RAM disku ZRMD-1). Umí tedy emulovat libovolné **I/O porty**,
-ne paměť. Využívá toho, že GPIO RP2350 jsou při napájení 5V tolerantní. Volitelně se osazuje slot microSD
-a sériové rezistory na datové sběrnici.
+**DPI-1L** je karta pro československý mikropočítač **SAPI-1** (Tesla, Z80), která na vnitřní sběrnici ARB-1C
+připojí [Raspberry Pi Pico 2 W](https://www.raspberrypi.com/products/raspberry-pi-pico-2/). Je to „light“ verze karty
+[DPI-1](https://github.com/mlukasek/SAPI_DPI-1): Pico je na sběrnici přímo, bez logických obvodů. Na desce je jen
+Pico, konektor sběrnice, slot microSD a pár pasivních součástek.
+
+Pico pak počítači SAPI-1 předstírá jeho vlastní portové karty: diskové jednotky, IDE disk, RAM disk, sériovou kartu
+s kazetou nebo hodiny. Obrazy disků má na microSD, přes Wi-Fi nabízí síť a čas z NTP.
 
 ![DPI-1L](docs/DPI-1L_3d.png)
 
-- Hardware: KiCad 10, projekt `DPI-1L.kicad_pro`. Projektová knihovna v `lib/`.
-- Schéma PDF: [docs/DPI-1L_schema.pdf](docs/DPI-1L_schema.pdf), BOM: [docs/DPI-1L_BOM.csv](docs/DPI-1L_BOM.csv)
-- Výrobní data (JLCPCB, Mouser, STEP): [production/README.md](production/README.md)
-- **Souhrn a jak navázat: [docs/SOUHRN.md](docs/SOUHRN.md)**
-- Návrh, mapa GPIO a pravidla pro firmware: [docs/navrh.md](docs/navrh.md)
-- Které desky SAPI-1 jde na DPI-1L emulovat: [docs/emulace_desek.md](docs/emulace_desek.md)
-- Podklady (pinout sběrnice, formát karty, mapa I/O): [docs/podklady.md](docs/podklady.md)
-- Plná verze s buffery, emulací paměti a bus masterem: [SAPI_DPI-1](https://github.com/mlukasek/SAPI_DPI-1)
+## Stav
 
-Inspirace: [MZPico-800-Frugal-Board](https://github.com/MZPico/MZPico-800-Frugal-Board).
+| | |
+|---|---|
+| Hardware | **rev 1.1**, vyrobená (JLCPCB), osazená a **ověřená v SAPI-1** (2026-10-14 a 15): všechny signály, RDY (WAIT), přerušení, bus master, microSD |
+| Firmware | [SAPI_DPI-firmware](https://github.com/mlukasek/SAPI_DPI-firmware), verze 0.2: Repository API (Unicard), Wi-Fi, síť, emulace karet DPP-1 + PMD32-SD, IDE-1, DSM-1, ZRD-1V / ZRMD-1 a hodiny RTC |
+| Výrobní data | [production/](production/README.md): gerbery pro JLCPCB, BOM pro Mouser, 3D model |
+
+## Vlastnosti
+
+- **Formát SAPI:** karta 150 × 140 mm do rámu SAPI-1, konektor FRB TY 517 6211, součástky THT (jen microSD je SMD).
+- **Pico 2 W v patici:** RP2350 (2× Cortex-M33, PIO), Wi-Fi a Bluetooth (CYW43439), USB. Anténa je nad výřezem
+  u přední hrany karty.
+- **Bez převodníků úrovní:** GPIO RP2350 GP0–GP25 snesou 5 V, pokud je Pico napájené, a prahy vstupů odpovídají TTL.
+  Rozbor podle datasheetu je v [docs/navrh.md](docs/navrh.md).
+- **Signály sběrnice na GPIO:** A0–A7, D0–D7, /IOR, /IOW, RDY (WAIT), /RES, /RTL (reset SAPI) a podle propojek
+  JP1/JP2 buď přerušení (/INT0, /INTA), nebo bus master (/HOLD, /HLDA).
+- **Jen I/O porty:** karta obslouží libovolný port 00h–FFh, paměť ne (nemá A8–A15, /MR, /MW).
+- **microSD** na SPI1 (GP26–GP28, CS trvale na GND).
+- **Napájení** ze sběrnice přes Schottkyho diodu, USB může být připojené současně (konzole, nahrávání firmwaru).
+- **Měřicí lišty J3/J4** souběžně s paticí Pico pro logický analyzátor, názvy signálů na potisku.
+- **Sériové rezistory na D0–D7** (RN1 8× 100 Ω v patici DIP-16), místo nich jde osadit propojky.
+
+## Propojky
+
+| Propojka | 1–2 (režim INT) | 2–3 (režim BM) |
+|---|---|---|
+| JP1 (GP19) | /INT0 → přerušení Z80 | /HOLD → Z80 /BUSRQ |
+| JP2 (GP20) | /INTA ← potvrzení přerušení | /HLDA ← Z80 /BUSAK |
+
+Obě propojky musí být ve stejné poloze. Firmware karty emulace používá v režimu **BM**, protože software SAPI-1
+přerušení portových karet nepoužívá. Na ARB-1C má být propojka JP3 v poloze AEN.
+
+## Přiřazení GPIO
+
+| GPIO | Signál | | GPIO | Signál |
+|---|---|---|---|---|
+| GP0–GP7 | D0–D7 (přes RN1) | | GP19 | /INT0 nebo /HOLD (JP1), open-drain |
+| GP8–GP15 | A0–A7 | | GP20 | /INTA nebo /HLDA (JP2) |
+| GP16 | /IOR | | GP21 | /RES |
+| GP17 | /IOW | | GP22 | /RTL přes R1 330 Ω, open-drain |
+| GP18 | RDY (WAIT), open-drain | | GP26–GP28 | microSD (SCK, MOSI, MISO) |
+
+Čísla pinů konektoru FRB a pravidla, která musí firmware dodržet (open-drain, kdy smí budit data, vypnuté SAPI), jsou
+v [docs/navrh.md](docs/navrh.md).
+
+## Součástky
+
+| Ozn. | Součástka | Poznámka |
+|---|---|---|
+| A1 | Raspberry Pi Pico 2 W (SC1634, s lištami) | v patici ze dvou dutinkových lišt 1×20 |
+| J1 | konektor FRB **TY 517 6211/62** | ne varianta 6241 (má matici M2,5); Mouser ho nemá |
+| J2 | microSD Molex 104031-0811 | jediný SMD díl |
+| D1 | 1N5817 | napájení +5 V → VSYS |
+| C1, C2, C3 | 47 µF/25 V, 2× 100 nF | |
+| R1 | 330 Ω | v sérii s /RTL, nutný (vybíjení 20 µF na JPR-1V) |
+| RN1 | 8× 100 Ω, DIP-16 v patici | sériové rezistory D0–D7, volitelné |
+| RN2 | 10 kΩ, SIP5 | |
+| SW1 | tlačítko RESET Pico | volitelné |
+| J3, J4, JP1, JP2 | lámací lišta 1×40 + 2 zkratovací propojky | měřicí lišty, propojky režimu |
+
+Úplný BOM s čísly Mouser: [docs/DPI-1L_BOM.csv](docs/DPI-1L_BOM.csv),
+[production/DPI-1L_BOM_Mouser.csv](production/DPI-1L_BOM_Mouser.csv) (i díly mimo schéma: patice, lišty).
+
+## Výroba a oživení
+
+1. Desky: [production/README.md](production/README.md) (zip gerberů pro JLCPCB, parametry objednávky). Dvouvrstvá
+   FR-4 1,6 mm, HASL bez olova nebo ENIG.
+2. Osazení ručně, microSD jako první. Pico zatím mimo patici.
+3. Bez Pico zkontrolovat zkraty +5 V a +3,3 V proti GND.
+4. Pico jen na USB a mimo SAPI: nahrát firmware, ověřit LED a USB konzoli.
+5. Do SAPI (vypnutého) zasunout s propojkami v BM. Firmware sběrnici nejdřív jen poslouchá, příkaz konzole `pins`
+   ukáže stav signálů.
+
+Postup oživení první desky a co se při něm měřilo: [docs/SOUHRN.md](docs/SOUHRN.md), měření v repu firmwaru
+(`docs/mereni.md`, `docs/casovani.md`).
+
+## Struktura repozitáře
+
+| Soubor / složka | Obsah |
+|---|---|
+| `DPI-1L.kicad_pro`, `.kicad_sch`, `.kicad_pcb` | projekt v KiCadu 10 (zdroj pravdy) |
+| `lib/` | projektová knihovna: konektor sběrnice SAPI, footprint FRB TY 517 6211 |
+| `production/` | výrobní data rev 1.1, BOM pro Mouser, 3D model STEP |
+| `docs/` | schéma v PDF, BOM, obrázky, návrh a rozhodnutí, rešerše |
+| `tools/` | skripty, kterými vznikla rev 1.0 (schéma, deska, routování, BOM) |
+
+### Dokumentace
+
+- [docs/SOUHRN.md](docs/SOUHRN.md): stav, hlavní rozhodnutí, otevřené body, postup oživení.
+- [docs/navrh.md](docs/navrh.md): návrh, rozbor 5V tolerance, mapa GPIO, pravidla pro firmware, reset SAPI.
+- [docs/emulace_desek.md](docs/emulace_desek.md): které desky SAPI-1 jde na DPI-1L emulovat.
+- [docs/podklady.md](docs/podklady.md): pinout sběrnice, formát karty, mapa I/O.
+- [docs/DPI-1L_schema.pdf](docs/DPI-1L_schema.pdf): schéma.
+
+## Úpravy návrhu
+
+Deska se upravuje ručně v KiCadu 10. Skripty v `tools/` (`gen_sch.py`, `gen_pcb.py`, `build_pcb.sh`) vytvořily
+rev 1.0 a **přepíšou ruční změny**, na hlavní soubory projektu je nespouštějte ([tools/README.md](tools/README.md)).
+BOM pro Mouser: `python tools/gen_bom.py` (z polí Manufacturer, MPN a Mouser ve schématu). Gerbery a STEP:
+příkazy `kicad-cli` v [production/README.md](production/README.md).
+
+## Plány
+
+- **DPI-1**, plná verze s buffery, emulací paměti a plným bus masterem:
+  [SAPI_DPI-1](https://github.com/mlukasek/SAPI_DPI-1).
+- Hardware DPI-1L je hotový. Další vývoj je ve firmwaru (kontrola kolizí portů, další karty, webové rozhraní).
+
+## Licence a poděkování
+
+Hardware je pod licencí **GNU GPL v3** ([LICENSE](LICENSE)), stejně jako firmware.
+
+Inspirace: [MZPico-800-Frugal-Board](https://github.com/MZPico/MZPico-800-Frugal-Board) (Pico přímo na sběrnici
+Sharp MZ-800). Podklady o SAPI-1: [sapi.cz](https://sapi.cz), katalog TESLA (konektor FRB).
+
+Autor: Martin Lukášek ([8bity.cz](https://8bity.cz)).

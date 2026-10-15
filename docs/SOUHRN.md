@@ -1,4 +1,4 @@
-# DPI-1L – souhrn práce a předávka (stav k 2026-10-02, desky i součástky objednány)
+# DPI-1L – souhrn práce a předávka (stav k 2026-10-15, deska oživená, firmware v0.2)
 
 Shrnutí rozhodnutí a stavu, abychom mohli pokračovat z jiného počítače. Podrobnosti:
 - [navrh.md](navrh.md) – rozhodnutí, mapa GPIO, pravidla pro firmware (režim INT i BM), reset, rozmístění, otevřené body
@@ -12,11 +12,8 @@ Shrnutí rozhodnutí a stavu, abychom mohli pokračovat z jiného počítače. P
 | HW rev 1.0 | navrženo 2026-10-01, **objednáno** (JLCPCB) |
 | HW rev 1.1 | navrženo 2026-10-02, **objednáno** (JLCPCB, jedna zásilka s rev 1.0). Výrobní data v `production/`. |
 | Součástky | **objednány 2026-10-02 u Mouseru**, jedna sada DPI-1 + jedna DPI-1L v jednom košíku. Náhrady za díly, které nebyly skladem, jsou už v BOM: C1 **EEU-FC1E470H** (místo EEU-FR1E470) a pro DPI-1 U7/U8 **SN74HCT574N** (místo CD74HCT574E). Všechna čísla Mouser přijal. **Chybí konektory FRB TY 517 6211/62** (2 ks), sehnat jinde. |
-| Firmware | od 2026-10-14 v samostatném repu `..\SAPI_DPI-firmware` (`github.com/mlukasek/SAPI_DPI-firmware`, soukromé, GPLv3), výukové kroky podle `docs/plan.md` tamtéž. **Oživení (fáze 1) hotové 2026-10-15:** ověřené všechny vstupy i výstupy desky v SAPI, tedy A0–A7, D0–D7 (čtení i buzení), /IOR, /IOW, /RES, /RTL (reset z Pico), RDY (WAIT), /HOLD+/HLDA, /INT0+/INTA a microSD (funguje i s CS na GND). Časování v `docs/casovani.md` firmwaru. **Fáze 2 (2026-10-15):** bus master funguje, záloha ZRD-1V (4 MB za 8,6 s na SD, i do PC) a zápis do ZRD-1V (ze SD i z PC, ověřený). **2026-10-15 rozbor:** Repository API podle originálu Unicardu NOBOMI (včetně větve `net-bombernet`), emulace karet s propojkami trvale v BM (software přerušení karet nepoužívá), nejlepší kandidáti IDE-1 a PMD32-SD. **Hotovo 2026-10-15 (kroky 13–16):** rámec portů (PIO + DMA, jádro 1, takt 250 MHz), Repository API na B0h/B1h se soubory na microSD (jména v KOI-8čs2), `DPI.COM` pod CP/M, Wi-Fi, TCP/DNS a NET (síťová hra přes `api.mzpico.com`), konfigurace `/DPI/DPI.INI` (heslo v `SECRET.INI`), SD karta jako USB disk pro PC (`DPI SDCARD PC/SAPI`). **Kroky 17–19:** emulované karty DPP-1 s PMD32-SD (28–2Fh),
-IDE-1 (58–5Fh, disky B: a C: z obrazu na SD) a DSM-1 / DSM-1V (linka na druhém COM portu USB nebo přes telnet,
-kazeta DSM-1 jako soubor `.DTP`), vše s propojkami v BM. **Krok 20:** RAM disk ZRD-1V / ZRMD-1 z obrazu 4 MB na SD
-(cache 192 KB s předčítáním, sekvenční čtení bez čekání). **Krok 21:** hodiny RTC 72421 ze ZRMD-1 na 70h, čas DPI
-z NTP (i pro Unicard a časy souborů). **Další:** kontrola kolizí portů, další karty (krok 22+). Podrobnosti v `README.md` a `docs/plan_faze2.md` firmwaru. |
+| Deska | rev 1.1 osazená 2026-10-14 a **oživená v SAPI 2026-10-15**: ověřené všechny vstupy i výstupy (A0–A7, D0–D7, /IOR, /IOW, /RES, /RTL, RDY, /HOLD+/HLDA, /INT0+/INTA) a microSD (i s CS na GND). Pico na první desce má RP2350 **A2** (erratum E9: nepoužívat pull-down). |
+| Firmware | samostatné repo [SAPI_DPI-firmware](https://github.com/mlukasek/SAPI_DPI-firmware) (GPLv3), od 2026-10-15 jeden firmware ve složce `firmware/`, verze 0.2. Umí: Repository API (Unicard) na B0h/B1h se soubory na microSD, `DPI.COM` pod CP/M, Wi-Fi, TCP/DNS, síťovou hru NET, čas z NTP, SD kartu jako USB disk pro PC a emulované karty DPP-1 + PMD32-SD (28h), IDE-1 (58h), DSM-1 / DSM-1V s kazetou, RAM disk ZRD-1V / ZRMD-1 a hodiny RTC 72421 (70h). Propojky JP1/JP2 trvale v BM. Vývoj šel po krocích `01_hello` až `21_rtc` (git tag `kroky-01-21` ve firmwaru), měření a časování v `docs/mereni.md` a `docs/casovani.md` firmwaru. **Další:** kontrola kolizí portů, emulace na skutečných adresách, další karty. |
 
 ## Hlavní rozhodnutí (s důvody)
 
@@ -58,8 +55,9 @@ V režimu BM umí zastavit CPU a číst nebo zapisovat skutečný RAM disk ZRMD-
 
 ## Otevřené body
 
-- [ ] Ze schématu ZRMD-1 (`https://sapi.cz/sapi/pdf/zrmd-1.pdf`) ověřit, zda /RES nuluje registry 61h–63h, a tím i MAP1/MAP2
-  (pravidlo 6 režimu BM).
+- [x] Ze schématu ZRMD-1 (`https://sapi.cz/sapi/pdf/zrmd-1.pdf`) ověřit, zda /RES nuluje registry 61h–63h, a tím i MAP1/MAP2
+  (pravidlo 6 režimu BM). **Podle SAPIemu (`docs/desky/ZRMD-1.md`):** ZRMD-1 /RES nuluje registr 63h (A16–A21, MAP),
+  ZRD-1V nic nenuluje (ověřeno na desce autora 2026-10-11).
 - [x] Změřit délku pulzu /RES po /RTL (odhad 5–7 µs, 74LS123 s R10 15k a CA 1 nF). **2026-10-14:** reset z DPI-1L přes
   R1 funguje, /RES klesne 20,7 ms po stažení /RTL, pulz asi 5 µs (přerušení, ±2 µs; analyzátorem dříve 6,2 µs).
   /RTL se po uvolnění vrací pomalu (20 µF a 10k, τ ≈ 200 ms). Podrobnosti v `..\SAPI_DPI-firmware\docs\mereni.md`.
@@ -71,7 +69,9 @@ V režimu BM umí zastavit CPU a číst nebo zapisovat skutečný RAM disk ZRMD-
 - [x] Mouser: všechna čísla platná, objednáno 2026-10-02.
 - [ ] Sehnat 2× konektor FRB TY 517 6211/62 (Mouser je nemá).
 
-## Až budou desky osazené (oživení)
+## Oživení (hotovo 2026-10-15)
+
+Kroky firmwaru (`01_hello` …) jsou v repu firmwaru pod tagem `kroky-01-21`.
 
 1. Bez Pico a bez zasunutí do SAPI: zkontrolovat zkraty +5V a +3V3 proti GND.
 2. Pico jen na USB, deska mimo SAPI: nahrát testovací firmware, ověřit LED a USB. Všechny piny sběrnice musí zůstat vstupy.

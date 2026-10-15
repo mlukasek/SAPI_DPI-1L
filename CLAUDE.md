@@ -62,4 +62,6 @@ a `DPI-1L.kicad_pcb`.
   disky B: a C:), DSM-1 / DSM-1V (druhý COM port USB nebo telnet, kazeta `.DTP`). Propojky JP1/JP2 v BM.
   Krok 20: RAM disk ZRD-1V / ZRMD-1 z obrazu na SD s cache a předčítáním. Krok 21: hodiny RTC ze ZRMD-1 (70h),
   čas DPI z NTP.
+- 2026-10-15: firmware sloučen do jedné složky `firmware/` (v0.2), kroky jen pod tagem `kroky-01-21`. README obou
+  rep přepsaná jako klasická GitHub README (popis, stav, stavba, plány).
 - Push na GitHub jen na výslovný pokyn autora.

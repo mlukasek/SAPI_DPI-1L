@@ -1,6 +1,6 @@
 # DPI-1L – návrh hardware (light verze DPI-1)
 
-Stav: návrh, 2026-10-01. Plná verze: `..\SAPI_DPI-1` (https://github.com/mlukasek/SAPI_DPI-1).
+Stav: navrženo 2026-10-01 (rev 1.1 2026-10-02), deska vyrobená a ověřená v SAPI 2026-10-15. Plná verze: `..\SAPI_DPI-1` (https://github.com/mlukasek/SAPI_DPI-1).
 Podklady (pinout sběrnice, formát karty, mapa I/O): [podklady.md](podklady.md).
 
 ## Cíl
