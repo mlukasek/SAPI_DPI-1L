@@ -1,12 +1,15 @@
 # SAPI_DPI-1L
 
-**DPI-1L** je karta pro československý mikropočítač **SAPI-1** (Tesla, Z80), která na vnitřní sběrnici ARB-1C
+**DPI-1L** je karta pro československý mikropočítačový systém **SAPI-1** (Tesla), která na vnitřní sběrnici ARB-1C
 připojí [Raspberry Pi Pico 2 W](https://www.raspberrypi.com/products/raspberry-pi-pico-2/). Je to „light“ verze karty
 [DPI-1](https://github.com/mlukasek/SAPI_DPI-1): Pico je na sběrnici přímo, bez logických obvodů. Na desce je jen
 Pico, konektor sběrnice, slot microSD a pár pasivních součástek.
 
 Pico pak počítači SAPI-1 předstírá jeho vlastní portové karty: diskové jednotky, IDE disk, RAM disk, sériovou kartu
 s kazetou nebo hodiny. Obrazy disků má na microSD, přes Wi-Fi nabízí síť a čas z NTP.
+
+SAPI-1 měl původně procesor 8080 (deska JPR-1), procesorové desky se Z80 (například JPR-1V) vznikly později.
+DPI-1L je ověřená se Z80 na JPR-1V, s 8080 zatím ne.
 
 ![DPI-1L](docs/DPI-1L_3d.png)
 
@@ -37,8 +40,8 @@ s kazetou nebo hodiny. Obrazy disků má na microSD, přes Wi-Fi nabízí síť 
 
 | Propojka | 1–2 (režim INT) | 2–3 (režim BM) |
 |---|---|---|
-| JP1 (GP19) | /INT0 → přerušení Z80 | /HOLD → Z80 /BUSRQ |
-| JP2 (GP20) | /INTA ← potvrzení přerušení | /HLDA ← Z80 /BUSAK |
+| JP1 (GP19) | /INT0 → přerušení procesoru | /HOLD → žádost o sběrnici (Z80 /BUSRQ, 8080 HOLD) |
+| JP2 (GP20) | /INTA ← potvrzení přerušení | /HLDA ← sběrnice uvolněna (Z80 /BUSAK, 8080 HLDA) |
 
 Obě propojky musí být ve stejné poloze. Firmware karty emulace používá v režimu **BM**, protože software SAPI-1
 přerušení portových karet nepoužívá. Na ARB-1C má být propojka JP3 v poloze AEN.
