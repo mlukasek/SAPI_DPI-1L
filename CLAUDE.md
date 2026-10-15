@@ -68,4 +68,5 @@ a `DPI-1L.kicad_pcb`.
   čtení i zápis ověřené. Seznam hotových karet v `docs/emulace_desek.md` a v README firmwaru.
 - 2026-10-15: RTC-1 (A0h) a DSP-1 (48h–4Ch) ověřené programy J. Bíby (`RTCZ`, `DOPCP`, `DOCPMP`).
 - 2026-10-15: bus master (BM) v hlavním firmwaru vedle emulace: záloha a nahrání fyzické ZRD-1V (`.bin`, `.hex`).
+- 2026-10-15: kontrola kolizí portů s fyzickými kartami v rámu (`[bench]` v `DPI.INI`), karta s kolizí se nepřipojí.
 - Push na GitHub jen na výslovný pokyn autora.
