@@ -18,7 +18,7 @@ DPI-1L je ověřená se Z80 na JPR-1V, s 8080 zatím ne.
 | | |
 |---|---|
 | Hardware | **rev 1.1**, vyrobená (JLCPCB), osazená a **ověřená v SAPI-1** (2026-10-14 a 15): všechny signály, RDY (WAIT), přerušení, bus master, microSD |
-| Firmware | [SAPI_DPI-firmware](https://github.com/mlukasek/SAPI_DPI-firmware), verze 0.2: Repository API (Unicard), Wi-Fi, síť, emulace karet RPD-1 (8" diskety), DPP-1 + PMD32-SD, IDE-1, DSM-1, ZRD-1V / ZRMD-1 a hodiny RTC |
+| Firmware | [SAPI_DPI-firmware](https://github.com/mlukasek/SAPI_DPI-firmware), verze 0.2: Repository API (Unicard), Wi-Fi, síť, emulace karet RPD-1 (8" diskety), DPP-1 + PMD32-SD, IDE-1, DSM-1, DSP-1, ZRD-1V / ZRMD-1, hodiny RTC 72421 a RTC-1 |
 | Výrobní data | [production/](production/README.md): gerbery pro JLCPCB, BOM pro Mouser, 3D model |
 
 ## Vlastnosti

@@ -66,4 +66,5 @@ a `DPI-1L.kicad_pcb`.
   rep přepsaná jako klasická GitHub README (popis, stav, stavba, plány).
 - 2026-10-15: emulace řadiče disket RPD-1 (20–25h, 3C–3Fh, bez DMA): ECMON volba 1, disky B: a C: z obrazů `.8SD`,
   čtení i zápis ověřené. Seznam hotových karet v `docs/emulace_desek.md` a v README firmwaru.
+- 2026-10-15: RTC-1 (A0h) a DSP-1 (48h–4Ch) ověřené programy J. Bíby (`RTCZ`, `DOPCP`, `DOCPMP`).
 - Push na GitHub jen na výslovný pokyn autora.
