@@ -50,5 +50,7 @@ a `DPI-1L.kicad_pcb`.
   (`github.com/mlukasek/SAPI_DPI-firmware`), tam je stav, plán (`docs/plan.md`) a měření (`docs/mereni.md`).
   Ověřeno v SAPI: všechny vstupy A0–A7, D0–D7, /IOR, /IOW, /RES, /RTL a reset SAPI z Pico přes /RTL.
   Pico na první desce má RP2350 **A2** (erratum E9).
-- Další krok: firmware, první emulovaný port (výstup D0–D7), pak RDY, BM, INT a microSD.
+- 2026-10-15: oživení hotové (všechny signály, RDY, BM, INT, microSD). Firmware fáze 2: bus master, záloha a zápis
+  RAM disku ZRD-1V (ze SD i z PC) fungují. Další: Repository API na B0h/B1h. Stav a plán v repu firmwaru
+  (`CLAUDE.md`, `docs/plan_faze2.md`). Zjištění pro hardware: /RES při vypnutém SAPI plave (zapsáno v `docs/navrh.md`).
 - Push na GitHub jen na výslovný pokyn autora.
