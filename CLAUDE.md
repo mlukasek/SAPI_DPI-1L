@@ -51,6 +51,9 @@ a `DPI-1L.kicad_pcb`.
   Ověřeno v SAPI: všechny vstupy A0–A7, D0–D7, /IOR, /IOW, /RES, /RTL a reset SAPI z Pico přes /RTL.
   Pico na první desce má RP2350 **A2** (erratum E9).
 - 2026-10-15: oživení hotové (všechny signály, RDY, BM, INT, microSD). Firmware fáze 2: bus master, záloha a zápis
-  RAM disku ZRD-1V (ze SD i z PC) fungují. Další: Repository API na B0h/B1h. Stav a plán v repu firmwaru
+  RAM disku ZRD-1V (ze SD i z PC) fungují. Další: Repository API na B0h/B1h.
+- 2026-10-15 rozbor: Repository API podle originálu Unicardu NOBOMI (`..\unicard-mk3b`, větev `net-bombernet`),
+  MZPico jen inspirace. Emulace karet: propojky JP1/JP2 mohou zůstat trvale v BM, software přerušení karet
+  nepoužívá. Podrobně `..\SAPI_DPI-firmware\docs\` (`unicard.md`, `emulace_karet.md`, `konfigurace.md`). Stav a plán v repu firmwaru
   (`CLAUDE.md`, `docs/plan_faze2.md`). Zjištění pro hardware: /RES při vypnutém SAPI plave (zapsáno v `docs/navrh.md`).
 - Push na GitHub jen na výslovný pokyn autora.

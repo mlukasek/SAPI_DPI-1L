@@ -4,6 +4,11 @@ Rešerše všech desek ze seznamu https://sapi.cz/sapi/desky.php (154 položek),
 prostudována její stránka na sapi.cz (popis, schéma, obsah PROM dekodéru). Porty jsou opsané ze stránek. Tam, kde je
 stránka neuvádí, je to poznamenáno (např. „odvozeno z PROM“). Před implementací je nutné ověřit programový model ve schématu.
 
+> **Zpřesnění 2026-10-15:** `..\SAPI_DPI-firmware\docs\emulace_karet.md`. Žádný známý software (ECMON, CP/M,
+> MikroMon, programy J. Bíby) nepoužívá přerušení portových karet, všechno je polling. Propojky JP1/JP2 proto mohou
+> zůstat trvale v BM. Nově jako nejlepší kandidáti: **IDE-1** (58–5Fh) a **PMD32-SD** (za DPP-1 na 28–2Fh), které
+> ECMON a CP/M už umí. Řadiče s DMA (FDC-1 s 8257, MFC-1A) emulovat nejdou.
+
 ## Co DPI-1L umí (kritéria)
 
 - **Vidí:** A0–A7, D0–D7, /IOR, /IOW, tedy libovolné I/O porty 00h–FFh s dekódováním v softwaru. Dále RDY (WAIT), /INT0 včetně vektoru IM2 při /INTA, čtení /RES a buzení /RTL.
