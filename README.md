@@ -5,7 +5,7 @@ připojí [Raspberry Pi Pico 2 W](https://www.raspberrypi.com/products/raspberry
 [DPI-1](https://github.com/mlukasek/SAPI_DPI-1): Pico je na sběrnici přímo, bez logických obvodů. Na desce je jen
 Pico, konektor sběrnice, slot microSD a pár pasivních součástek.
 
-Pico pak počítači SAPI-1 předstírá jeho vlastní portové karty: diskové jednotky, IDE disk, RAM disk, sériovou kartu
+Pico pak počítači SAPI-1 předstírá jeho vlastní portové karty: řadič disket, diskové jednotky, IDE disk, RAM disk, sériovou kartu
 s kazetou nebo hodiny. Obrazy disků má na microSD, přes Wi-Fi nabízí síť a čas z NTP.
 
 SAPI-1 měl původně procesor 8080 (deska JPR-1), procesorové desky se Z80 (například JPR-1V) vznikly později.
@@ -18,7 +18,7 @@ DPI-1L je ověřená se Z80 na JPR-1V, s 8080 zatím ne.
 | | |
 |---|---|
 | Hardware | **rev 1.1**, vyrobená (JLCPCB), osazená a **ověřená v SAPI-1** (2026-10-14 a 15): všechny signály, RDY (WAIT), přerušení, bus master, microSD |
-| Firmware | [SAPI_DPI-firmware](https://github.com/mlukasek/SAPI_DPI-firmware), verze 0.2: Repository API (Unicard), Wi-Fi, síť, emulace karet DPP-1 + PMD32-SD, IDE-1, DSM-1, ZRD-1V / ZRMD-1 a hodiny RTC |
+| Firmware | [SAPI_DPI-firmware](https://github.com/mlukasek/SAPI_DPI-firmware), verze 0.2: Repository API (Unicard), Wi-Fi, síť, emulace karet RPD-1 (8" diskety), DPP-1 + PMD32-SD, IDE-1, DSM-1, ZRD-1V / ZRMD-1 a hodiny RTC |
 | Výrobní data | [production/](production/README.md): gerbery pro JLCPCB, BOM pro Mouser, 3D model |
 
 ## Vlastnosti
