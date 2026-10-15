@@ -9,6 +9,10 @@ stránka neuvádí, je to poznamenáno (např. „odvozeno z PROM“). Před imp
 > zůstat trvale v BM. Nově jako nejlepší kandidáti: **IDE-1** (58–5Fh) a **PMD32-SD** (za DPP-1 na 28–2Fh), které
 > ECMON a CP/M už umí. Řadiče s DMA (FDC-1 s 8257, MFC-1A) emulovat nejdou.
 
+> **Hotové ve firmwaru (2026-10-15, `..\SAPI_DPI-firmware\docs\karty\`):** DPP-1 s PMD32-SD, IDE-1, DSM-1 / DSM-1V
+> s kazetou, RAM disk ZRD-1V / ZRMD-1, hodiny RTC 72421 ze ZRMD-1 a řadič disket **RPD-1** (bez DMA, 8" obrazy
+> `.8SD`, ECMON volba 1). Všechny ověřené v SAPI s propojkami v BM.
+
 ## Co DPI-1L umí (kritéria)
 
 - **Vidí:** A0–A7, D0–D7, /IOR, /IOW, tedy libovolné I/O porty 00h–FFh s dekódováním v softwaru. Dále RDY (WAIT), /INT0 včetně vektoru IM2 při /INTA, čtení /RES a buzení /RTL.

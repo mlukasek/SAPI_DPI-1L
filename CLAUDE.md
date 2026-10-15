@@ -64,4 +64,6 @@ a `DPI-1L.kicad_pcb`.
   čas DPI z NTP.
 - 2026-10-15: firmware sloučen do jedné složky `firmware/` (v0.2), kroky jen pod tagem `kroky-01-21`. README obou
   rep přepsaná jako klasická GitHub README (popis, stav, stavba, plány).
+- 2026-10-15: emulace řadiče disket RPD-1 (20–25h, 3C–3Fh, bez DMA): ECMON volba 1, disky B: a C: z obrazů `.8SD`,
+  čtení i zápis ověřené. Seznam hotových karet v `docs/emulace_desek.md` a v README firmwaru.
 - Push na GitHub jen na výslovný pokyn autora.
