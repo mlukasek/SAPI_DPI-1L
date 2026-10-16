@@ -18,7 +18,8 @@ i Intel HEX). Demo Bad Apple běží plynule z emulovaného RAM disku (fyzická 
 (`..\SAPI-BomberNet`) hraje na SAPI s DPI-1L proti SAPIemu přes relay `api.mzpico.com`. Večer nová konzole,
 **telnet** (`telnet dpi`) a **web** `http://dpi/` (stav, karty, výměna disket a kazet, mapa portů, rám, síť, SD,
 konfigurace, konzole v prohlížeči; `docs/funkce/web.md` firmwaru), barevná konzole na webu a rám jako čelní panely
-karet; 2026-10-17 stránka Files (stažení souborů ze SD) a `http://dpi.local/`. Obrázek celé karty `docs/DPI-1L_karta.png` a ikona `docs/DPI-1L_ikona.svg` (`tools/render_card.py`). **Další:** úpravy webu (DPI.INI, nahrávání na
+karet; 2026-10-17 správce souborů na SD (stažení, nahrání, mazání, složky), editor `DPI.INI` a `http://dpi.local/`
+(dvě DPI se stejným jménem: druhé `dpi-2`). Obrázek celé karty `docs/DPI-1L_karta.png` a ikona `docs/DPI-1L_ikona.svg` (`tools/render_card.py`). **Další:** úpravy webu (DPI.INI, nahrávání na
 SD), spolehlivost SD karty, další karty. |
 
 ## Hlavní rozhodnutí (s důvody)

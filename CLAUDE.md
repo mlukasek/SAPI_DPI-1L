@@ -88,4 +88,6 @@ a `DPI-1L.kicad_pcb`.
 - 2026-10-17: web má stránku Files (výpis a stažení souborů ze SD), `http://dpi.local/` (mDNS) funguje. Zásobník
   jádra 0 má 6 KB (jádro 1 ve spodní polovině scratch X), měřič v `dpi` (expert). Popis ve firmwaru
   `docs/funkce/web.md`.
+- 2026-10-17: správce souborů na webu hotový (nahrání, mazání, přejmenování, složky, editor `DPI.INI`), dvě DPI
+  se stejným jménem v síti se rozliší samy (`dpi-2`), README firmwaru se screenshoty webu (`docs/img/`).
 - Push na GitHub jen na výslovný pokyn autora.
