@@ -81,4 +81,8 @@ a `DPI-1L.kicad_pcb`.
 - 2026-10-16 noc: telnet konzole (`telnet dpi`, port 23) a web `http://dpi/` s JSON API, volitelné heslo
   `[web] password` v `/DPI/SECRET.INI`. Popis `..\SAPI_DPI-firmware\docs\funkce\web.md`. Po pádu firmwaru drží
   Windows USB port v chybě: znovu připojit kabel, nahrávat přes Debug Probe.
+- 2026-10-16 noc: obrázek celé karty `docs/DPI-1L_karta.png` (`tools/render_card.py`: VRML modely FRB, microSD
+  a tlačítka do kopie desky, render kicad-cli, FRB dolů) a ikona `docs/DPI-1L_ikona.svg` (logo webu DPI). Web má
+  barevnou konzoli a rám jako čelní panely karet (jako SAPIemu). Zjištění: restart DPI smaže stav emulovaných karet
+  (8255 IDE-1), CP/M pak visí, pomůže reset SAPI (`..\SAPI_DPI-firmware\docs\plan_faze2.md`).
 - Push na GitHub jen na výslovný pokyn autora.

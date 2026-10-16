@@ -11,7 +11,10 @@ s kazetou nebo hodiny. Obrazy disků má na microSD, přes Wi-Fi nabízí síť 
 SAPI-1 měl původně procesor 8080 (deska JPR-1), procesorové desky se Z80 (například JPR-1V) vznikly později.
 DPI-1L je ověřená se Z80 na JPR-1V, s 8080 zatím ne.
 
-![DPI-1L](docs/DPI-1L_3d.png)
+<img src="docs/DPI-1L_karta.png" alt="DPI-1L" width="520">
+
+Karta konektorem FRB dolů, render z KiCadu s doplněnými modely konektoru, slotu microSD a tlačítka
+(`python tools/render_card.py`). Pohled z výroby: [docs/DPI-1L_3d.png](docs/DPI-1L_3d.png).
 
 ## Stav
 
