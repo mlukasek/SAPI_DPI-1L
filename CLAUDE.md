@@ -74,4 +74,6 @@ a `DPI-1L.kicad_pcb`.
   dvakrát přestala odpovídat (pomohlo jen vypnutí); CS je trvale na GND, takže kartu nejde odpojit a srovnat, a volný
   GPIO na DPI-1L není. Zotavení se řeší ve firmwaru (`docs/SOUHRN.md`, Otevřené body). Další krok: Saleae na
   lišty J3/J4 (SPI karty a analogově 3V3/VSYS), postup v `..\SAPI_DPI-firmware\docs\plan_faze2.md`.
+- 2026-10-16: konzole DPI přepracovaná (výzva `DPI>`, po `expert` `DPI#`, nápověda, Tab, historie, barvy, stará
+  jména jako skryté aliasy). Popis `..\SAPI_DPI-firmware\docs\funkce\konzole.md`.
 - Push na GitHub jen na výslovný pokyn autora.
