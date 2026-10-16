@@ -13,6 +13,10 @@ Opětovné spuštění skriptů přepíše ruční změny.
 | `gen_bom.py` | `python tools/gen_bom.py` | BOM pro Mouser `production/DPI-1L_BOM_Mouser.csv` |
 | `build_pcb.sh` | viz níže | Celé přegenerování DPS: rozmístění, Freerouting, GND, potisk, DRC (**přepíše ruční změny**) |
 | `sexpr.py` | – | Parser S-výrazů KiCad |
+| `render_card.py` | `python tools/render_card.py` (Pillow) | Obrázek celé karty `docs/DPI-1L_karta.png`, konektorem FRB dolů. Doplní jednoduché 3D modely (VRML) FRB, slotu microSD a tlačítka, které v KiCadu 10 chybí, do **kopie** desky v dočasné složce; `DPI-1L.kicad_pcb` nemění |
+
+Ikona karty pro web DPI je `docs/DPI-1L_ikona.svg`: kreslená ručně podle `DPI-1L_karta.png`, díly zvětšené, aby byla
+čitelná i ve 32 px. Ve firmwaru je vložená do `firmware/web/index.html` (logo a ikona záložky).
 
 Knihovna `lib/` je zkopírovaná z DPI-1 (generátor `gen_lib.py` zůstal tam).
 
