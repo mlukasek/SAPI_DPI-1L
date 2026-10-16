@@ -85,4 +85,7 @@ a `DPI-1L.kicad_pcb`.
   a tlačítka do kopie desky, render kicad-cli, FRB dolů) a ikona `docs/DPI-1L_ikona.svg` (logo webu DPI). Web má
   barevnou konzoli a rám jako čelní panely karet (jako SAPIemu). Zjištění: restart DPI smaže stav emulovaných karet
   (8255 IDE-1), CP/M pak visí, pomůže reset SAPI (`..\SAPI_DPI-firmware\docs\plan_faze2.md`).
+- 2026-10-17: web má stránku Files (výpis a stažení souborů ze SD), `http://dpi.local/` (mDNS) funguje. Zásobník
+  jádra 0 má 6 KB (jádro 1 ve spodní polovině scratch X), měřič v `dpi` (expert). Popis ve firmwaru
+  `docs/funkce/web.md`.
 - Push na GitHub jen na výslovný pokyn autora.
