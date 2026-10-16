@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 156">
   <!-- DPI-1L as an icon (the web page logo): the card of docs/DPI-1L_karta.png, FRB connector down, the parts
-       enlarged so that they read at 32-40 px -->
+       enlarged so that they read at 32-40 px (16 of the 31 gold pins) -->
   <rect x="6" y="8" width="128" height="128" rx="5" fill="#4c5137" stroke="#363b26" stroke-width="3"/>
   <path d="M52 80v14l14 14v12M58 80v12l14 14v14M64 80v10l14 14v16M95 26v10l-6 6v78M99 26v12l-4 4v78"
         fill="none" stroke="#3a3f29" stroke-width="3.2"/>
@@ -18,7 +18,7 @@
   <path d="M27 118v12M33 118v12M39 118v12M45 118v12M51 118v12M57 118v12M63 118v12M69 118v12M75 118v12M81 118v12M87 118v12M93 118v12M99 118v12M105 118v12M111 118v12"
         stroke="#4c5137" stroke-width="2.6"/>
   <rect x="12" y="129" width="116" height="15" rx="2" fill="#2f8655"/>
-  <rect x="24" y="144" width="92" height="10" rx="1" fill="#22603e"/>
+  <path d="M26.0 144v10 M31.9 144v10 M37.7 144v10 M43.6 144v10 M49.5 144v10 M55.3 144v10 M61.2 144v10 M67.1 144v10 M72.9 144v10 M78.8 144v10 M84.7 144v10 M90.5 144v10 M96.4 144v10 M102.3 144v10 M108.1 144v10 M114.0 144v10" stroke="#e0b23a" stroke-width="2.6"/>
   <rect x="16.5" y="133" width="7" height="7" rx="1" fill="#9a9da3"/>
   <rect x="116.5" y="133" width="7" height="7" rx="1" fill="#9a9da3"/>
 </svg>

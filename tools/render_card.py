@@ -25,6 +25,7 @@ SIZE = 1600
 # (diffuse, specular, shininess)
 GREEN = ((0.10, 0.42, 0.26), (0.25, 0.30, 0.25), 0.25)
 GREEN_D = ((0.08, 0.34, 0.21), (0.2, 0.25, 0.2), 0.2)
+GOLD = ((0.85, 0.66, 0.22), (0.95, 0.85, 0.5), 0.7)
 TIN = ((0.78, 0.78, 0.74), (0.9, 0.9, 0.9), 0.6)
 STEEL = ((0.55, 0.56, 0.58), (0.6, 0.6, 0.6), 0.5)
 BLACK = ((0.06, 0.06, 0.07), (0.3, 0.3, 0.3), 0.3)
@@ -65,13 +66,12 @@ def frb():
     # footprint SAPI:FRB_TY5176211_SAPI: pins at x 0 and 5, y 0..75 (2.5 mm), the board edge at x -10
     m = Model()
     m.box(-10, -2, -9, 84, 0, 8.5, GREEN)                       # the body on the board
-    m.box(-14.4, -10, -1, 76, 1.2, 7.3, GREEN_D)                # the part over the edge (the contacts)
     for y in (-5, 80):                                          # the two screws
         m.box(-6.4, -3.6, y - 1.4, y + 1.4, 8.5, 9.1, STEEL)
     for i in range(31):
         y = 2.5 * i
-        m.box(-14.0, -10, y - 0.45, y + 0.45, 3.2, 3.6, TIN)    # contact springs seen in the slot
-        m.box(-14.0, -10, y - 0.45, y + 0.45, 4.9, 5.3, TIN)
+        m.box(-14.4, -10, y - 0.35, y + 0.35, 2.4, 3.1, GOLD)   # the pins over the board edge, two rows of 31
+        m.box(-14.4, -10, y - 0.35, y + 0.35, 4.9, 5.6, GOLD)
         m.box(-2, 0.3, y - 0.3, y + 0.3, 1.7, 2.3, TIN)         # the near row: out at 2 mm, down into x=0
         m.box(-0.3, 0.3, y - 0.3, y + 0.3, -1.5, 2.3, TIN)
         m.box(-2, 5.3, y - 0.3, y + 0.3, 4.7, 5.3, TIN)         # the far row: out at 5 mm, down into x=5
