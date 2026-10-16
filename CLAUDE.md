@@ -75,5 +75,7 @@ a `DPI-1L.kicad_pcb`.
   GPIO na DPI-1L není. Zotavení se řeší ve firmwaru (`docs/SOUHRN.md`, Otevřené body). Další krok: Saleae na
   lišty J3/J4 (SPI karty a analogově 3V3/VSYS), postup v `..\SAPI_DPI-firmware\docs\plan_faze2.md`.
 - 2026-10-16: konzole DPI přepracovaná (výzva `DPI>`, po `expert` `DPI#`, nápověda, Tab, historie, barvy, stará
-  jména jako skryté aliasy). Popis `..\SAPI_DPI-firmware\docs\funkce\konzole.md`.
+  jména jako skryté aliasy). Večer jednotný vzhled výpisů, údaje o SD kartě, `ramdisk save|load` místo `bm`,
+  fyzické karty v rámu `bench [add|remove]` (CGA-1V bez portů) a `dpi restart`. Popis
+  `..\SAPI_DPI-firmware\docs\funkce\konzole.md`.
 - Push na GitHub jen na výslovný pokyn autora.

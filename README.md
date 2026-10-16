@@ -86,8 +86,8 @@ v [docs/navrh.md](docs/navrh.md).
 2. Osazení ručně, microSD jako první. Pico zatím mimo patici.
 3. Bez Pico zkontrolovat zkraty +5 V a +3,3 V proti GND.
 4. Pico jen na USB a mimo SAPI: nahrát firmware, ověřit LED a USB konzoli.
-5. Do SAPI (vypnutého) zasunout s propojkami v BM. Firmware sběrnici nejdřív jen poslouchá, příkaz konzole `pins`
-   ukáže stav signálů.
+5. Do SAPI (vypnutého) zasunout s propojkami v BM. Firmware sběrnici nejdřív jen poslouchá, příkaz konzole `bus pins`
+   (po `expert`) ukáže stav signálů, `status` přehled DPI a SAPI.
 
 Postup oživení první desky a co se při něm měřilo: [docs/SOUHRN.md](docs/SOUHRN.md), měření v repu firmwaru
 (`docs/mereni.md`, `docs/casovani.md`).
