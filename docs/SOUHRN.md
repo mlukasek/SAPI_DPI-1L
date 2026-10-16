@@ -15,8 +15,10 @@ Shrnutí rozhodnutí a stavu, abychom mohli pokračovat z jiného počítače. P
 | Deska | rev 1.1 osazená 2026-10-14 a **oživená v SAPI 2026-10-15**: ověřené všechny vstupy i výstupy (A0–A7, D0–D7, /IOR, /IOW, /RES, /RTL, RDY, /HOLD+/HLDA, /INT0+/INTA) a microSD (i s CS na GND). Pico na první desce má RP2350 **A2** (erratum E9: nepoužívat pull-down). |
 | Firmware | samostatné repo [SAPI_DPI-firmware](https://github.com/mlukasek/SAPI_DPI-firmware) (GPLv3), od 2026-10-15 jeden firmware ve složce `firmware/`, verze 0.2. Umí: Repository API (Unicard) na B0h/B1h se soubory na microSD, `DPI.COM` pod CP/M, Wi-Fi, TCP/DNS, síťovou hru NET, čas z NTP, SD kartu jako USB disk pro PC a emulované karty RPD-1 (řadič 8" disket, 20h a 3Ch), DPP-1 + PMD32-SD (28h), IDE-1 (58h), DSM-1 / DSM-1V s kazetou, DSP-1 (48h), RAM disk ZRD-1V / ZRMD-1, hodiny RTC 72421 (70h) a RTC-1 (A0h). Propojky JP1/JP2 trvale v BM. Bus master v hlavním firmwaru: záloha a nahrání fyzické ZRD-1V (4 MB za 7 s, `.bin`
 i Intel HEX). Demo Bad Apple běží plynule z emulovaného RAM disku (fyzická ZRD-1V venku). Vývoj šel po krocích `01_hello` až `21_rtc` (git tag `kroky-01-21` ve firmwaru), měření a časování v `docs/mereni.md` a `docs/casovani.md` firmwaru. Hotová je i kontrola kolizí portů s fyzickými kartami (`[bench]`). **2026-10-16:** síťový BomberNet
-(`..\SAPI-BomberNet`) hraje na SAPI s DPI-1L proti SAPIemu přes relay `api.mzpico.com`. **Další:** spolehlivost
-SD karty, další karty, web. |
+(`..\SAPI-BomberNet`) hraje na SAPI s DPI-1L proti SAPIemu přes relay `api.mzpico.com`. Večer nová konzole,
+**telnet** (`telnet dpi`) a **web** `http://dpi/` (stav, karty, výměna disket a kazet, mapa portů, rám, síť, SD,
+konfigurace, konzole v prohlížeči; `docs/funkce/web.md` firmwaru). **Další:** úpravy webu (DPI.INI, nahrávání na
+SD), spolehlivost SD karty, další karty. |
 
 ## Hlavní rozhodnutí (s důvody)
 

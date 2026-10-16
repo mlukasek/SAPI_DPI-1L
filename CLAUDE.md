@@ -78,4 +78,7 @@ a `DPI-1L.kicad_pcb`.
   jména jako skryté aliasy). Večer jednotný vzhled výpisů, údaje o SD kartě, `ramdisk save|load` místo `bm`,
   fyzické karty v rámu `bench [add|remove]` (CGA-1V bez portů) a `dpi restart`. Popis
   `..\SAPI_DPI-firmware\docs\funkce\konzole.md`.
+- 2026-10-16 noc: telnet konzole (`telnet dpi`, port 23) a web `http://dpi/` s JSON API, volitelné heslo
+  `[web] password` v `/DPI/SECRET.INI`. Popis `..\SAPI_DPI-firmware\docs\funkce\web.md`. Po pádu firmwaru drží
+  Windows USB port v chybě: znovu připojit kabel, nahrávat přes Debug Probe.
 - Push na GitHub jen na výslovný pokyn autora.
