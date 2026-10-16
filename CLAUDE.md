@@ -69,4 +69,8 @@ a `DPI-1L.kicad_pcb`.
 - 2026-10-15: RTC-1 (A0h) a DSP-1 (48h–4Ch) ověřené programy J. Bíby (`RTCZ`, `DOPCP`, `DOCPMP`).
 - 2026-10-15: bus master (BM) v hlavním firmwaru vedle emulace: záloha a nahrání fyzické ZRD-1V (`.bin`, `.hex`).
 - 2026-10-15: kontrola kolizí portů s fyzickými kartami v rámu (`[bench]` v `DPI.INI`), karta s kolizí se nepřipojí.
+- 2026-10-16: **síťový BomberNet hraje na skutečném SAPI s DPI-1L** proti SAPIemu 0.6.0 přes relay
+  `api.mzpico.com` (hra v repu `..\SAPI-BomberNet`, opravy NET ve firmwaru). Hardwarové zjištění: SD karta za běhu
+  dvakrát přestala odpovídat (pomohlo jen vypnutí); CS je trvale na GND, takže kartu nejde odpojit a srovnat, a volný
+  GPIO na DPI-1L není. Zotavení se řeší ve firmwaru (`docs/SOUHRN.md`, Otevřené body).
 - Push na GitHub jen na výslovný pokyn autora.

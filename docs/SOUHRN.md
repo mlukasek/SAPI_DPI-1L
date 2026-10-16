@@ -1,4 +1,4 @@
-# DPI-1L – souhrn práce a předávka (stav k 2026-10-15, deska oživená, firmware v0.2)
+# DPI-1L – souhrn práce a předávka (stav k 2026-10-16, deska oživená, firmware v0.2, síťová hra)
 
 Shrnutí rozhodnutí a stavu, abychom mohli pokračovat z jiného počítače. Podrobnosti:
 - [navrh.md](navrh.md) – rozhodnutí, mapa GPIO, pravidla pro firmware (režim INT i BM), reset, rozmístění, otevřené body
@@ -14,7 +14,9 @@ Shrnutí rozhodnutí a stavu, abychom mohli pokračovat z jiného počítače. P
 | Součástky | **objednány 2026-10-02 u Mouseru**, jedna sada DPI-1 + jedna DPI-1L v jednom košíku. Náhrady za díly, které nebyly skladem, jsou už v BOM: C1 **EEU-FC1E470H** (místo EEU-FR1E470) a pro DPI-1 U7/U8 **SN74HCT574N** (místo CD74HCT574E). Všechna čísla Mouser přijal. **Chybí konektory FRB TY 517 6211/62** (2 ks), sehnat jinde. |
 | Deska | rev 1.1 osazená 2026-10-14 a **oživená v SAPI 2026-10-15**: ověřené všechny vstupy i výstupy (A0–A7, D0–D7, /IOR, /IOW, /RES, /RTL, RDY, /HOLD+/HLDA, /INT0+/INTA) a microSD (i s CS na GND). Pico na první desce má RP2350 **A2** (erratum E9: nepoužívat pull-down). |
 | Firmware | samostatné repo [SAPI_DPI-firmware](https://github.com/mlukasek/SAPI_DPI-firmware) (GPLv3), od 2026-10-15 jeden firmware ve složce `firmware/`, verze 0.2. Umí: Repository API (Unicard) na B0h/B1h se soubory na microSD, `DPI.COM` pod CP/M, Wi-Fi, TCP/DNS, síťovou hru NET, čas z NTP, SD kartu jako USB disk pro PC a emulované karty RPD-1 (řadič 8" disket, 20h a 3Ch), DPP-1 + PMD32-SD (28h), IDE-1 (58h), DSM-1 / DSM-1V s kazetou, DSP-1 (48h), RAM disk ZRD-1V / ZRMD-1, hodiny RTC 72421 (70h) a RTC-1 (A0h). Propojky JP1/JP2 trvale v BM. Bus master v hlavním firmwaru: záloha a nahrání fyzické ZRD-1V (4 MB za 7 s, `.bin`
-i Intel HEX). Demo Bad Apple běží plynule z emulovaného RAM disku (fyzická ZRD-1V venku). Vývoj šel po krocích `01_hello` až `21_rtc` (git tag `kroky-01-21` ve firmwaru), měření a časování v `docs/mereni.md` a `docs/casovani.md` firmwaru. **Další:** kontrola kolizí portů, emulace na skutečných adresách, další karty. |
+i Intel HEX). Demo Bad Apple běží plynule z emulovaného RAM disku (fyzická ZRD-1V venku). Vývoj šel po krocích `01_hello` až `21_rtc` (git tag `kroky-01-21` ve firmwaru), měření a časování v `docs/mereni.md` a `docs/casovani.md` firmwaru. Hotová je i kontrola kolizí portů s fyzickými kartami (`[bench]`). **2026-10-16:** síťový BomberNet
+(`..\SAPI-BomberNet`) hraje na SAPI s DPI-1L proti SAPIemu přes relay `api.mzpico.com`. **Další:** spolehlivost
+SD karty, další karty, web. |
 
 ## Hlavní rozhodnutí (s důvody)
 
@@ -69,6 +71,13 @@ V režimu BM umí zastavit CPU a číst nebo zapisovat skutečný RAM disk ZRMD-
   80–8Fh ne (DMT-1 zrcadlí), A0h je RTC-1. **Rozhodnuto 2026-10-15: okno B0–BFh, API B0h/B1h.**
 - [x] Mouser: všechna čísla platná, objednáno 2026-10-02.
 - [ ] Sehnat 2× konektor FRB TY 517 6211/62 (Mouser je nemá).
+- [ ] **SD karta za běhu přestala odpovídat** (2026-10-15 a 16, firmware v0.2): stovky tisíc chyb FatFs 1 (chyba
+  disku), RAM disk čekal na blok, pomohlo jen úplné vypnutí (USB i SAPI). Karta v PC bez chyb. **CS (DAT3) je trvale
+  na GND**, takže ovladač kartu po chybě nemůže odpojit (CS do 1) a srovnat, a reset Pico jí nevezme napájení.
+  SPI jede na 25 MHz. Volný GPIO na CS není (GP0–22 sběrnice, GP23–25 a GP29 CYW43, GP26–28 SD).
+  - Firmware: SPI 12,5 MHz, zotavení po chybě (ukončovací token zápisu, řada FFh, znovu CMD0, opakování), zápis
+    první chyby. Měření v `..\SAPI_DPI-firmware\docs\mereni.md`.
+  - Pro případnou rev 2: napájení microSD spínané z Pico (vypnutí karty), nebo CS na GPIO, pokud se nějaký uvolní.
 
 ## Oživení (hotovo 2026-10-15)
 

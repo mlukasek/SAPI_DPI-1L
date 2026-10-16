@@ -19,6 +19,7 @@ DPI-1L je ověřená se Z80 na JPR-1V, s 8080 zatím ne.
 |---|---|
 | Hardware | **rev 1.1**, vyrobená (JLCPCB), osazená a **ověřená v SAPI-1** (2026-10-14 a 15): všechny signály, RDY (WAIT), přerušení, bus master, microSD |
 | Firmware | [SAPI_DPI-firmware](https://github.com/mlukasek/SAPI_DPI-firmware), verze 0.2: Repository API (Unicard), Wi-Fi, síť, emulace karet RPD-1 (8" diskety), DPP-1 + PMD32-SD, IDE-1, DSM-1, DSP-1, ZRD-1V / ZRMD-1, hodiny RTC 72421 a RTC-1 |
+| Síťová hra | **síťový BomberNet** (repo SAPI-BomberNet, připravuje se ke zveřejnění) hraje na SAPI s DPI-1L proti emulátoru SAPIemu přes relay `api.mzpico.com` (2026-10-16) |
 | Výrobní data | [production/](production/README.md): gerbery pro JLCPCB, BOM pro Mouser, 3D model |
 
 ## Vlastnosti
@@ -31,7 +32,8 @@ DPI-1L je ověřená se Z80 na JPR-1V, s 8080 zatím ne.
 - **Signály sběrnice na GPIO:** A0–A7, D0–D7, /IOR, /IOW, RDY (WAIT), /RES, /RTL (reset SAPI) a podle propojek
   JP1/JP2 buď přerušení (/INT0, /INTA), nebo bus master (/HOLD, /HLDA).
 - **Jen I/O porty:** karta obslouží libovolný port 00h–FFh, paměť ne (nemá A8–A15, /MR, /MW).
-- **microSD** na SPI1 (GP26–GP28, CS trvale na GND).
+- **microSD** na SPI1 (GP26–GP28, CS trvale na GND). Karta se proto po chybě přenosu nedá odpojit a srovnat,
+  zotavení musí zvládnout firmware (viz [docs/SOUHRN.md](docs/SOUHRN.md), Otevřené body).
 - **Napájení** ze sběrnice přes Schottkyho diodu, USB může být připojené současně (konzole, nahrávání firmwaru).
 - **Měřicí lišty J3/J4** souběžně s paticí Pico pro logický analyzátor, názvy signálů na potisku.
 - **Sériové rezistory na D0–D7** (RN1 8× 100 Ω v patici DIP-16), místo nich jde osadit propojky.
@@ -119,7 +121,7 @@ příkazy `kicad-cli` v [production/README.md](production/README.md).
 
 - **DPI-1**, plná verze s buffery, emulací paměti a plným bus masterem:
   [SAPI_DPI-1](https://github.com/mlukasek/SAPI_DPI-1).
-- Hardware DPI-1L je hotový. Další vývoj je ve firmwaru (kontrola kolizí portů, další karty, webové rozhraní).
+- Hardware DPI-1L je hotový. Další vývoj je ve firmwaru (spolehlivost SD karty, další karty, webové rozhraní).
 
 ## Licence a poděkování
 
