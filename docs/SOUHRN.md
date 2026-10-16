@@ -78,6 +78,10 @@ V režimu BM umí zastavit CPU a číst nebo zapisovat skutečný RAM disk ZRMD-
   - Firmware: SPI 12,5 MHz, zotavení po chybě (ukončovací token zápisu, řada FFh, znovu CMD0, opakování), zápis
     první chyby. Měření v `..\SAPI_DPI-firmware\docs\mereni.md`.
   - Pro případnou rev 2: napájení microSD spínané z Pico (vypnutí karty), nebo CS na GPIO, pokud se nějaký uvolní.
+  - **2026-10-16:** firmware má diagnostiku a zotavení z lehčích chyb. Zaseknutá karta odpovídá jen FFh (nedrží DO)
+    a vrátí ji jen vypnutí. Zátěžové testy (5 min se zatíženou Wi-Fi, 10× XMODEM) poruchu nevyvolaly.
+  - **Další krok:** Saleae na lišty J3/J4: SCK, MOSI, MISO digitálně, 3V3 (pin 36) a VSYS (pin 39) analogově, měřit
+    napájení při zápisu karty a vysílání Wi-Fi. Zapojení a postup v `..\SAPI_DPI-firmware\docs\plan_faze2.md`.
 
 ## Oživení (hotovo 2026-10-15)
 

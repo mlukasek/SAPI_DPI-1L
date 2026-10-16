@@ -72,5 +72,6 @@ a `DPI-1L.kicad_pcb`.
 - 2026-10-16: **síťový BomberNet hraje na skutečném SAPI s DPI-1L** proti SAPIemu 0.6.0 přes relay
   `api.mzpico.com` (hra v repu `..\SAPI-BomberNet`, opravy NET ve firmwaru). Hardwarové zjištění: SD karta za běhu
   dvakrát přestala odpovídat (pomohlo jen vypnutí); CS je trvale na GND, takže kartu nejde odpojit a srovnat, a volný
-  GPIO na DPI-1L není. Zotavení se řeší ve firmwaru (`docs/SOUHRN.md`, Otevřené body).
+  GPIO na DPI-1L není. Zotavení se řeší ve firmwaru (`docs/SOUHRN.md`, Otevřené body). Další krok: Saleae na
+  lišty J3/J4 (SPI karty a analogově 3V3/VSYS), postup v `..\SAPI_DPI-firmware\docs\plan_faze2.md`.
 - Push na GitHub jen na výslovný pokyn autora.
