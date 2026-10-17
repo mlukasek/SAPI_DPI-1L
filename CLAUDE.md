@@ -96,4 +96,6 @@ a `DPI-1L.kicad_pcb`.
 - 2026-10-17 večer: tiskárna LST: (ECMON `OUT 03h` na JPR-1V, DPI jen poslouchá): úlohy do `/PRINT` na SD a živě
   na TCP 9100 (`..\SAPI_DPI-firmware\docs\funkce\tiskarna.md`). V plánu: RAM disk v HEXu přes web a konzoli, MIKOS
   jen s JPR-1/1X/1S, joystick z Bluetooth gamepadu.
+- 2026-10-17 večer: mapa paměti firmwaru (RAM 497 KB z 512 statických, halda 15 KB) a stažení a nahrání RAM disku
+  na webu jako Intel HEX (emulovaný přímo, fyzický přes SD). Popis v repu firmwaru `docs/funkce/`.
 - Push na GitHub jen na výslovný pokyn autora.
