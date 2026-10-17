@@ -93,4 +93,7 @@ a `DPI-1L.kicad_pcb`.
 - 2026-10-17: linky SAPI přes Wi-Fi (USB i telnet naráz, čeština UTF-8), stav emulovaných karet přežije restart
   DPI (snaha, jistý je reset SAPI), vypínání karet z webu (Disable/Enable), měření VSYS (bez USB 4,8–4,9 V),
   ECMON pro IDE-1 s PMD32-SD na IDE-1 (DPP-1 vypnutá). Podrobně `..\SAPI_DPI-firmware\CLAUDE.md`.
+- 2026-10-17 večer: tiskárna LST: (ECMON `OUT 03h` na JPR-1V, DPI jen poslouchá): úlohy do `/PRINT` na SD a živě
+  na TCP 9100 (`..\SAPI_DPI-firmware\docsunkce	iskarna.md`). V plánu: RAM disk v HEXu přes web a konzoli, MIKOS
+  jen s JPR-1/1X/1S, joystick z Bluetooth gamepadu.
 - Push na GitHub jen na výslovný pokyn autora.
