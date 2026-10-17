@@ -102,4 +102,6 @@ a `DPI-1L.kicad_pcb`.
   zpět v rámu (emulace `enable=0`), její obsah porovnaný se staršími obrazy: nic poškozené.
 - 2026-10-17 noc: RMD-1 emulovaná (40h, 1 MB). SD karta SanDisk Ultra 32 GB potřetí zamrzla (napájení i signály
   v pořádku, karta nebudí MISO), v DPI je teď Patriot VX V30 16 GB. Podrobně firmware `docs/mereni.md`.
+- 2026-10-17 noc: oprava příjmu DSM-1/DSP-1 (znak z PC po 35,8 min klidu čekal až 36 min, nejspíš „COM18 bez dat“),
+  `rom.py` nejdřív nahraje a pak resetuje (/RTL CPU nedrží, jen pulz). Systém J. Bíby s RMD-1 jako C: běží.
 - Push na GitHub jen na výslovný pokyn autora.
