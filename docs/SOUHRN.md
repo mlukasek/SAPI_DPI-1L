@@ -22,8 +22,11 @@ karet; 2026-10-17 správce souborů na SD (stažení, nahrání, mazání, slož
 (dvě DPI se stejným jménem: druhé `dpi-2`). Odpoledne: CP/M přes Wi-Fi (linka na USB i telnetu, UTF-8),
 stav karet přes restart DPI, vypínání karet z webu, VSYS z napájení sběrnice 4,8–4,9 V. Analyzátorem na J4:
 3V3 pro SD kartu při zátěži nejníž 3,24 V (rezerva >0,5 V), napájení jako příčina poruchy karty vyloučené.
-Večer tiskárna LST: (ECMON `OUT 03h` na JPR-1V, DPI jen poslouchá): tiskové úlohy do souborů na SD a živě na TCP 9100. Obrázek celé karty `docs/DPI-1L_karta.png` a ikona `docs/DPI-1L_ikona.svg` (`tools/render_card.py`). **Další:** úpravy webu (DPI.INI, nahrávání na
-SD), spolehlivost SD karty, další karty. |
+Večer tiskárna LST: (ECMON `OUT 03h` na JPR-1V, DPI jen poslouchá): tiskové úlohy do souborů na SD a živě na TCP 9100. Obrázek celé karty `docs/DPI-1L_karta.png` a ikona `docs/DPI-1L_ikona.svg` (`tools/render_card.py`). Pozdě večer RAM disk na webu: stažení a nahrání
+emulovaného i fyzického (bus master) jako Intel HEX ve formátu autorových obrazů, CRC32 celého přenosu, mapa
+paměti firmwaru (statická RAM 497 KB z 512, halda 15 KB). Fyzická ZRD-1V zpět v rámu, emulace vypnutá; obsah
+porovnán se staršími obrazy, nic poškozené. **Další:** spolehlivost SD karty, další karty (RMD-1), gamepad přes
+Bluetooth později. |
 
 ## Hlavní rozhodnutí (s důvody)
 

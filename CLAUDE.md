@@ -98,4 +98,6 @@ a `DPI-1L.kicad_pcb`.
   jen s JPR-1/1X/1S, joystick z Bluetooth gamepadu.
 - 2026-10-17 večer: mapa paměti firmwaru (RAM 497 KB z 512 statických, halda 15 KB) a stažení a nahrání RAM disku
   na webu jako Intel HEX (emulovaný přímo, fyzický přes SD). Popis v repu firmwaru `docs/funkce/`.
+- 2026-10-17 pozdě večer: CRC32 celého přenosu na webu, výsledky úloh RAM disku barevně a v logu. Fyzická ZRD-1V
+  zpět v rámu (emulace `enable=0`), její obsah porovnaný se staršími obrazy: nic poškozené.
 - Push na GitHub jen na výslovný pokyn autora.
