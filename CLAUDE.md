@@ -83,8 +83,8 @@ a `DPI-1L.kicad_pcb`.
   Windows USB port v chybě: znovu připojit kabel, nahrávat přes Debug Probe.
 - 2026-10-16 noc: obrázek celé karty `docs/DPI-1L_karta.png` (`tools/render_card.py`: VRML modely FRB, microSD
   a tlačítka do kopie desky, render kicad-cli, FRB dolů) a ikona `docs/DPI-1L_ikona.svg` (logo webu DPI). Web má
-  barevnou konzoli a rám jako čelní panely karet (jako SAPIemu). Zjištění: restart DPI smaže stav emulovaných karet
-  (8255 IDE-1), CP/M pak visí, pomůže reset SAPI (`..\SAPI_DPI-firmware\docs\plan_faze2.md`).
+  barevnou konzoli a rám jako čelní panely karet (jako SAPIemu). Zjištění: restart DPI smazal stav emulovaných karet
+  (8255 IDE-1), CP/M pak visel; od 2026-10-17 vyřešeno ve firmwaru (`common/warm.c`).
 - 2026-10-17: web má stránku Files (výpis a stažení souborů ze SD), `http://dpi.local/` (mDNS) funguje. Zásobník
   jádra 0 má 6 KB (jádro 1 ve spodní polovině scratch X), měřič v `dpi` (expert). Popis ve firmwaru
   `docs/funkce/web.md`.
