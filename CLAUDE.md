@@ -100,4 +100,6 @@ a `DPI-1L.kicad_pcb`.
   na webu jako Intel HEX (emulovaný přímo, fyzický přes SD). Popis v repu firmwaru `docs/funkce/`.
 - 2026-10-17 pozdě večer: CRC32 celého přenosu na webu, výsledky úloh RAM disku barevně a v logu. Fyzická ZRD-1V
   zpět v rámu (emulace `enable=0`), její obsah porovnaný se staršími obrazy: nic poškozené.
+- 2026-10-17 noc: RMD-1 emulovaná (40h, 1 MB). SD karta SanDisk Ultra 32 GB potřetí zamrzla (napájení i signály
+  v pořádku, karta nebudí MISO), v DPI je teď Patriot VX V30 16 GB. Podrobně firmware `docs/mereni.md`.
 - Push na GitHub jen na výslovný pokyn autora.

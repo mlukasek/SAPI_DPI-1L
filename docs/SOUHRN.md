@@ -26,7 +26,9 @@ Večer tiskárna LST: (ECMON `OUT 03h` na JPR-1V, DPI jen poslouchá): tiskové 
 emulovaného i fyzického (bus master) jako Intel HEX ve formátu autorových obrazů, CRC32 celého přenosu, mapa
 paměti firmwaru (statická RAM 497 KB z 512, halda 15 KB). Fyzická ZRD-1V zpět v rámu, emulace vypnutá; obsah
 porovnán se staršími obrazy, nic poškozené. **Další:** spolehlivost SD karty, další karty (RMD-1), gamepad přes
-Bluetooth později. |
+Bluetooth později. RMD-1 (1 MB na 40h) emulovaná a ověřená testem ze Z80. SD karta SanDisk Ultra 32 GB
+potřetí zamrzla při zápisu: analyzátor ukázal dobré napájení, takt i příkazy, ale MISO stále v 1 (zamrzlý řadič
+karty). Vyměněna za Patriot VX V30 16 GB. |
 
 ## Hlavní rozhodnutí (s důvody)
 
