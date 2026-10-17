@@ -90,4 +90,7 @@ a `DPI-1L.kicad_pcb`.
   `docs/funkce/web.md`.
 - 2026-10-17: správce souborů na webu hotový (nahrání, mazání, přejmenování, složky, editor `DPI.INI`), dvě DPI
   se stejným jménem v síti se rozliší samy (`dpi-2`), README firmwaru se screenshoty webu (`docs/img/`).
+- 2026-10-17: linky SAPI přes Wi-Fi (USB i telnet naráz, čeština UTF-8), stav emulovaných karet přežije restart
+  DPI (snaha, jistý je reset SAPI), vypínání karet z webu (Disable/Enable), měření VSYS (bez USB 4,8–4,9 V),
+  ECMON pro IDE-1 s PMD32-SD na IDE-1 (DPP-1 vypnutá). Podrobně `..\SAPI_DPI-firmware\CLAUDE.md`.
 - Push na GitHub jen na výslovný pokyn autora.

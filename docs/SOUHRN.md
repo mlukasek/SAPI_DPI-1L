@@ -19,7 +19,8 @@ i Intel HEX). Demo Bad Apple běží plynule z emulovaného RAM disku (fyzická 
 **telnet** (`telnet dpi`) a **web** `http://dpi/` (stav, karty, výměna disket a kazet, mapa portů, rám, síť, SD,
 konfigurace, konzole v prohlížeči; `docs/funkce/web.md` firmwaru), barevná konzole na webu a rám jako čelní panely
 karet; 2026-10-17 správce souborů na SD (stažení, nahrání, mazání, složky), editor `DPI.INI` a `http://dpi.local/`
-(dvě DPI se stejným jménem: druhé `dpi-2`). Obrázek celé karty `docs/DPI-1L_karta.png` a ikona `docs/DPI-1L_ikona.svg` (`tools/render_card.py`). **Další:** úpravy webu (DPI.INI, nahrávání na
+(dvě DPI se stejným jménem: druhé `dpi-2`). Odpoledne: CP/M přes Wi-Fi (linka na USB i telnetu, UTF-8),
+stav karet přes restart DPI, vypínání karet z webu, VSYS z napájení sběrnice 4,8–4,9 V. Obrázek celé karty `docs/DPI-1L_karta.png` a ikona `docs/DPI-1L_ikona.svg` (`tools/render_card.py`). **Další:** úpravy webu (DPI.INI, nahrávání na
 SD), spolehlivost SD karty, další karty. |
 
 ## Hlavní rozhodnutí (s důvody)
