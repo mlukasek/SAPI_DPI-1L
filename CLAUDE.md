@@ -106,6 +106,8 @@ a `DPI-1L.kicad_pcb`.
   `rom.py` nejdřív nahraje a pak resetuje (/RTL CPU nedrží, jen pulz). Systém J. Bíby s RMD-1 jako C: běží.
 - 2026-10-18: firmware 0.3.0, společný s kartou DPI-1 (`..\SAPI_DPI-1`, překlad `-DDPI_BOARD=DPI1`; DPI-1L zůstává
   výchozí). Pro DPI-1L: bus master ZRD-1V po relacích 512 B (Z80 stojí nejvýš 0,6 ms, dřív 4,6 ms a ztrácely se znaky
-  DSM-1V), záloha zkusí dlouhý WAIT Repository znovu, `bus poke` až 64 bajtů. **Na DPI-1L 0.3.0 zatím jen přeložená**,
-  regrese čeká, až bude DPI-1L zase v rámu (DPI-1 je tam teď místo ní).
+  DSM-1V), záloha zkusí dlouhý WAIT Repository znovu, `bus poke` až 64 bajtů. **0.3.0 na DPI-1L ověřená** 2026-10-18 v noci
+  (DPI-1L zpět v rámu místo DPI-1): data přes všechny disky, RMD-1, DSP-1, tiskárna, ZRMD-1 po 512 B bez ztráty znaků,
+  resety, nahrání. `DPI.INI` přepnutý na PMD32-SD na DPP-1 (ECMON v rámu je varianta DPP), původní varianta pro IDE-1
+  je na SD jako `/DPI/DPI_IDE-PMD.INI`.
 - Push na GitHub jen na výslovný pokyn autora.
