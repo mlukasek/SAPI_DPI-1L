@@ -110,4 +110,7 @@ a `DPI-1L.kicad_pcb`.
   (DPI-1L zpět v rámu místo DPI-1): data přes všechny disky, RMD-1, DSP-1, tiskárna, ZRMD-1 po 512 B bez ztráty znaků,
   resety, nahrání. `DPI.INI` přepnutý na PMD32-SD na DPP-1 (ECMON v rámu je varianta DPP), původní varianta pro IDE-1
   je na SD jako `/DPI/DPI_IDE-PMD.INI`.
+- 2026-10-18 noc: `bench check` (firmware po 0.3.0): DPI ověří, že karty z `[bench]` jsou v rámu (bus master, čtení
+  s nabitou sběrnicí). Na DPI-1L: JPR-1V, ZRMD-1, DSM-1V ✓, paměťové karty nejde ověřit, **MPH-1V v rámu není**,
+  z `[bench]` odebraná (Martin). Na webu fajfky pod kartami v rámu.
 - Push na GitHub jen na výslovný pokyn autora.
