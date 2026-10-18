@@ -104,4 +104,8 @@ a `DPI-1L.kicad_pcb`.
   v pořádku, karta nebudí MISO), v DPI je teď Patriot VX V30 16 GB. Podrobně firmware `docs/mereni.md`.
 - 2026-10-17 noc: oprava příjmu DSM-1/DSP-1 (znak z PC po 35,8 min klidu čekal až 36 min, nejspíš „COM18 bez dat“),
   `rom.py` nejdřív nahraje a pak resetuje (/RTL CPU nedrží, jen pulz). Systém J. Bíby s RMD-1 jako C: běží.
+- 2026-10-18: firmware 0.3.0, společný s kartou DPI-1 (`..\SAPI_DPI-1`, překlad `-DDPI_BOARD=DPI1`; DPI-1L zůstává
+  výchozí). Pro DPI-1L: bus master ZRD-1V po relacích 512 B (Z80 stojí nejvýš 0,6 ms, dřív 4,6 ms a ztrácely se znaky
+  DSM-1V), záloha zkusí dlouhý WAIT Repository znovu, `bus poke` až 64 bajtů. **Na DPI-1L 0.3.0 zatím jen přeložená**,
+  regrese čeká, až bude DPI-1L zase v rámu (DPI-1 je tam teď místo ní).
 - Push na GitHub jen na výslovný pokyn autora.
