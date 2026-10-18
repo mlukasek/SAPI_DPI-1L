@@ -112,5 +112,6 @@ a `DPI-1L.kicad_pcb`.
   je na SD jako `/DPI/DPI_IDE-PMD.INI`.
 - 2026-10-18 noc: `bench check` (firmware po 0.3.0): DPI ověří, že karty z `[bench]` jsou v rámu (bus master, čtení
   s nabitou sběrnicí). Na DPI-1L: JPR-1V, ZRMD-1, DSM-1V ✓, paměťové karty nejde ověřit, **MPH-1V v rámu není**,
-  z `[bench]` odebraná (Martin). Na webu fajfky pod kartami v rámu.
+  z `[bench]` odebraná (Martin). Na webu fajfky pod kartami v rámu. Na DPI-1 ověří i paměťové karty (RAM-1V, AND-1V,
+  CGA-1V), DPI-1L paměť nevidí. Teď je v rámu zase DPI-1 (DPI-1L venku).
 - Push na GitHub jen na výslovný pokyn autora.
