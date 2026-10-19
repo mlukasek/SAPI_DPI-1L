@@ -119,4 +119,8 @@ a `DPI-1L.kicad_pcb`.
   se před startem jádra 1 vyprázdní (falešné „sniffer overflows 1“). Při příští výměně desek obojí na DPI-1L ověřit.
 - 2026-10-19 odpoledne (ověřeno na DPI-1, na DPI-1L jen přeloženo): RAM podle karet (halda 32 KB, pool 216 KB na
   DPI-1L, `mem`), `card add/remove/list`, na webu Add a card a Remove. Na DPI-1L ověřit spolu s výše uvedeným.
+- 2026-10-19 večer (ověřeno na DPI-1, na DPI-1L jen přeloženo): dva kusy DPP-1, IDE-1, DSM-1 a RAM disků; studený
+  start (DPI zapnutá se SAPI drží RDY, dokud karty neběží, pak reset; na DPI-1L RDY přímo z Pico (open-drain),
+  ověřit na Saleae). Jen DPI-1: FDC-1/MFC-1A s DMA a smazání podpisu ECMONu po zapnutí (`[bus] ecmon_menu`), DPI-1L
+  bus master do paměti nemá, menu ECMONu se tam řídí obsahem RAM jako bez DPI.
 - Push na GitHub jen na výslovný pokyn autora.
