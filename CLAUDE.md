@@ -114,4 +114,7 @@ a `DPI-1L.kicad_pcb`.
   s nabitou sběrnicí). Na DPI-1L: JPR-1V, ZRMD-1, DSM-1V ✓, paměťové karty nejde ověřit, **MPH-1V v rámu není**,
   z `[bench]` odebraná (Martin). Na webu fajfky pod kartami v rámu. Na DPI-1 ověří i paměťové karty (RAM-1V, AND-1V,
   CGA-1V), DPI-1L paměť nevidí. Teď je v rámu zase DPI-1 (DPI-1L venku).
+- 2026-10-19 (firmware po 0.3.0, ověřeno na DPI-1, **na DPI-1L zatím ne**): protokol PMD32-SD v přerušení časovače,
+  práce se SD v hlavní smyčce až po ACK (dřív „R/W err!“ v `DIR D:` při `bench check` nebo `ramdisk save`); sniffer
+  se před startem jádra 1 vyprázdní (falešné „sniffer overflows 1“). Při příští výměně desek obojí na DPI-1L ověřit.
 - Push na GitHub jen na výslovný pokyn autora.
