@@ -117,4 +117,6 @@ a `DPI-1L.kicad_pcb`.
 - 2026-10-19 (firmware po 0.3.0, ověřeno na DPI-1, **na DPI-1L zatím ne**): protokol PMD32-SD v přerušení časovače,
   práce se SD v hlavní smyčce až po ACK (dřív „R/W err!“ v `DIR D:` při `bench check` nebo `ramdisk save`); sniffer
   se před startem jádra 1 vyprázdní (falešné „sniffer overflows 1“). Při příští výměně desek obojí na DPI-1L ověřit.
+- 2026-10-19 odpoledne (ověřeno na DPI-1, na DPI-1L jen přeloženo): RAM podle karet (halda 32 KB, pool 216 KB na
+  DPI-1L, `mem`), `card add/remove/list`, na webu Add a card a Remove. Na DPI-1L ověřit spolu s výše uvedeným.
 - Push na GitHub jen na výslovný pokyn autora.
