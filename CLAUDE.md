@@ -123,4 +123,7 @@ a `DPI-1L.kicad_pcb`.
   start (DPI zapnutá se SAPI drží RDY, dokud karty neběží, pak reset; na DPI-1L RDY přímo z Pico (open-drain),
   ověřit na Saleae). Jen DPI-1: FDC-1/MFC-1A s DMA a smazání podpisu ECMONu po zapnutí (`[bus] ecmon_menu`), DPI-1L
   bus master do paměti nemá, menu ECMONu se tam řídí obsahem RAM jako bez DPI.
+- 2026-10-20 (DPI-1L jen přeloženo): oprava zámku mezi jádry `dpi_lock` (test and test-and-set; livelock na
+  DPI-1 při PMD32 v přerušení a čtení DPP-1), MCP server `/mcp` (i DPI-1L, bez nástrojů paměti). `bench test` jen
+  DPI-1.
 - Push na GitHub jen na výslovný pokyn autora.
