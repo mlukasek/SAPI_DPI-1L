@@ -88,8 +88,9 @@ V režimu BM umí zastavit CPU a číst nebo zapisovat skutečný RAM disk ZRMD-
 - [ ] Sehnat 2× konektor FRB TY 517 6211/62 (Mouser je nemá).
 - [ ] **Procesor 8080** (karta s 8080 místo JPR-1V): DPI-1L je ověřená jen se Z80.
 - [ ] **Režim INT** (propojky JP1/JP2 v 1–2, /INT0 + /INTA) se od 2026-10-15 nepoužívá, DPI-1L je trvale v BM.
-- [ ] **RDY při studeném startu** na analyzátoru: DPI-1L drží WAIT přímo z Pico (open-drain), funkčně ověřeno
-  2026-10-20 (log „SAPI held in WAIT 1234 ms“), průběh signálu zatím nezměřený.
+- [x] **RDY při studeném startu** na analyzátoru: DPI-1L drží WAIT přímo z Pico (open-drain). **2026-10-20 Saleae:**
+  WAIT od 66,5 ms po zapnutí (dřív, než skončí power-on reset 290 ms) po 1254 ms, Z80 stihl jen 1 fetch, pak
+  reset /RES 20,6 ms po uvolnění; log DPI-1L ukazuje stejných 1254 ms (firmware `docs/mereni.md`).
 - [ ] **SD karta za běhu přestala odpovídat** (2026-10-15 a 16, firmware v0.2): stovky tisíc chyb FatFs 1 (chyba
   disku), RAM disk čekal na blok, pomohlo jen úplné vypnutí (USB i SAPI). Karta v PC bez chyb. **CS (DAT3) je trvale
   na GND**, takže ovladač kartu po chybě nemůže odpojit (CS do 1) a srovnat, a reset Pico jí nevezme napájení.
