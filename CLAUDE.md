@@ -138,5 +138,6 @@ a `DPI-1L.kicad_pcb`.
   DPI-1L jen přeložené, prošlo naostro (PMD32-SD v přerušení i při souběhu s prací DPI na SD, RAM podle karet,
   RAM disk z kopie, RMD-1 1 MB, RPD-1, DSP-1, tiskárna, resety, nahrání za běhu, web, MCP, studený start
   s WAIT 1,2 s). Podrobně firmware `docs/mereni.md`. Potom číslo verze **0.4.0**, na DPI-1L nahrané a ověřené
-  (REV „DPI-1L v0.4.0“, REVD `00 04 44 01`).
+  (REV „DPI-1L v0.4.0“, REVD `00 04 44 01`). Web a mDNS od 2026-10-20 **`http://dpi1l.local/`** (`DPI.INI`
+  `[web] name=dpi1l`, dřív výchozí `dpi`; bez sekce `[web]` je jméno pořád `dpi`).
 - Push na GitHub jen na výslovný pokyn autora.
