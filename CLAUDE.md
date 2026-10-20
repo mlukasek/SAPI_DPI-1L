@@ -125,5 +125,6 @@ a `DPI-1L.kicad_pcb`.
   bus master do paměti nemá, menu ECMONu se tam řídí obsahem RAM jako bez DPI.
 - 2026-10-20 (DPI-1L jen přeloženo): oprava zámku mezi jádry `dpi_lock` (test and test-and-set; livelock na
   DPI-1 při PMD32 v přerušení a čtení DPP-1), MCP server `/mcp` (i DPI-1L, bez nástrojů paměti). `bench test` jen
-  DPI-1.
+  DPI-1 (ověřený tam na všech kartách). RAM disk zapisuje na SD z kopie (chyby CRC při Prince of Persia na DPI-1)
+  a nejpozději 4 s po změně (`write_delay_ms`), počítadlo zápisů na kartu (`sd`). Na DPI-1L ověřit s ostatním.
 - Push na GitHub jen na výslovný pokyn autora.
