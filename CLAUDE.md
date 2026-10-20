@@ -134,4 +134,8 @@ a `DPI-1L.kicad_pcb`.
   společná, ověřeno na DPI-1). Jen DPI-1: lehký debugger (`debug`, stránka Debug: zastavení přes NMI, registry,
   body přerušení RST 30h, kroky); na DPI-1L stránka Debug jen řekne, že to umí DPI-1. Emulovaná RMD-1 (i DPI-1L)
   ověřená na DPI-1 se systémy ZPS-4 (CP/M R. Peřiny z RPD-1 a FDC-1, ELIS); MOR62Z dá konzoli na DSM-1 při /DCD.
+- **2026-10-20 večer: regrese DPI-1L** s firmwarem po 0.3.0 (DPI-1L zase v rámu, DPI-1 venku): vše, co bylo na
+  DPI-1L jen přeložené, prošlo naostro (PMD32-SD v přerušení i při souběhu s prací DPI na SD, RAM podle karet,
+  RAM disk z kopie, RMD-1 1 MB, RPD-1, DSP-1, tiskárna, resety, nahrání za běhu, web, MCP, studený start
+  s WAIT 1,2 s). Podrobně firmware `docs/mereni.md`.
 - Push na GitHub jen na výslovný pokyn autora.
