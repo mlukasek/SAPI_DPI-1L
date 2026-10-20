@@ -69,7 +69,7 @@ v [docs/navrh.md](docs/navrh.md).
 | Ozn. | Součástka | Poznámka |
 |---|---|---|
 | A1 | Raspberry Pi Pico 2 W (SC1634, s lištami) | v patici ze dvou dutinkových lišt 1×20 |
-| J1 | konektor FRB **TY 517 6211/62** | ne varianta 6241 (má matici M2,5); Mouser ho nemá |
+| J1 | konektor FRB **TY 517 6211/62** | ne varianta 6241 (má matici M2,5); Mouser ho nemá, mají ho místní prodejci |
 | J2 | microSD Molex 104031-0811 | jediný SMD díl |
 | D1 | 1N5817 | napájení +5 V → VSYS |
 | C1, C2, C3 | 47 µF/25 V, 2× 100 nF | |

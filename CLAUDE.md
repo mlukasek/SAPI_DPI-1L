@@ -44,7 +44,8 @@ a `DPI-1L.kicad_pcb`.
 
 - 2026-10-01: rev 1.0 navržena a **objednána**. 2026-10-02: **rev 1.1** (propojky JP1/JP2 INT/BM, RN1 mimo USB, C1/C2 u D1,
   C3 u SD, bez nápisu SBERNICE) navržena a **objednána**. Výrobní data v `production/` odpovídají rev 1.1.
-- 2026-10-02: součástky objednány u Mouseru (sada DPI-1 + DPI-1L), BOM odpovídá objednaným dílům. Chybí konektory FRB.
+- 2026-10-02: součástky objednány u Mouseru (sada DPI-1 + DPI-1L), BOM odpovídá objednaným dílům. Konektory FRB nejsou
+  u Mouseru, mají je místní prodejci.
 - Úpravy dělat ručně v KiCadu. `tools/build_pcb.sh` desku přegeneruje a ruční změny ztratí (viz `tools/README.md`).
 - 2026-10-14: deska osazená a oživená. Firmware je v samostatném repu `..\SAPI_DPI-firmware`
   (`github.com/mlukasek/SAPI_DPI-firmware`), tam je stav, plán (`docs/plan.md`) a měření (`docs/mereni.md`).

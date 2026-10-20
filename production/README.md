@@ -39,7 +39,7 @@ nejsou ve schématu: patici DIP-16 pro RN1, dutinkové lišty pod Pico a 2 zkrat
 
 - Čísla 4116R (652-4116R-1LF-100), 330R a patice DIP-16 (571-1-2199298-4) jsou odvozená z řady, potvrdí je košík Mouseru.
   Ostatní jsou převzatá z DPI-1.
-- Konektor FRB TY 517 62 11 Mouser nemá, je třeba ho sehnat jinde.
+- Konektor FRB TY 517 62 11 Mouser nemá, mají ho místní prodejci.
 - Volitelné díly: J2 + RN2 + C3 (microSD), SW1 (RESET Pico), J3/J4 (měřicí lišty), RN1 (místo něj propojky v patici).
   JP1/JP2 osadit vždy, případně je nahradit drátovou propojkou ve zvoleném režimu.
 

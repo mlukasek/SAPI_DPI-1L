@@ -253,7 +253,7 @@ které dekódují jen A0–A7.
 | J4 | lišta 1×20, 2,54 mm | pin 1 (150; 90,14), rot 90 | souběžně s piny Pico 40–21 (VBUS, VSYS, 3V3, EN, SD, /RUN, /RTL, /RES, /INTA, /INT0, RDY, /IOW, /IOR, GND). Pin 6 (ADC_VREF) NC. |
 
 - **Kusovník (BOM) Mouser:** čísla 4116R (652-4116R-1LF-100), 330R a patice DIP-16 (571-1-2199298-4) jsou podle shodné řady,
-  potvrdí je košík Mouseru. FRB konektor Mouser nemá.
+  potvrdí je košík Mouseru. FRB konektor Mouser nemá, mají ho místní prodejci.
 
 ## Otevřené body
 
