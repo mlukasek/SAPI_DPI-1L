@@ -137,5 +137,6 @@ a `DPI-1L.kicad_pcb`.
 - **2026-10-20 večer: regrese DPI-1L** s firmwarem po 0.3.0 (DPI-1L zase v rámu, DPI-1 venku): vše, co bylo na
   DPI-1L jen přeložené, prošlo naostro (PMD32-SD v přerušení i při souběhu s prací DPI na SD, RAM podle karet,
   RAM disk z kopie, RMD-1 1 MB, RPD-1, DSP-1, tiskárna, resety, nahrání za běhu, web, MCP, studený start
-  s WAIT 1,2 s). Podrobně firmware `docs/mereni.md`.
+  s WAIT 1,2 s). Podrobně firmware `docs/mereni.md`. Potom číslo verze **0.4.0**, na DPI-1L nahrané a ověřené
+  (REV „DPI-1L v0.4.0“, REVD `00 04 44 01`).
 - Push na GitHub jen na výslovný pokyn autora.
