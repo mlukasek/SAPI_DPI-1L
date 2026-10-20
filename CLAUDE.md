@@ -130,4 +130,7 @@ a `DPI-1L.kicad_pcb`.
 - 2026-10-20 odpoledne: cache RAM disku vyhazuje napřed nezměněné bloky (i DPI-1L, přeloženo), KOI-8 v `bus dump`.
   Jen DPI-1 (bus master do paměti): stránka Memory, obraz AND-1V a CGA-1V, March C- a test paměti na Z80. Na
   DPI-1L vrací `/api/v1/mem` 501.
+- 2026-10-20 večer: **web česky i anglicky** (podle prohlížeče nebo tlačítkem CZ / EN; i DPI-1L, stránka je
+  společná, ověřeno na DPI-1). Jen DPI-1: lehký debugger (`debug`, stránka Debug: zastavení přes NMI, registry,
+  body přerušení RST 30h, kroky); na DPI-1L stránka Debug jen řekne, že to umí DPI-1.
 - Push na GitHub jen na výslovný pokyn autora.
