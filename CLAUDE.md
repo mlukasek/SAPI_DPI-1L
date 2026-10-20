@@ -132,5 +132,6 @@ a `DPI-1L.kicad_pcb`.
   DPI-1L vrací `/api/v1/mem` 501.
 - 2026-10-20 večer: **web česky i anglicky** (podle prohlížeče nebo tlačítkem CZ / EN; i DPI-1L, stránka je
   společná, ověřeno na DPI-1). Jen DPI-1: lehký debugger (`debug`, stránka Debug: zastavení přes NMI, registry,
-  body přerušení RST 30h, kroky); na DPI-1L stránka Debug jen řekne, že to umí DPI-1.
+  body přerušení RST 30h, kroky); na DPI-1L stránka Debug jen řekne, že to umí DPI-1. Emulovaná RMD-1 (i DPI-1L)
+  ověřená na DPI-1 se systémy ZPS-4 (CP/M R. Peřiny z RPD-1 a FDC-1, ELIS); MOR62Z dá konzoli na DSM-1 při /DCD.
 - Push na GitHub jen na výslovný pokyn autora.
