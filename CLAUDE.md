@@ -114,20 +114,21 @@ a `DPI-1L.kicad_pcb`.
   s nabitou sběrnicí). Na DPI-1L: JPR-1V, ZRMD-1, DSM-1V ✓, paměťové karty nejde ověřit, **MPH-1V v rámu není**,
   z `[bench]` odebraná (Martin). Na webu fajfky pod kartami v rámu. Na DPI-1 ověří i paměťové karty (RAM-1V, AND-1V,
   CGA-1V), DPI-1L paměť nevidí. Teď je v rámu zase DPI-1 (DPI-1L venku).
-- 2026-10-19 (firmware po 0.3.0, ověřeno na DPI-1, **na DPI-1L zatím ne**): protokol PMD32-SD v přerušení časovače,
+- 2026-10-19 (firmware po 0.3.0, ověřeno na DPI-1, na DPI-1L 2026-10-20): protokol PMD32-SD v přerušení časovače,
   práce se SD v hlavní smyčce až po ACK (dřív „R/W err!“ v `DIR D:` při `bench check` nebo `ramdisk save`); sniffer
-  se před startem jádra 1 vyprázdní (falešné „sniffer overflows 1“). Při příští výměně desek obojí na DPI-1L ověřit.
-- 2026-10-19 odpoledne (ověřeno na DPI-1, na DPI-1L jen přeloženo): RAM podle karet (halda 32 KB, pool 216 KB na
-  DPI-1L, `mem`), `card add/remove/list`, na webu Add a card a Remove. Na DPI-1L ověřit spolu s výše uvedeným.
-- 2026-10-19 večer (ověřeno na DPI-1, na DPI-1L jen přeloženo): dva kusy DPP-1, IDE-1, DSM-1 a RAM disků; studený
+  se před startem jádra 1 vyprázdní (falešné „sniffer overflows 1“). **Na DPI-1L ověřeno 2026-10-20:** PMD32-SD v souběhu se zálohou ZRMD-1 bez „R/W err!“, `sniffer overflows 0`.
+- 2026-10-19 odpoledne (ověřeno na DPI-1, na DPI-1L 2026-10-20): RAM podle karet (halda 32 KB, pool 216 KB na
+  DPI-1L, `mem`), `card add/remove/list`, na webu Add a card a Remove. **Na DPI-1L ověřeno 2026-10-20** (`mem`, `card add/remove` i přes web, `DPI.INI` po odebrání bajt po bajtu stejný).
+- 2026-10-19 večer (ověřeno na DPI-1, na DPI-1L 2026-10-20): dva kusy DPP-1, IDE-1, DSM-1 a RAM disků (na DPI-1L
+  ze Z80: DPP-1 #2 30h, ZRD-1V #2 64h, RMD-1 #2 50h, IDE-1 #2 68h); studený
   start (DPI zapnutá se SAPI drží RDY, dokud karty neběží, pak reset; na DPI-1L RDY přímo z Pico (open-drain),
   ověřit na Saleae). Jen DPI-1: FDC-1/MFC-1A s DMA a smazání podpisu ECMONu po zapnutí (`[bus] ecmon_menu`), DPI-1L
   bus master do paměti nemá, menu ECMONu se tam řídí obsahem RAM jako bez DPI.
-- 2026-10-20 (DPI-1L jen přeloženo): oprava zámku mezi jádry `dpi_lock` (test and test-and-set; livelock na
+- 2026-10-20 (na DPI-1L ověřeno týž večer regresí): oprava zámku mezi jádry `dpi_lock` (test and test-and-set; livelock na
   DPI-1 při PMD32 v přerušení a čtení DPP-1), MCP server `/mcp` (i DPI-1L, bez nástrojů paměti). `bench test` jen
   DPI-1 (ověřený tam na všech kartách). RAM disk zapisuje na SD z kopie (chyby CRC při Prince of Persia na DPI-1)
-  a nejpozději 4 s po změně (`write_delay_ms`), počítadlo zápisů na kartu (`sd`). Na DPI-1L ověřit s ostatním.
-- 2026-10-20 odpoledne: cache RAM disku vyhazuje napřed nezměněné bloky (i DPI-1L, přeloženo), KOI-8 v `bus dump`.
+  a nejpozději 4 s po změně (`write_delay_ms`), počítadlo zápisů na kartu (`sd`). Na DPI-1L ověřeno týž večer.
+- 2026-10-20 odpoledne: cache RAM disku vyhazuje napřed nezměněné bloky (i DPI-1L, ověřeno týž večer `RMDT W` 1 MB), KOI-8 v `bus dump`.
   Jen DPI-1 (bus master do paměti): stránka Memory, obraz AND-1V a CGA-1V, March C- a test paměti na Z80. Na
   DPI-1L vrací `/api/v1/mem` 501.
 - 2026-10-20 večer: **web česky i anglicky** (podle prohlížeče nebo tlačítkem CZ / EN; i DPI-1L, stránka je

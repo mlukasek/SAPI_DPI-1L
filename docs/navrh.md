@@ -259,12 +259,15 @@ které dekódují jen A0–A7.
 
 - [x] Pull-upy /INT0 a RDY: 1k na JPR-1V (R8). /RTL: 10k + 20 µF na JPR-1V, proto je na kartě R1 330 Ω.
 - [x] Datasheet RP2350: FT piny GP0–25 do 5,5 V při IOVDD 3,3 V, VIH 2,0 V a VIL 0,8 V, ADC piny nejsou FT.
-- [ ] Délka pulzu /RES po /RTL změřit (74LS123, R10 15k, CA 1 nF → odhad 5–7 µs).
+- [x] Délka pulzu /RES po /RTL změřit (74LS123, R10 15k, CA 1 nF → odhad 5–7 µs). **2026-10-14:** asi 5 µs, /RES
+  klesne 20,7 ms po stažení /RTL (`..\SAPI_DPI-firmware\docs\mereni.md`).
 - [x] Rozmístění: Pico u přední hrany (anténa), o 30 mm níž než na DPI-1.
 - [x] Gerbery pro JLCPCB vygenerované (rev 1.0 2026-10-01, objednáno; rev 1.1 2026-10-02).
-- [ ] Ze schématu ZRMD-1 ověřit, zda /RES nuluje registry 61h–63h (a tím MAP1/MAP2). Důležité pro pravidlo 6 režimu BM.
+- [x] Ze schématu ZRMD-1 ověřit, zda /RES nuluje registry 61h–63h (a tím MAP1/MAP2). Důležité pro pravidlo 6 režimu BM.
+  ZRMD-1 /RES nuluje 63h (A16–A21, MAP), ZRD-1V nic (SAPIemu `docs/desky/ZRMD-1.md`, deska autora 2026-10-11).
 - [x] Footprint FRB ověřen podle katalogu TESLA a desky DTR-1 (viz podklady.md). Kupovat **TY 517 6211/62** (M1,6, ne varianta 6241 s M2,5).
-- [ ] Před objednáním: čísla v košíku Mouseru.
-- [ ] Společné portové rozhraní DPI-1 / DPI-1L (adresa, např. okno v 80h–BFh, konfigurovatelné).
+- [x] Před objednáním: čísla v košíku Mouseru (všechna platná, objednáno 2026-10-02).
+- [x] Společné portové rozhraní DPI-1 / DPI-1L (adresa, např. okno v 80h–BFh, konfigurovatelné). Rozhodnuto
+  2026-10-15: okno B0–BFh, Repository API na B0h/B1h (`..\SAPI_DPI-firmware\docs\porty.md`).
 - [x] Měřicí lišty pro logický analyzátor: J3/J4 souběžně s paticí Pico (jako DPI-1), na potisku je u každého pinu název signálu.
   Datové piny jsou na straně Pico od RN1, tedy za odpory 100 Ω, ne přímo na sběrnici.

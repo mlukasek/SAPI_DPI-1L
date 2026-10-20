@@ -81,11 +81,15 @@ V režimu BM umí zastavit CPU a číst nebo zapisovat skutečný RAM disk ZRMD-
   /RTL se po uvolnění vrací pomalu (20 µF a 10k, τ ≈ 200 ms). Podrobnosti v `..\SAPI_DPI-firmware\docs\mereni.md`.
 - [x] Kam s firmwarem: **samostatné repo `SAPI_DPI-firmware`** společné pro DPI-1 i DPI-1L, typ desky se volí při překladu
   (rozhodnuto 2026-10-14).
-- [ ] Společné portové rozhraní DPI-1 / DPI-1L viditelné ze Z80. **Analýza všech karet 2026-10-15**
+- [x] Společné portové rozhraní DPI-1 / DPI-1L viditelné ze Z80. **Analýza všech karet 2026-10-15**
   (`../SAPI_DPI-firmware/docs/porty.md`): doporučeno okno **B0–BFh**, Repository API na **B0h/B1h**, záloha D8–DFh.
   80–8Fh ne (DMT-1 zrcadlí), A0h je RTC-1. **Rozhodnuto 2026-10-15: okno B0–BFh, API B0h/B1h.**
 - [x] Mouser: všechna čísla platná, objednáno 2026-10-02.
 - [ ] Sehnat 2× konektor FRB TY 517 6211/62 (Mouser je nemá).
+- [ ] **Procesor 8080** (karta s 8080 místo JPR-1V): DPI-1L je ověřená jen se Z80.
+- [ ] **Režim INT** (propojky JP1/JP2 v 1–2, /INT0 + /INTA) se od 2026-10-15 nepoužívá, DPI-1L je trvale v BM.
+- [ ] **RDY při studeném startu** na analyzátoru: DPI-1L drží WAIT přímo z Pico (open-drain), funkčně ověřeno
+  2026-10-20 (log „SAPI held in WAIT 1234 ms“), průběh signálu zatím nezměřený.
 - [ ] **SD karta za běhu přestala odpovídat** (2026-10-15 a 16, firmware v0.2): stovky tisíc chyb FatFs 1 (chyba
   disku), RAM disk čekal na blok, pomohlo jen úplné vypnutí (USB i SAPI). Karta v PC bez chyb. **CS (DAT3) je trvale
   na GND**, takže ovladač kartu po chybě nemůže odpojit (CS do 1) a srovnat, a reset Pico jí nevezme napájení.
@@ -97,7 +101,8 @@ V režimu BM umí zastavit CPU a číst nebo zapisovat skutečný RAM disk ZRMD-
     a vrátí ji jen vypnutí. Zátěžové testy (5 min se zatíženou Wi-Fi, 10× XMODEM) poruchu nevyvolaly.
   - **2026-10-17:** analyzátor na J4: napájení při zátěži v pořádku (3V3 nejníž 3,24 V). Večer třetí porucha při
     zápisu: 3V3 3,23–3,30 V, SCK a MOSI běží, **MISO trvale 1** (karta nic nevysílá), tedy zamrzlý řadič karty.
-    SanDisk Ultra 32 GB vyměněna za **Patriot VX V30 16 GB**, s ní zatím bez chyby.
+    SanDisk Ultra 32 GB vyměněna za **Patriot VX V30 16 GB**, s ní zatím bez chyby (i 2026-10-20 regrese DPI-1L
+    s firmwarem 0.4.0: souběh, RMD-1 1 MB přes SD, `sd` bez chyb). Dlouhou zátěž na DPI-1L ukáže noční test.
   - Pro rev 2 platí dál: CS na GPIO nebo spínané napájení microSD, aby šla zamrzlá karta probrat bez vypnutí.
 
 ## Oživení (hotovo 2026-10-15)
