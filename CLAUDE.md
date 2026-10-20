@@ -127,4 +127,7 @@ a `DPI-1L.kicad_pcb`.
   DPI-1 při PMD32 v přerušení a čtení DPP-1), MCP server `/mcp` (i DPI-1L, bez nástrojů paměti). `bench test` jen
   DPI-1 (ověřený tam na všech kartách). RAM disk zapisuje na SD z kopie (chyby CRC při Prince of Persia na DPI-1)
   a nejpozději 4 s po změně (`write_delay_ms`), počítadlo zápisů na kartu (`sd`). Na DPI-1L ověřit s ostatním.
+- 2026-10-20 odpoledne: cache RAM disku vyhazuje napřed nezměněné bloky (i DPI-1L, přeloženo), KOI-8 v `bus dump`.
+  Jen DPI-1 (bus master do paměti): stránka Memory, obraz AND-1V a CGA-1V, March C- a test paměti na Z80. Na
+  DPI-1L vrací `/api/v1/mem` 501.
 - Push na GitHub jen na výslovný pokyn autora.
