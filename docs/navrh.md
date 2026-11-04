@@ -301,8 +301,9 @@ Desku upravil skript `tools/rev12_pcb.py` přímo na rev 1.1 (jednorázově, na 
   klesne 20,7 ms po stažení /RTL (`..\SAPI_DPI-firmware\docs\mereni.md`).
 - [x] Rozmístění: Pico u přední hrany (anténa), o 30 mm níž než na DPI-1.
 - [x] Gerbery pro JLCPCB vygenerované (rev 1.0 2026-10-01, objednáno; rev 1.1 2026-10-02).
-- [ ] Rev 1.2: ověřit pull-down na /RES na skutečném SAPI (Martin: 4k7 dočasně z /RES na GND, Saleae: vypnutí
-  a krátké vypnutí). Lze ho i neosadit.
+- [x] Rev 1.2: pull-down na /RES ověřený 2026-11-04 na DPI-1L rev 1.1 s připájeným 4k7: při vypnutém SAPI čte
+  /RES 0, zapnutí i krátké vypnutí firmware pozná (brána jako dřív), 10× reset přes /RTL bez falešného zapnutí,
+  CP/M i `bench check` v pořádku. Po zapnutí naběhlo CP/M po „3“ i bez resetu (firmware `docs/mereni.md`).
 - [ ] Rev 1.2: výrobní data (gerbery se 4 vrstvami, vrtání, STEP) a objednávka, až to autor řekne.
 - [x] Ze schématu ZRMD-1 ověřit, zda /RES nuluje registry 61h–63h (a tím MAP1/MAP2). Důležité pro pravidlo 6 režimu BM.
   ZRMD-1 /RES nuluje 63h (A16–A21, MAP), ZRD-1V nic (SAPIemu `docs/desky/ZRMD-1.md`, deska autora 2026-10-11).
