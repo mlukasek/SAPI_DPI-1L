@@ -47,6 +47,8 @@ nejsou ve schématu: patici DIP-16 pro RN1, dutinkové lišty pod Pico a 2 zkrat
 - Konektor FRB TY 517 62 11 Mouser nemá, mají ho místní prodejci.
 - Volitelné díly: J2 + RN2 + C3 (microSD), SW1 (RESET Pico), J3/J4 (měřicí lišty), RN1 (místo něj propojky v patici),
   R2 (pull-down /RES, rev 1.2).
+- Nová čísla rev 1.2 ověřená na cz.mouser.com 2026-11-04: 798-DM3AT-SF-PEJM5 (16 001 ks, 90,50 Kč). 4k7
+  (603-MFR-25FBF52-4K7) je z objednávky DPI-1.
   JP1/JP2 osadit vždy, případně je nahradit drátovou propojkou ve zvoleném režimu.
 
 Regenerace (KiCad 10):
