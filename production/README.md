@@ -1,11 +1,10 @@
 # Výrobní data DPI-1L (JLCPCB)
 
-**Rev 1.2 (2026-11-04) je navržená, její výrobní data se vygenerují před vydáním.** Gerbery a zip v této složce
-jsou zatím rev 1.1. BOM pro Mouser je už pro rev 1.2.
+**Rev 1.2 (2026-11-04).** `DPI-1L_rev1.2_JLCPCB_gerber.zip` nahrát na https://cart.jlcpcb.com/quote (obsah zipu je
+i ve složce `gerber/`). BOM pro Mouser je pro rev 1.2.
 
-`DPI-1L_rev1.1_JLCPCB_gerber.zip` nahrát na https://cart.jlcpcb.com/quote (obsah zipu je i ve složce `gerber/`).
-
-Rev 1.1 (2026-10-02) přidává propojky JP1/JP2 (režim INT/BM, /HOLD a /HLDA). Rev 1.0 byla objednána 2026-10-01, její data jsou v historii gitu.
+Rev 1.1 (2026-10-02, dvouvrstvá, vyrobená a ověřená) přidala propojky JP1/JP2 (režim INT/BM, /HOLD a /HLDA). Rev 1.0
+byla objednána 2026-10-01. Data obou starších revizí jsou v historii gitu.
 
 ## Parametry objednávky
 
@@ -24,7 +23,7 @@ Rev 1.1 (2026-10-02) přidává propojky JP1/JP2 (režim INT/BM, /HOLD a /HLDA).
 
 ## Obsah
 
-- Gerber: F/B Cu, F/B Mask, F/B Silkscreen (s odečtenou maskou), F/B Paste, Edge.Cuts (Protel přípony, bez X2)
+- Gerber: F/B Cu, In1/In2 Cu (`.g1`, `.g2`), F/B Mask, F/B Silkscreen (s odečtenou maskou), F/B Paste, Edge.Cuts (Protel přípony, bez X2)
 - Vrtání: Excellon mm, `DPI-1L-PTH.drl` (prokovené), `DPI-1L-NPTH.drl` (2× M1,6 pro konektor FRB)
 - Mapy vrtání (`*-drl_map.gbr`), job file
 

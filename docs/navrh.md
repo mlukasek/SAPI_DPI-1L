@@ -1,7 +1,7 @@
 # DPI-1L – návrh hardware (light verze DPI-1)
 
 Stav: navrženo 2026-10-01 (rev 1.1 2026-10-02, rev 1.2 2026-11-04), rev 1.1 vyrobená a ověřená v SAPI 2026-10-15,
-rev 1.2 navržená a zatím nevyrobená (oddíl Rev 1.2). Plná verze: `..\SAPI_DPI-1` (https://github.com/mlukasek/SAPI_DPI-1).
+rev 1.2 navržená, výrobní data hotová, zatím nevyrobená (oddíl Rev 1.2). Plná verze: `..\SAPI_DPI-1` (https://github.com/mlukasek/SAPI_DPI-1).
 Podklady (pinout sběrnice, formát karty, mapa I/O): [podklady.md](podklady.md).
 
 ## Cíl
@@ -228,7 +228,7 @@ které dekódují jen A0–A7.
 - **Prostor před USB konektorem Pico je volný** (x ~90–148, y ~94–116), aby se vešly i široké USB konektory. Proto je RN1 v rev 1.1 posunutá doleva dolů.
 - Vedení sběrnice ke Pico je dlouhé ~90 mm. Při 2 MHz a pomalém slew rate to nevadí, backplane je delší.
 
-## Rev 1.2 (2026-11-04, navržená, zatím nevyrobená)
+## Rev 1.2 (2026-11-04, výrobní data hotová, zatím nevyrobená)
 
 Revize před veřejným vydáním: zkušenosti z rev 1.1, jen mírné změny, firmware se nemění. Desky DPI-1 a DPI-1L mají
 od rev 1.2 stejné číslo revize. **Signálové cesty zůstaly přesně jako v ověřené rev 1.1**, autorouter se nepouštěl.
@@ -304,7 +304,8 @@ Desku upravil skript `tools/rev12_pcb.py` přímo na rev 1.1 (jednorázově, na 
 - [x] Rev 1.2: pull-down na /RES ověřený 2026-11-04 na DPI-1L rev 1.1 s připájeným 4k7: při vypnutém SAPI čte
   /RES 0, zapnutí i krátké vypnutí firmware pozná (brána jako dřív), 10× reset přes /RTL bez falešného zapnutí,
   CP/M i `bench check` v pořádku. Po zapnutí naběhlo CP/M po „3“ i bez resetu (firmware `docs/mereni.md`).
-- [ ] Rev 1.2: výrobní data (gerbery se 4 vrstvami, vrtání, STEP) a objednávka, až to autor řekne.
+- [x] Rev 1.2: výrobní data (gerbery se 4 vrstvami, vrtání, STEP) vygenerovaná 2026-11-04 (`production/`).
+- [ ] Rev 1.2: objednávka a ověření v SAPI.
 - [x] Ze schématu ZRMD-1 ověřit, zda /RES nuluje registry 61h–63h (a tím MAP1/MAP2). Důležité pro pravidlo 6 režimu BM.
   ZRMD-1 /RES nuluje 63h (A16–A21, MAP), ZRD-1V nic (SAPIemu `docs/desky/ZRMD-1.md`, deska autora 2026-10-11).
 - [x] Footprint FRB ověřen podle katalogu TESLA a desky DTR-1 (viz podklady.md). Kupovat **TY 517 6211/62** (M1,6, ne varianta 6241 s M2,5).

@@ -51,7 +51,7 @@ a `DPI-1L.kicad_pcb`.
 - **2026-11-04: rev 1.2** ve větvi `rev-1.2` (Martin: sjednotit DPI-1 i DPI-1L na rev 1.2 a vydat veřejně; jen
   mírné změny, signálové cesty neměnit, autorouter nepouštět): 4 vrstvy (In1 GND, In2 +5V / +3V3), microSD
   push-push Hirose DM3AT-SF-PEJM5 (Mouser 798-DM3AT-SF-PEJM5, 16 001 ks, 90,50 Kč), R2 4k7 pull-down na /RES
-  (volitelný, Martin ho ověří). ERC a DRC čisté, BOM pro Mouser hotový. Výrobní data rev 1.2 zatím ne. Popis
+  (volitelný, Martin ho ověří). ERC a DRC čisté, BOM pro Mouser hotový. Výrobní data rev 1.2 vygenerovaná 2026-11-04 (Martin), zatím neobjednaná. Popis
   v `docs/navrh.md` (Rev 1.2). Další krok: totéž pro DPI-1 (`..\SAPI_DPI-1`).
 - 2026-10-14: deska osazená a oživená. Firmware je v samostatném repu `..\SAPI_DPI-firmware`
   (`github.com/mlukasek/SAPI_DPI-firmware`), tam je stav, plán (`docs/plan.md`) a měření (`docs/mereni.md`).
