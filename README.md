@@ -13,7 +13,7 @@ DPI-1L je ověřená se Z80 na JPR-1V, s 8080 zatím ne.
 
 <img src="docs/DPI-1L_karta.png" alt="DPI-1L" width="520">
 
-Karta konektorem FRB dolů, render z KiCadu s doplněnými modely konektoru, slotu microSD a tlačítka
+Karta konektorem FRB dolů, render z KiCadu s doplněnými modely konektoru, tlačítka a karty microSD
 (`python tools/render_card.py`). Pohled z výroby: [docs/DPI-1L_3d.png](docs/DPI-1L_3d.png).
 
 ## Stav
@@ -21,7 +21,7 @@ Karta konektorem FRB dolů, render z KiCadu s doplněnými modely konektoru, slo
 | | |
 |---|---|
 | Hardware | **rev 1.2** (2026-11-04, výrobní data hotová, zatím nevyrobená): 4 vrstvy, microSD push-push, pull-down na /RES; signálové cesty a firmware stejné jako u rev 1.1. **Rev 1.1** je vyrobená (JLCPCB), osazená a **ověřená v SAPI-1** (2026-10-14 a 15): všechny signály, RDY (WAIT), přerušení, bus master, microSD |
-| Firmware | [SAPI_DPI-firmware](https://github.com/mlukasek/SAPI_DPI-firmware), verze 0.4.0 (2026-10-20), společný s kartou [DPI-1](https://github.com/mlukasek/SAPI_DPI-1): Repository API (Unicard), Wi-Fi, síť, emulace karet RPD-1 (8" diskety), DPP-1 + PMD32-SD, IDE-1, DSM-1, DSP-1, ZRD-1V / ZRMD-1, RMD-1 / RMD-1Z, hodiny RTC 72421 a RTC-1; tiskárna LST: do souborů a na síť; web a telnet, správce souborů na SD, RAM disk do PC a zpět jako Intel HEX (i fyzická ZRD-1V přes bus master). Verze 0.3.0 (2026-10-18) přidala hlavně kartu DPI-1. Pro DPI-1L z ní plyne bus master ZRD-1V po 512 B (znaky z terminálu se při záloze neztrácí), opakování zálohy při dlouhém WAIT a `bus poke` až 64 bajtů. Na DPI-1L je 0.3.0 ověřená v SAPI 2026-10-18 v noci (regrese ve firmwaru `docs/mereni.md`). Nově `bench check`: DPI ověří, že fyzické karty z `[bench]` v rámu opravdu jsou (na webu fajfky pod kartami; DPI-1L I/O karty, DPI-1 i paměťové). 2026-10-19: PMD32-SD v přerušení časovače (žádné „R/W err!“, když DPI zároveň pracuje se SD), RAM podle zapnutých karet (halda 32 KB, zbytek pool), `card add/remove` i na webu, dva kusy DPP-1, IDE-1, DSM-1 a RAM disků, studený start (Z80 čeká ve WAIT, dokud DPI nenaběhne, pak reset SAPI). Na DPI-1L zatím jen přeložené, ověřeno na DPI-1. Jen na DPI-1 (bus master do paměti): FDC-1 a MFC-1A s DMA a menu ECMONu po zapnutí. 2026-10-20: MCP server pro Claude Code, oprava zámku mezi jádry, RAM disk zapisuje na SD z kopie a nejpozději 4 s po změně (na DPI-1L přeloženo); jen DPI-1: `bench test` (skutečný test karet v rámu, ověřený na všech kartách), paměť SAPI na webu a obraz AND-1V a CGA-1V jako PNG. Pro obě: cache RAM disku vyhazuje napřed nezměněné bloky. Večer: web česky i anglicky (podle prohlížeče nebo tlačítkem CZ / EN, pro obě karty); jen DPI-1: lehký debugger (zastavení přes NMI, registry, body přerušení, kroky). Emulovaná RMD-1 ověřená se systémy ZPS-4 (CP/M R. Peřiny z RPD-1 a FDC-1, ELIS; na DPI-1). **Regrese na DPI-1L 2026-10-20 večer prošla** (data přes všechny disky, PMD32-SD v souběhu, RPD-1, RMD-1, DSP-1, tiskárna, resety, studený start). |
+| Firmware | [SAPI_DPI-firmware](https://github.com/mlukasek/SAPI_DPI-firmware), společný s kartou [DPI-1](https://github.com/mlukasek/SAPI_DPI-1), verze **0.5.3** (2026-10-28, [vydání](https://github.com/mlukasek/SAPI_DPI-firmware/releases/tag/v0.5.3) s `.uf2`, vzorovou SD kartou a programy pro CP/M). Rev 1.2 nepotřebuje jiný firmware než rev 1.1. Emulace karet z obrazů na microSD (řadič disket RPD-1, PMD32-SD na DPP-1, IDE-1, sériové karty DSM-1 / DSM-1V a DSP-1 s kazetou, RAM disky ZRD-1V / ZRMD-1 a RMD-1, hodiny RTC 72421 a RTC-1, tiskárna), Repository API (Unicard) pro CP/M, Wi-Fi a síť, záloha fyzického RAM disku bus masterem, web, telnet a konzole na USB. Podrobně v README firmwaru. |
 | Síťová hra | **síťový BomberNet** ([SAPI-BomberNet](https://github.com/mlukasek/SAPI-BomberNet)) hraje na SAPI s DPI-1L proti emulátoru SAPIemu přes relay `api.mzpico.com` (2026-10-16) |
 | Výrobní data | [production/](production/README.md): gerbery pro JLCPCB, BOM pro Mouser, 3D model |
 
@@ -58,7 +58,7 @@ přerušení portových karet nepoužívá. Na ARB-1C má být propojka JP3 v po
 |---|---|---|---|---|
 | GP0–GP7 | D0–D7 (přes RN1) | | GP19 | /INT0 nebo /HOLD (JP1), open-drain |
 | GP8–GP15 | A0–A7 | | GP20 | /INTA nebo /HLDA (JP2) |
-| GP16 | /IOR | | GP21 | /RES |
+| GP16 | /IOR | | GP21 | /RES (pull-down R2) |
 | GP17 | /IOW | | GP22 | /RTL přes R1 330 Ω, open-drain |
 | GP18 | RDY (WAIT), open-drain | | GP26–GP28 | microSD (SCK, MOSI, MISO) |
 
@@ -71,10 +71,11 @@ v [docs/navrh.md](docs/navrh.md).
 |---|---|---|
 | A1 | Raspberry Pi Pico 2 W (SC1634, s lištami) | v patici ze dvou dutinkových lišt 1×20 |
 | J1 | konektor FRB **TY 517 6211/62** | ne varianta 6241 (má matici M2,5); Mouser ho nemá, mají ho místní prodejci |
-| J2 | microSD Molex 104031-0811 | jediný SMD díl |
+| J2 | microSD push-push Hirose DM3AT-SF-PEJM5 | jediný SMD díl (rev 1.2; rev 1.1 Molex 104031-0811) |
 | D1 | 1N5817 | napájení +5 V → VSYS |
 | C1, C2, C3 | 47 µF/25 V, 2× 100 nF | |
 | R1 | 330 Ω | v sérii s /RTL, nutný (vybíjení 20 µF na JPR-1V) |
+| R2 | 4,7 kΩ | pull-down /RES (rev 1.2): při vypnutém SAPI čte /RES L; volitelný |
 | RN1 | 8× 100 Ω, DIP-16 v patici | sériové rezistory D0–D7, volitelné |
 | RN2 | 10 kΩ, SIP5 | |
 | SW1 | tlačítko RESET Pico | volitelné |
@@ -89,7 +90,10 @@ v [docs/navrh.md](docs/navrh.md).
    čtyřvrstvá FR-4 1,6 mm, HASL bez olova nebo ENIG.
 2. Osazení ručně, microSD jako první. Pico zatím mimo patici.
 3. Bez Pico zkontrolovat zkraty +5 V a +3,3 V proti GND.
-4. Pico jen na USB a mimo SAPI: nahrát firmware, ověřit LED a USB konzoli.
+4. Pico jen na USB a mimo SAPI: nahrát firmware `dpi-0.5.3-DPI-1L.uf2` z
+   [vydání](https://github.com/mlukasek/SAPI_DPI-firmware/releases/tag/v0.5.3) (podržet BOOTSEL, připojit USB,
+   přetáhnout na disk `RP2350`), ověřit LED a USB konzoli. Na microSD (FAT32 nebo exFAT) zkopírovat obsah
+   `DPI_SD_DEMO-0.5.3.zip` z téhož vydání, Wi-Fi se nastaví v `/DPI/SECRET.INI` (návod v `README.TXT` na kartě).
 5. Do SAPI (vypnutého) zasunout s propojkami v BM. Firmware sběrnici nejdřív jen poslouchá, příkaz konzole `bus pins`
    (po `expert`) ukáže stav signálů, `status` přehled DPI a SAPI.
 
@@ -126,7 +130,7 @@ příkazy `kicad-cli` v [production/README.md](production/README.md).
 
 - **DPI-1**, plná verze s buffery, emulací paměti a plným bus masterem:
   [SAPI_DPI-1](https://github.com/mlukasek/SAPI_DPI-1).
-- Hardware DPI-1L je hotový. Další vývoj je ve firmwaru (spolehlivost SD karty, další karty, webové rozhraní).
+- Hardware DPI-1L je hotový (rev 1.2). Další vývoj je ve firmwaru: [plán](https://github.com/mlukasek/SAPI_DPI-firmware/blob/main/docs/plan.md).
 
 ## Licence a poděkování
 

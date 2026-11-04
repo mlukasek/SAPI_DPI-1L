@@ -2,9 +2,10 @@
 
     python tools/render_card.py            # -> docs/DPI-1L_karta.png
 
-KiCad 10 has no model for the FRB TY 517 62 11 (J1) and lacks the ones of the microSD socket Molex 104031 (J2)
-and the angled button Omron B3F-315x (SW1). This script draws simple VRML models of them (boxes), puts them into
-a COPY of the board in a temporary folder and renders it there with kicad-cli; DPI-1L.kicad_pcb is not touched.
+KiCad 10 has no model for the FRB TY 517 62 11 (J1) and for the angled button Omron B3F-315x (SW1). This script
+draws simple VRML models of them (boxes), adds a microSD card in the slot (J2, Hirose DM3AT-SF-PEJM5 has its own
+model since rev 1.2), puts them into a COPY of the board in a temporary folder and renders it there with kicad-cli;
+DPI-1L.kicad_pcb is not touched.
 Two renders are combined: the colours from the 'high' one, the transparency from the 'basic' one (the high
 one leaves a grey shadow around the board). Needs Pillow.
 """
@@ -83,14 +84,12 @@ def frb():
     return m
 
 
-def microsd():
-    # Connector_Card:microSD_HC_Molex_104031-0811: the shell 12 x 11.4 mm, the card goes in from -y
+def microsd_card():
+    # Connector_Card:microSD_HC_Hirose_DM3AT-SF-PEJM5 (its own model stays): the card goes in from +y, the body ends
+    # at y = 8.18, the locked card sticks out to y = 13.78
     m = Model()
-    m.box(-5.955, 5.995, -5.7, 5.7, 0, 1.45, STEEL)             # the shell
-    m.box(-5.4, 5.6, -9.7, -5.7, 0.35, 1.05, CARD)              # the card, out of the slot
-    m.box(-5.0, 5.2, -9.4, -7.6, 1.05, 1.08, LABEL)             # its label
-    for x in (-2.24, 3.73):
-        m.box(x - 0.9, x + 0.9, 5.7, 6.3, 0, 0.3, STEEL)        # the solder tabs
+    m.box(-5.47, 4.62, 7.6, 13.78, 0.35, 1.05, CARD)            # the card, out of the slot
+    m.box(-5.1, 4.25, 10.0, 13.4, 1.05, 1.08, LABEL)            # its label
     return m
 
 
@@ -111,8 +110,13 @@ def model_block(path):
             '\t\t\t(rotate\n\t\t\t\t(xyz 0 0 0)\n\t\t\t)\n\t\t)' % (path, s, s, s))
 
 
+REPLACE = (('J1', frb), ('SW1', b3f))         # parts without a model: our boxes instead
+ADD = (('J2', microsd_card),)                    # parts with a model: our boxes added
+
+
 def board_copy(tmp):
-    models = {ref: fn().write(os.path.join(tmp, ref + '.wrl')) for ref, fn in (('J1', frb), ('J2', microsd), ('SW1', b3f))}
+    models = {ref: fn().write(os.path.join(tmp, ref + '.wrl')) for ref, fn in REPLACE + ADD}
+    replace = {ref for ref, _ in REPLACE}
     shutil.copy(os.path.join(ROOT, 'DPI-1L.kicad_pro'), tmp)
     with open(os.path.join(ROOT, 'DPI-1L.kicad_pcb'), encoding='utf-8') as f:
         s = f.read()
@@ -121,13 +125,14 @@ def board_copy(tmp):
         fp = m.group(0)
         ref = re.search(r'\(property "Reference" "([^"]+)"', fp).group(1)
         if ref in models:
-            fp = re.sub(r'\(model ".*?\n\t\t\)', '', fp, flags=re.S)
+            if ref in replace:
+                fp = re.sub(r'\(model ".*?\n\t\t\)', '', fp, flags=re.S)
             fp = fp[:-3] + '\t\t' + model_block(models[ref]) + '\n\t)'
         out.append(s[pos:m.start()] + fp)
         pos = m.end()
     out.append(s[pos:])
     if len(models) != sum(1 for o in out if '.wrl"' in o):
-        sys.exit('not all of J1, J2, SW1 found in the board')
+        sys.exit('not all of %s found in the board' % ', '.join(models))
     path = os.path.join(tmp, 'DPI-1L.kicad_pcb')
     with open(path, 'w', encoding='utf-8') as f:
         f.write(''.join(out))

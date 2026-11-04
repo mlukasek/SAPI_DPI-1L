@@ -15,7 +15,7 @@ rev 1.0/1.1 a přepíšou ruční změny. Rev 1.2 vznikla z rev 1.1 skriptem `re
 | `rev12_pcb.py` | KiCad python, `--dry` jen vypíše vývody slotu | Rev 1.1 → 1.2 na hotové desce (4 vrstvy, slot push-push, R2, bez přeroutování; popis v `docs/navrh.md`). Na desce rev 1.2 už nic neudělá. V pcbnew 10.0.8 mazat `BOARD.Delete`, ne `Remove` (po `Remove` vrací vazby objekty bez typu). |
 | `build_pcb.sh` | viz níže | Celé přegenerování DPS: rozmístění, Freerouting, GND, potisk, DRC (**přepíše ruční změny**) |
 | `sexpr.py` | – | Parser S-výrazů KiCad |
-| `render_card.py` | `python tools/render_card.py` (Pillow) | Obrázek celé karty `docs/DPI-1L_karta.png`, konektorem FRB dolů. Doplní jednoduché 3D modely (VRML) FRB, slotu microSD a tlačítka, které v KiCadu 10 chybí, do **kopie** desky v dočasné složce; `DPI-1L.kicad_pcb` nemění |
+| `render_card.py` | `python tools/render_card.py` (Pillow) | Obrázek celé karty `docs/DPI-1L_karta.png`, konektorem FRB dolů. Doplní jednoduché 3D modely (VRML) konektoru FRB a tlačítka, které v KiCadu 10 chybí, a kartu v slotu microSD (Hirose má vlastní model), do **kopie** desky v dočasné složce; `DPI-1L.kicad_pcb` nemění |
 
 Ikona karty pro web DPI je `docs/DPI-1L_ikona.svg`: kreslená ručně podle `DPI-1L_karta.png`, díly zvětšené, aby byla
 čitelná i ve 32 px. Ve firmwaru je vložená do `firmware/web/index.html` (logo a ikona záložky).
