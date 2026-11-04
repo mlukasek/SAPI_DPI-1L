@@ -30,7 +30,8 @@ DESC = {
     '667-EEU-FC1E470H': 'Elektrolyt 47u/25V 5x11, rozteč 2,0 (Panasonic FC, 105 °C)',
     '80-C322C104K5R': 'Keramický 100n/50V X7R, rozteč 5,08',
     '652-4116R-1LF-100': 'Odporová síť 8x 100R izolovaná DIP16 (volitelné, jinak propojky)',
-    '538-104031-0811': 'Slot microSD (SMD), volitelný',
+    '798-DM3AT-SF-PEJM5': 'Slot microSD push-push (SMD), volitelný',
+    '603-MFR-25FBF52-4K7': 'Rezistor 4k7 (pull-down /RES), volitelný',
     '652-4605X-1LF-10K': 'Odporová síť 4x 10k SIP5 (pull-upy SD), jen se SD',
     '': 'Konektor FRB 62 pin vidlice úhlová – sehnat jinde (vintage, např. ave-electro.cz)',
 }

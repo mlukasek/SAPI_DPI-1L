@@ -28,8 +28,9 @@ a `DPI-1L.kicad_pcb`.
   a Mouser ve schématu.
 - Gerbery, vrtání a STEP: přesné příkazy `kicad-cli` jsou v `production/README.md`. Spouštět jen na pokyn autora.
 - Náhled PDF: `python -m pip install pymupdf` (na Windows chybí pdftoppm).
-- Skripty v `tools/` (`gen_sch.py`, `gen_pcb.py`, `build_pcb.sh`) vytvořily rev 1.0 a **přepíšou ruční změny**.
-  Nespouštět je na hlavní soubory projektu.
+- `gen_sch.py` drží schéma aktuální (rev 1.2, spuštění dá stejný soubor). `gen_pcb.py` a `build_pcb.sh` dělají
+  dvouvrstvou desku rev 1.0/1.1 a **přepíšou ruční změny**, na hlavní soubory je nespouštět. Rev 1.2 vznikla
+  z rev 1.1 skriptem `tools/rev12_pcb.py` (bez přeroutování).
 
 ## Preference autora (dodržovat)
 
@@ -47,6 +48,11 @@ a `DPI-1L.kicad_pcb`.
 - 2026-10-02: součástky objednány u Mouseru (sada DPI-1 + DPI-1L), BOM odpovídá objednaným dílům. Konektory FRB nejsou
   u Mouseru, mají je místní prodejci.
 - Úpravy dělat ručně v KiCadu. `tools/build_pcb.sh` desku přegeneruje a ruční změny ztratí (viz `tools/README.md`).
+- **2026-11-04: rev 1.2** ve větvi `rev-1.2` (Martin: sjednotit DPI-1 i DPI-1L na rev 1.2 a vydat veřejně; jen
+  mírné změny, signálové cesty neměnit, autorouter nepouštět): 4 vrstvy (In1 GND, In2 +5V / +3V3), microSD
+  push-push Hirose DM3AT-SF-PEJM5 (Mouser 798-DM3AT-SF-PEJM5, 16 001 ks, 90,50 Kč), R2 4k7 pull-down na /RES
+  (volitelný, Martin ho ověří). ERC a DRC čisté, BOM pro Mouser hotový. Výrobní data rev 1.2 zatím ne. Popis
+  v `docs/navrh.md` (Rev 1.2). Další krok: totéž pro DPI-1 (`..\SAPI_DPI-1`).
 - 2026-10-14: deska osazená a oživená. Firmware je v samostatném repu `..\SAPI_DPI-firmware`
   (`github.com/mlukasek/SAPI_DPI-firmware`), tam je stav, plán (`docs/plan.md`) a měření (`docs/mereni.md`).
   Ověřeno v SAPI: všechny vstupy A0–A7, D0–D7, /IOR, /IOW, /RES, /RTL a reset SAPI z Pico přes /RTL.

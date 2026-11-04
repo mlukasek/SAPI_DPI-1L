@@ -1,7 +1,8 @@
-# Pomocné skripty (generování DPI-1L rev 1.0, převzato z DPI-1)
+# Pomocné skripty (DPI-1L, převzato z DPI-1)
 
-Schéma a DPS DPI-1L rev 1.0 byly vygenerovány skripty. **Další úpravy už se dělají přímo v KiCadu.**
-Opětovné spuštění skriptů přepíše ruční změny.
+Schéma a DPS DPI-1L rev 1.0 byly vygenerovány skripty. Schéma `gen_sch.py` drží aktuální (rev 1.2), jeho spuštění
+dá stejný soubor. **Deska se upravuje přímo v KiCadu:** `gen_pcb.py` a `build_pcb.sh` dělají dvouvrstvou desku
+rev 1.0/1.1 a přepíšou ruční změny. Rev 1.2 vznikla z rev 1.1 skriptem `rev12_pcb.py`.
 
 | Skript | Spouštět | Účel |
 |---|---|---|
@@ -11,6 +12,7 @@ Opětovné spuštění skriptů přepíše ruční změny.
 | `silk.py` | KiCad python | Úklid referencí na potisku |
 | `rules.py` | – | Netclassy a pravidla DRC |
 | `gen_bom.py` | `python tools/gen_bom.py` | BOM pro Mouser `production/DPI-1L_BOM_Mouser.csv` |
+| `rev12_pcb.py` | KiCad python, `--dry` jen vypíše vývody slotu | Rev 1.1 → 1.2 na hotové desce (4 vrstvy, slot push-push, R2, bez přeroutování; popis v `docs/navrh.md`). Na desce rev 1.2 už nic neudělá. V pcbnew 10.0.8 mazat `BOARD.Delete`, ne `Remove` (po `Remove` vrací vazby objekty bez typu). |
 | `build_pcb.sh` | viz níže | Celé přegenerování DPS: rozmístění, Freerouting, GND, potisk, DRC (**přepíše ruční změny**) |
 | `sexpr.py` | – | Parser S-výrazů KiCad |
 | `render_card.py` | `python tools/render_card.py` (Pillow) | Obrázek celé karty `docs/DPI-1L_karta.png`, konektorem FRB dolů. Doplní jednoduché 3D modely (VRML) FRB, slotu microSD a tlačítka, které v KiCadu 10 chybí, do **kopie** desky v dočasné složce; `DPI-1L.kicad_pcb` nemění |

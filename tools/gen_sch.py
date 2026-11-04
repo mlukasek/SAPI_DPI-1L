@@ -2,7 +2,7 @@
 
 The schematic uses short wire stubs + net labels on every pin (no long wires),
 power symbols for supply nets and no-connect flags on unused pins.
-This script was used to create rev 1.0; after that the schematic is edited in KiCad.
+This script made rev 1.0 and is kept up to date (rev 1.1, 1.2): it regenerates the schematic as it is.
 Run:  python tools/gen_sch.py
 """
 import os
@@ -134,10 +134,11 @@ PARTS = {
     'JP1': ('Würth Elektronik', '61304011121 (lámací lišta 1x40)', '710-61304011121'),
     'JP2': ('Würth Elektronik', '61304011121 (lámací lišta 1x40)', '710-61304011121'),
     'J1': ('Tesla', 'TY 517 62 11', ''),
-    'J2': ('Molex', '104031-0811', '538-104031-0811'),
+    'J2': ('Hirose', 'DM3AT-SF-PEJM5', '798-DM3AT-SF-PEJM5'),
     'SW1': ('Omron', 'B3F-3150', '653-B3F-3150'),
     'D1': ('onsemi', '1N5817G', '863-1N5817G'),
     'R1': ('Yageo', 'MFR-25FBF52-330R', '603-MFR-25FBF52-330R'),
+    'R2': ('Yageo', 'MFR-25FBF52-4K7', '603-MFR-25FBF52-4K7'),
     'RN1': ('Bourns', '4116R-1-101LF', '652-4116R-1LF-100'),
     'RN2': ('Bourns', '4605X-101-103LF', '652-4605X-1LF-10K'),
     'C1': ('Panasonic', 'EEU-FC1E470H', '667-EEU-FC1E470H'),
@@ -315,6 +316,11 @@ def build():
           ref_at=(127.0, 67.31), val_at=(127.0, 74.93))
     add_text('/RTL: GP22 open-drain přes 330R (JPR-1V: 100R + 20u + 10k)', 127.0, 81.28)
 
+    # ---- rev 1.2: /RES pull-down (the bus driver on the JPR-1V is not powered when SAPI is off, /RES would float)
+    place('Device:R', 'R2', '4k7', 172.72, 71.12, {'1': '~{RES}', '2': 'GND'}, fp=FP_R,
+          ref_at=(175.26, 69.85, 'left'), val_at=(175.26, 72.39, 'left'))
+    add_text('/RES pull-down (rev 1.2), volitelný', 165.1, 86.36)
+
     # ---- Raspberry Pi Pico 2 W
     pico = {'1': 'PD0', '2': 'PD1', '3': 'GND', '4': 'PD2', '5': 'PD3', '6': 'PD4', '7': 'PD5', '8': 'GND',
             '9': 'PD6', '10': 'PD7', '11': 'A0', '12': 'A1', '13': 'GND', '14': 'A2',
@@ -343,7 +349,7 @@ def build():
     sd = {'1': 'SD_DAT2', '2': 'GND', '3': 'SD_MOSI', '4': '+3V3', '5': 'SD_SCK', '6': 'GND', '7': 'SD_MISO',
           '8': 'SD_DAT1', 'SH': 'GND'}
     place('Connector:Micro_SD_Card', 'J2', 'microSD (SPI, CS=GND)', 335.28, 124.46, sd,
-          fp='Connector_Card:microSD_HC_Molex_104031-0811', ref_at=(312.42, 109.22, 'left'),
+          fp='Connector_Card:microSD_HC_Hirose_DM3AT-SF-PEJM5', ref_at=(312.42, 109.22, 'left'),
           val_at=(312.42, 142.24, 'left'))
     place('Device:R_Network04', 'RN2', '10k', 299.72, 165.1,
           {'1': '+3V3', '2': 'SD_MOSI', '3': 'SD_MISO', '4': 'SD_DAT1', '5': 'SD_DAT2'},
@@ -351,6 +357,7 @@ def build():
     place('Device:C', 'C3', '100n', 350.52, 160.02, {'1': '+3V3', '2': 'GND'}, fp=FP_C,
           ref_at=(353.06, 158.75, 'left'), val_at=(353.06, 161.29, 'left'))
     add_text('SD karta na SPI1 (GP26-28), CS trvale aktivní, shodně s DPI-1 a MZPico. Volitelně.', 330.2, 101.6)
+    add_text('Slot push-push (rev 1.2), kontakt vložené karty nezapojený', 330.2, 105.41)
 
     # ---- Pico reset button (optional)
     place('Switch:SW_Push', 'SW1', 'RESET Pico', 228.6, 182.88, {'1': '~{RUN}', '2': 'GND'},
@@ -387,7 +394,7 @@ def write():
     sch = [S('kicad_sch'), [S('version'), 20250114], [S('generator'), 'eeschema'], [S('generator_version'), '9.0'],
            [S('uuid'), ROOT_UUID], [S('paper'), 'A3'],
            [S('title_block'), [S('title'), 'DPI-1L - Raspberry Pi Pico 2 W pro SAPI-1 (light, jen I/O porty)'],
-            [S('date'), '2026-10-02'], [S('rev'), '1.1'], [S('company'), 'SAPI-1 / 8bity.cz'],
+            [S('date'), '2026-11-04'], [S('rev'), '1.2'], [S('company'), 'SAPI-1 / 8bity.cz'],
             [S('comment'), 1, 'Karta na sběrnici ARB-1C (JPR-1V, Z80), bez logických obvodů. Popis: docs/navrh.md'],
             [S('comment'), 2, 'GP0-7 D0-7, GP8-15 A0-7, GP16 /IOR, GP17 /IOW, GP18 RDY'],
             [S('comment'), 3, 'GP19 /INT0 nebo /HOLD (JP1), GP20 /INTA nebo /HLDA (JP2), GP21 /RES, GP22 /RTL, GP26-28 SD']],

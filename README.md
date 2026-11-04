@@ -20,7 +20,7 @@ Karta konektorem FRB dolů, render z KiCadu s doplněnými modely konektoru, slo
 
 | | |
 |---|---|
-| Hardware | **rev 1.1**, vyrobená (JLCPCB), osazená a **ověřená v SAPI-1** (2026-10-14 a 15): všechny signály, RDY (WAIT), přerušení, bus master, microSD |
+| Hardware | **rev 1.2** (2026-11-04, navržená, zatím nevyrobená): 4 vrstvy, microSD push-push, pull-down na /RES; signálové cesty a firmware stejné jako u rev 1.1. **Rev 1.1** je vyrobená (JLCPCB), osazená a **ověřená v SAPI-1** (2026-10-14 a 15): všechny signály, RDY (WAIT), přerušení, bus master, microSD |
 | Firmware | [SAPI_DPI-firmware](https://github.com/mlukasek/SAPI_DPI-firmware), verze 0.4.0 (2026-10-20), společný s kartou [DPI-1](https://github.com/mlukasek/SAPI_DPI-1): Repository API (Unicard), Wi-Fi, síť, emulace karet RPD-1 (8" diskety), DPP-1 + PMD32-SD, IDE-1, DSM-1, DSP-1, ZRD-1V / ZRMD-1, RMD-1 / RMD-1Z, hodiny RTC 72421 a RTC-1; tiskárna LST: do souborů a na síť; web a telnet, správce souborů na SD, RAM disk do PC a zpět jako Intel HEX (i fyzická ZRD-1V přes bus master). Verze 0.3.0 (2026-10-18) přidala hlavně kartu DPI-1. Pro DPI-1L z ní plyne bus master ZRD-1V po 512 B (znaky z terminálu se při záloze neztrácí), opakování zálohy při dlouhém WAIT a `bus poke` až 64 bajtů. Na DPI-1L je 0.3.0 ověřená v SAPI 2026-10-18 v noci (regrese ve firmwaru `docs/mereni.md`). Nově `bench check`: DPI ověří, že fyzické karty z `[bench]` v rámu opravdu jsou (na webu fajfky pod kartami; DPI-1L I/O karty, DPI-1 i paměťové). 2026-10-19: PMD32-SD v přerušení časovače (žádné „R/W err!“, když DPI zároveň pracuje se SD), RAM podle zapnutých karet (halda 32 KB, zbytek pool), `card add/remove` i na webu, dva kusy DPP-1, IDE-1, DSM-1 a RAM disků, studený start (Z80 čeká ve WAIT, dokud DPI nenaběhne, pak reset SAPI). Na DPI-1L zatím jen přeložené, ověřeno na DPI-1. Jen na DPI-1 (bus master do paměti): FDC-1 a MFC-1A s DMA a menu ECMONu po zapnutí. 2026-10-20: MCP server pro Claude Code, oprava zámku mezi jádry, RAM disk zapisuje na SD z kopie a nejpozději 4 s po změně (na DPI-1L přeloženo); jen DPI-1: `bench test` (skutečný test karet v rámu, ověřený na všech kartách), paměť SAPI na webu a obraz AND-1V a CGA-1V jako PNG. Pro obě: cache RAM disku vyhazuje napřed nezměněné bloky. Večer: web česky i anglicky (podle prohlížeče nebo tlačítkem CZ / EN, pro obě karty); jen DPI-1: lehký debugger (zastavení přes NMI, registry, body přerušení, kroky). Emulovaná RMD-1 ověřená se systémy ZPS-4 (CP/M R. Peřiny z RPD-1 a FDC-1, ELIS; na DPI-1). **Regrese na DPI-1L 2026-10-20 večer prošla** (data přes všechny disky, PMD32-SD v souběhu, RPD-1, RMD-1, DSP-1, tiskárna, resety, studený start). |
 | Síťová hra | **síťový BomberNet** ([SAPI-BomberNet](https://github.com/mlukasek/SAPI-BomberNet)) hraje na SAPI s DPI-1L proti emulátoru SAPIemu přes relay `api.mzpico.com` (2026-10-16) |
 | Výrobní data | [production/](production/README.md): gerbery pro JLCPCB, BOM pro Mouser, 3D model |
@@ -28,6 +28,7 @@ Karta konektorem FRB dolů, render z KiCadu s doplněnými modely konektoru, slo
 ## Vlastnosti
 
 - **Formát SAPI:** karta 150 × 140 mm do rámu SAPI-1, konektor FRB TY 517 6211, součástky THT (jen microSD je SMD).
+  Od rev 1.2 čtyřvrstvá deska: vnitřní vrstvy jsou zem a napájení.
 - **Pico 2 W v patici:** RP2350 (2× Cortex-M33, PIO), Wi-Fi a Bluetooth (CYW43439), USB. Anténa je nad výřezem
   u přední hrany karty.
 - **Bez převodníků úrovní:** GPIO RP2350 GP0–GP25 snesou 5 V, pokud je Pico napájené, a prahy vstupů odpovídají TTL.
@@ -35,7 +36,7 @@ Karta konektorem FRB dolů, render z KiCadu s doplněnými modely konektoru, slo
 - **Signály sběrnice na GPIO:** A0–A7, D0–D7, /IOR, /IOW, RDY (WAIT), /RES, /RTL (reset SAPI) a podle propojek
   JP1/JP2 buď přerušení (/INT0, /INTA), nebo bus master (/HOLD, /HLDA).
 - **Jen I/O porty:** karta obslouží libovolný port 00h–FFh, paměť ne (nemá A8–A15, /MR, /MW).
-- **microSD** na SPI1 (GP26–GP28, CS trvale na GND). Karta se proto po chybě přenosu nedá odpojit a srovnat,
+- **microSD** na SPI1 (GP26–GP28, CS trvale na GND), od rev 1.2 slot push-push. Karta se proto po chybě přenosu nedá odpojit a srovnat,
   zotavení musí zvládnout firmware (viz [docs/SOUHRN.md](docs/SOUHRN.md), Otevřené body).
 - **Napájení** ze sběrnice přes Schottkyho diodu, USB může být připojené současně (konzole, nahrávání firmwaru).
 - **Měřicí lišty J3/J4** souběžně s paticí Pico pro logický analyzátor, názvy signálů na potisku.
@@ -84,8 +85,8 @@ v [docs/navrh.md](docs/navrh.md).
 
 ## Výroba a oživení
 
-1. Desky: [production/README.md](production/README.md) (zip gerberů pro JLCPCB, parametry objednávky). Dvouvrstvá
-   FR-4 1,6 mm, HASL bez olova nebo ENIG.
+1. Desky: [production/README.md](production/README.md) (zip gerberů pro JLCPCB, parametry objednávky). Od rev 1.2
+   čtyřvrstvá FR-4 1,6 mm, HASL bez olova nebo ENIG.
 2. Osazení ručně, microSD jako první. Pico zatím mimo patici.
 3. Bez Pico zkontrolovat zkraty +5 V a +3,3 V proti GND.
 4. Pico jen na USB a mimo SAPI: nahrát firmware, ověřit LED a USB konzoli.
@@ -101,9 +102,9 @@ Postup oživení první desky a co se při něm měřilo: [docs/SOUHRN.md](docs/
 |---|---|
 | `DPI-1L.kicad_pro`, `.kicad_sch`, `.kicad_pcb` | projekt v KiCadu 10 (zdroj pravdy) |
 | `lib/` | projektová knihovna: konektor sběrnice SAPI, footprint FRB TY 517 6211 |
-| `production/` | výrobní data rev 1.1, BOM pro Mouser, 3D model STEP |
+| `production/` | výrobní data (zatím rev 1.1), BOM pro Mouser (rev 1.2), 3D model STEP |
 | `docs/` | schéma v PDF, BOM, obrázky, návrh a rozhodnutí, rešerše |
-| `tools/` | skripty, kterými vznikla rev 1.0 (schéma, deska, routování, BOM) |
+| `tools/` | skripty: schéma a BOM (aktuální), deska rev 1.0/1.1 a routování, přechod na rev 1.2 (`rev12_pcb.py`) |
 
 ### Dokumentace
 
@@ -115,8 +116,9 @@ Postup oživení první desky a co se při něm měřilo: [docs/SOUHRN.md](docs/
 
 ## Úpravy návrhu
 
-Deska se upravuje ručně v KiCadu 10. Skripty v `tools/` (`gen_sch.py`, `gen_pcb.py`, `build_pcb.sh`) vytvořily
-rev 1.0 a **přepíšou ruční změny**, na hlavní soubory projektu je nespouštějte ([tools/README.md](tools/README.md)).
+Deska se upravuje ručně v KiCadu 10. Schéma generuje `python tools/gen_sch.py` (drží se aktuální). Skripty
+`gen_pcb.py` a `build_pcb.sh` vytvořily dvouvrstvou desku rev 1.0/1.1 a **přepíšou ruční změny**, na hlavní soubory
+projektu je nespouštějte. Rev 1.2 vznikla skriptem `rev12_pcb.py` z rev 1.1 ([tools/README.md](tools/README.md)).
 BOM pro Mouser: `python tools/gen_bom.py` (z polí Manufacturer, MPN a Mouser ve schématu). Gerbery a STEP:
 příkazy `kicad-cli` v [production/README.md](production/README.md).
 

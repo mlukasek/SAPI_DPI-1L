@@ -1,6 +1,7 @@
 # DPI-1L – návrh hardware (light verze DPI-1)
 
-Stav: navrženo 2026-10-01 (rev 1.1 2026-10-02), deska vyrobená a ověřená v SAPI 2026-10-15. Plná verze: `..\SAPI_DPI-1` (https://github.com/mlukasek/SAPI_DPI-1).
+Stav: navrženo 2026-10-01 (rev 1.1 2026-10-02, rev 1.2 2026-11-04), rev 1.1 vyrobená a ověřená v SAPI 2026-10-15,
+rev 1.2 navržená a zatím nevyrobená (oddíl Rev 1.2). Plná verze: `..\SAPI_DPI-1` (https://github.com/mlukasek/SAPI_DPI-1).
 Podklady (pinout sběrnice, formát karty, mapa I/O): [podklady.md](podklady.md).
 
 ## Cíl
@@ -17,10 +18,11 @@ sdílet firmware.
 | Formát | Plný **150 × 140 mm**, jako DPI-1 (sedí ve vodítkách). Anténa k přední hraně nad výřezem v DPS. |
 | Sběrnice | A0–A7, D0–D7, /IOR, /IOW, RDY, /RES, /RTL a podle propojek JP1/JP2 buď /INT0 + /INTA (režim INT), nebo /HOLD + /HLDA (režim BM, rev 1.1). Všechno **přímo na GPIO**, bez bufferů. |
 | Napájení | +5 V sběrnice → **1N5817** → VSYS, kondenzátor. USB a sběrnici lze připojit současně. |
-| Volitelné | Slot microSD (SMD, jako DPI-1), tlačítko RUN (reset Pico), **sériové rezistory na D0–D7**, měřicí lišty J3/J4 pro logický analyzátor (doplněno 2026-10-01) |
+| Volitelné | Slot microSD (SMD, od rev 1.2 push-push), tlačítko RUN (reset Pico), pull-down /RES (R2, rev 1.2), **sériové rezistory na D0–D7**, měřicí lišty J3/J4 pro logický analyzátor (doplněno 2026-10-01) |
 | Nutné | **R1 330 Ω v sérii s /RTL** (omezí proud do GPIO při vybíjení 20 µF na JPR-1V, viz níže) |
 | Bez | plný bus master (A8–A15, /MR, /MW), emulace paměti, MAP1/2, /INT1 (NMI), /M1, stavový registr, latche, OLED, UART |
 | Rev 1.1 (2026-10-02) | **Částečný bus master** jen pro I/O cykly: přes /HOLD a /HLDA zastavit CPU a přistupovat na portové karty (např. číst a zapisovat obsah RAM disku ZRMD-1). Volí se propojkami JP1/JP2 místo /INT0 a /INTA. /RTL zůstává. |
+| Rev 1.2 (2026-11-04) | **4 vrstvy** (In1 GND, In2 +5V / +3V3), **microSD push-push** Hirose DM3AT-SF-PEJM5, **pull-down 4k7 na /RES** (R2, volitelný). Signálové cesty z rev 1.1 beze změny, firmware beze změny. |
 
 ## Proč to jde bez převodníků úrovní (ověřeno v datasheetu RP2350)
 
@@ -218,7 +220,7 @@ které dekódují jen A0–A7.
 
 ## Mechanika
 
-- Karta 150 × 140 mm, 2 vrstvy, konektor FRB TY 517 6211 (rozteč 2,5 mm), klíč C6. Footprint a symbol
+- Karta 150 × 140 mm, 4 vrstvy (rev 1.0 a 1.1 dvouvrstvé), konektor FRB TY 517 6211 (rozteč 2,5 mm), klíč C6. Footprint a symbol
   jsou převzaté z DPI-1 (`lib/`: SAPI_Bus_62, FRB_TY5176211_SAPI, keepout kolem děr M1,6).
 - Pico v patici u přední hrany jako na DPI-1 (anténa nad výřezem v DPS), jen o 30 mm níž, blíž k datům a adrese
   na konektoru. Pod anténou ani kolem ní není měď.
@@ -226,13 +228,48 @@ které dekódují jen A0–A7.
 - **Prostor před USB konektorem Pico je volný** (x ~90–148, y ~94–116), aby se vešly i široké USB konektory. Proto je RN1 v rev 1.1 posunutá doleva dolů.
 - Vedení sběrnice ke Pico je dlouhé ~90 mm. Při 2 MHz a pomalém slew rate to nevadí, backplane je delší.
 
-## Deska – stav (rev 1.0 2026-10-01, rev 1.1 2026-10-02)
+## Rev 1.2 (2026-11-04, navržená, zatím nevyrobená)
+
+Revize před veřejným vydáním: zkušenosti z rev 1.1, jen mírné změny, firmware se nemění. Desky DPI-1 a DPI-1L mají
+od rev 1.2 stejné číslo revize. **Signálové cesty zůstaly přesně jako v ověřené rev 1.1**, autorouter se nepouštěl.
+Desku upravil skript `tools/rev12_pcb.py` přímo na rev 1.1 (jednorázově, na desce rev 1.2 už nic neudělá).
+
+- **4 vrstvy:** F.Cu signály, **In1.Cu GND** přes celou desku, **In2.Cu napájení**, B.Cu signály. Všechny cesty
+  a prokovy GND, +5V a +3V3 jsou pryč, THT vývody jdou do ploch přes tepelné můstky. Vnější rozlití GND zůstává.
+  - In2.Cu: **+5V vlevo** (J1, C1, C2, D1), **+3V3 vpravo** (Pico pin 36, J4, RN2, C3, J2), dělicí čára x = 156.
+    Řady vývodů Pico a lišt J3/J4 vedou přes celou pravou část a plocha mezi jejich vývody neprojde (rozteč 2,54 mm,
+    vývody 1,6–1,7 mm a izolační mezera). Plocha +3V3 je proto i v pásu x 140–156, y 88–126 a obchází levé
+    konce řad (bez něj se rozpadla na ostrůvky).
+  - Signály na B.Cu přecházejí dělicí čáru In2. Při 4 MHz sběrnici a SPI 25 MHz je to bez významu.
+  - Zakázaná oblast pod anténou Pico platí i pro vnitřní vrstvy (je celá ve výřezu desky).
+- **microSD push-push Hirose DM3AT-SF-PEJM5** (JLCPCB C114218, Mouser 798-DM3AT-SF-PEJM5; footprint i 3D model jsou
+  v knihovně KiCadu, popis footprintu omylem uvádí „push-pull“) místo Molex 104031-0811.
+  - Má řadu kontaktů vzadu (Molex u otvoru) a pod tělem zakázané oblasti na F.Cu. Na původním místě by zasáhly
+    úhlopříčky A4–A7, proto je slot posunutý po přední hraně dolů: střed (191,1; 137,5), rot 90, kontakty
+    x = 183,38, y 134,72 (DAT2) až 142,43 (DAT1). Pořadí vývodů je stejné jako dřív.
+  - Linky: MOSI, MISO a DAT1 z RN2 po F.Cu (45° jako dřív, pak rovně do vývodu), DAT2 z RN2 pin 5 po B.Cu vpravo
+    od prokovů a prokovem nahoru, SCK z Pico po B.Cu (původní cesta zkrácená) a prokovem. GND a +3V3 slotu prokovy
+    do ploch, horní stínění prokovem na GND, ostatní stínění přes rozlití. Kontakt vložené karty (9, 10) nezapojený.
+  - Footprint má mezi vývody 8 a 9 jen 0,25 mm, proto má J2 vlastní izolační mezeru 0,2 mm.
+  - Zasunutá karta vyčnívá asi 4,9 mm přes hranu: zatlačit = vysunout.
+- **C3** (100 nF u SD) je pod slotem (184,5; 147,4), nad SW1.
+- **R2 4k7, pull-down na /RES** (vývod 1 na cestě /RES u J1, (76,5; 90), vývod 2 do GND). Při vypnutém SAPI
+  budič /RES na JPR-1V (74LS125) není napájený a /RES plaval, RP2350 A2 ho kvůli erratu E9 četl jako 1. S R2 čte L.
+  Firmware R2 nepotřebuje (SAPI vypnuté pozná i podle /IOR a /IOW), proto lze neosadit. Hodnota kvůli E9:
+  slabší pull-down by vstup RP2350 A2 nestáhl.
+- Potisk „rev 1.2  2026-11  8bity.cz“, pole C1 (MPN EEU-FC1E470H) jako ve schématu.
+- **Kontrola:** ERC 0 chyb, 1 varování (DAT3 na GND, záměr). DRC 0 chyb, 0 nespojených, schéma odpovídá desce,
+  2 původní varování potisku u výřezu antény.
+
+## Deska – stav (rev 1.0 2026-10-01, rev 1.1 2026-10-02, rev 1.2 2026-11-04)
 
 - Soubory: `DPI-1L.kicad_pro`, `.kicad_sch` (A3, 1 list), `.kicad_pcb`. Vygenerováno skripty v `tools/`
-  (převzaté z DPI-1), od teď se upravuje ručně v KiCadu.
+  (převzaté z DPI-1), rev 1.2 skriptem `tools/rev12_pcb.py` na desce rev 1.1. Schéma generuje `tools/gen_sch.py`
+  (drží se aktuální). Desku dál upravovat ručně v KiCadu, `build_pcb.sh` by ji přegeneroval dvouvrstvou.
 - **ERC:** 0 chyb, 1 varování (DAT3 microSD na GND, záměr, stejně jako DPI-1).
 - **DRC:** 0 chyb, 0 nespojených padů, 2 kosmetická varování potisku Pico u výřezu antény (jako DPI-1).
-- Routing: Freerouting 2.4.1, 100 %. GND polygony na obou vrstvách. Netclassy: signály 0,25 mm s izolační mezerou
+- Routing: Freerouting 2.4.1, 100 % (rev 1.1). Rev 1.2 bez autorouteru, napájení vnitřními vrstvami, GND rozlití
+  i na vnějších vrstvách. Netclassy: signály 0,25 mm s izolační mezerou
   **0,3 mm** (Freerouting dostává 0,32 mm, protože zaokrouhluje pod limit), signály SD karty mezera 0,2 mm (pady microSD mají
   mezery 0,25 mm), +3V3 a GND 0,6 mm, +5V a VSYS 1,0 mm.
 - Výstupy: `docs/DPI-1L_schema.pdf`, `docs/DPI-1L_BOM.csv`, náhledy `docs/DPI-1L_top.png`, `_bottom.png`, `_3d.png`,
@@ -246,7 +283,8 @@ které dekódují jen A0–A7.
 | R1 | 330 Ω | (72; 82,5) | u pinu 1 (/RTL) |
 | C1, C2 | 47 µF, 100 nF | u anody D1 (130,5; 81) a (136; 85,5) | rev 1.1: u Pico, jediné zátěže na +5 V (proudové špičky WiFi), ne u konektoru |
 | D1 | 1N5817 | (146; 80) | nad Pico (VSYS, pin 39) |
-| J2, RN2, C3 | microSD, 4× 10k SIP5, 100 nF | přední hrana pod Pico, C3 těsně pod slotem (192; 141,5) | volitelné (SD). VDD karty (pin 4) je u hrany slotu. |
+| J2, RN2, C3 | microSD push-push, 4× 10k SIP5, 100 nF | přední hrana pod Pico, slot střed (191,1; 137,5) rot 90, C3 pod slotem (184,5; 147,4) | volitelné (SD). Kontakty slotu vzadu (x 183,38). |
+| R2 | 4,7 kΩ | vývod 1 (76,5; 90) na /RES, vývod 2 (76,5; 100,16) GND | rev 1.2, volitelný pull-down /RES |
 | SW1 | Omron B3F-3150 | přední hrana | volitelné (RESET Pico) |
 | JP1, JP2 | lišta 1×3 + zkratovací propojka | (183; 67) a (188; 67), nad J4 | rev 1.1: volba režimu INT (1–2, nahoře) / BM (2–3, dole) |
 | J3 | lišta 1×20, 2,54 mm | pin 1 (150; 118,08), rot 90 | souběžně s piny Pico 1–20 (D0–7, A0–7, GND), 5,08 mm od řady patice (místo pro Dupont) |
@@ -263,6 +301,9 @@ které dekódují jen A0–A7.
   klesne 20,7 ms po stažení /RTL (`..\SAPI_DPI-firmware\docs\mereni.md`).
 - [x] Rozmístění: Pico u přední hrany (anténa), o 30 mm níž než na DPI-1.
 - [x] Gerbery pro JLCPCB vygenerované (rev 1.0 2026-10-01, objednáno; rev 1.1 2026-10-02).
+- [ ] Rev 1.2: ověřit pull-down na /RES na skutečném SAPI (Martin: 4k7 dočasně z /RES na GND, Saleae: vypnutí
+  a krátké vypnutí). Lze ho i neosadit.
+- [ ] Rev 1.2: výrobní data (gerbery se 4 vrstvami, vrtání, STEP) a objednávka, až to autor řekne.
 - [x] Ze schématu ZRMD-1 ověřit, zda /RES nuluje registry 61h–63h (a tím MAP1/MAP2). Důležité pro pravidlo 6 režimu BM.
   ZRMD-1 /RES nuluje 63h (A16–A21, MAP), ZRD-1V nic (SAPIemu `docs/desky/ZRMD-1.md`, deska autora 2026-10-11).
 - [x] Footprint FRB ověřen podle katalogu TESLA a desky DTR-1 (viz podklady.md). Kupovat **TY 517 6211/62** (M1,6, ne varianta 6241 s M2,5).
