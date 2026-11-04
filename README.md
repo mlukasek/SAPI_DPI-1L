@@ -13,8 +13,9 @@ DPI-1L je ověřená se Z80 na JPR-1V, s 8080 zatím ne.
 
 <img src="docs/DPI-1L_karta.png" alt="DPI-1L" width="520">
 
-Karta konektorem FRB dolů, render z KiCadu s doplněnými modely konektoru, tlačítka a karty microSD
-(`python tools/render_card.py`). Pohled z výroby: [docs/DPI-1L_3d.png](docs/DPI-1L_3d.png).
+Karta konektorem FRB dolů, render z KiCadu s doplněnými modely konektoru, tlačítka, karty microSD a odporové sítě
+v patici (`python tools/render_card.py`, dělá i 3D náhledy v `docs/`). Pohled z výroby:
+[docs/DPI-1L_3d.png](docs/DPI-1L_3d.png).
 
 ## Stav
 
