@@ -308,7 +308,8 @@ Desku upravil skript `tools/rev12_pcb.py` přímo na rev 1.1 (jednorázově, na 
 - [x] Rev 1.2: vyrobená (desky z Číny 2026-11), první kus osazený a na stole s firmwarem 0.5.3 v pořádku
   (2026-11-18: kontrola desky, SD v push-push slotu 24 MHz bez chyb, Wi-Fi, R2 drží /RES v 0;
   `..\SAPI_DPI-firmware\docs\mereni.md`).
-- [ ] Rev 1.2: ověření v SAPI.
+- [x] Rev 1.2: ověřená v SAPI 2026-11-18 (místo rev 1.1, firmware 0.5.3 s opravou hlídání /RES): zapnutí
+  s branou (WAIT 309 ms), bus master (ZRMD-1 4 MB bez rozdílu), úplný test funkcí a regrese CP/M jako na rev 1.1.
 - [x] Ze schématu ZRMD-1 ověřit, zda /RES nuluje registry 61h–63h (a tím MAP1/MAP2). Důležité pro pravidlo 6 režimu BM.
   ZRMD-1 /RES nuluje 63h (A16–A21, MAP), ZRD-1V nic (SAPIemu `docs/desky/ZRMD-1.md`, deska autora 2026-10-11).
 - [x] Footprint FRB ověřen podle katalogu TESLA a desky DTR-1 (viz podklady.md). Kupovat **TY 517 6211/62** (M1,6, ne varianta 6241 s M2,5).

@@ -148,4 +148,7 @@ a `DPI-1L.kicad_pcb`.
   s WAIT 1,2 s). Podrobně firmware `docs/mereni.md`. Potom číslo verze **0.4.0**, na DPI-1L nahrané a ověřené
   (REV „DPI-1L v0.4.0“, REVD `00 04 44 01`). Web a mDNS od 2026-10-20 **`http://dpi1l.local/`** (`DPI.INI`
   `[web] name=dpi1l`, dřív výchozí `dpi`; bez sekce `[web]` je jméno pořád `dpi`).
+- 2026-11-18: **rev 1.2 vyrobená** (z Číny), první kus osazený (RP2350 A2) a ověřený na stole i v SAPI místo rev 1.1:
+  push-push microSD, R2 drží /RES v 0, testy jako na rev 1.1. Na stole R2 spouštěl falešné hlídání zapnutí každé 3 s,
+  opraveno ve firmwaru (`15bb761`). Podrobně firmware `docs/mereni.md`.
 - Push na GitHub jen na výslovný pokyn autora.
