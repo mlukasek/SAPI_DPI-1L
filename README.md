@@ -21,7 +21,7 @@ v patici (`python tools/render_card.py`, dělá i 3D náhledy v `docs/`). Pohled
 
 | | |
 |---|---|
-| Hardware | **rev 1.2** (2026-11-04, výrobní data hotová, zatím nevyrobená): 4 vrstvy, microSD push-push, pull-down na /RES; signálové cesty a firmware stejné jako u rev 1.1. **Rev 1.1** je vyrobená (JLCPCB), osazená a **ověřená v SAPI-1** (2026-10-14 a 15): všechny signály, RDY (WAIT), přerušení, bus master, microSD |
+| Hardware | **rev 1.2** (2026-11-04, vyrobená, první kus **ověřený v SAPI-1 2026-11-18**): 4 vrstvy, microSD push-push, pull-down na /RES; signálové cesty a firmware stejné jako u rev 1.1. **Rev 1.1** je vyrobená (JLCPCB), osazená a **ověřená v SAPI-1** (2026-10-14 a 15): všechny signály, RDY (WAIT), přerušení, bus master, microSD |
 | Firmware | [SAPI_DPI-firmware](https://github.com/mlukasek/SAPI_DPI-firmware), společný s kartou [DPI-1](https://github.com/mlukasek/SAPI_DPI-1), verze **0.5.3** (2026-10-28, [vydání](https://github.com/mlukasek/SAPI_DPI-firmware/releases/tag/v0.5.3) s `.uf2`, vzorovou SD kartou a programy pro CP/M). Rev 1.2 nepotřebuje jiný firmware než rev 1.1. Emulace karet z obrazů na microSD (řadič disket RPD-1, PMD32-SD na DPP-1, IDE-1, sériové karty DSM-1 / DSM-1V a DSP-1 s kazetou, RAM disky ZRD-1V / ZRMD-1 a RMD-1, hodiny RTC 72421 a RTC-1, tiskárna), Repository API (Unicard) pro CP/M, Wi-Fi a síť, záloha fyzického RAM disku bus masterem, web, telnet a konzole na USB. Podrobně v README firmwaru. |
 | Síťová hra | **síťový BomberNet** ([SAPI-BomberNet](https://github.com/mlukasek/SAPI-BomberNet)) hraje na SAPI s DPI-1L proti emulátoru SAPIemu přes relay `api.mzpico.com` (2026-10-16) |
 | Výrobní data | [production/](production/README.md): gerbery pro JLCPCB, BOM pro Mouser, 3D model |

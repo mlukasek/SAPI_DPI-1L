@@ -1,4 +1,4 @@
-# DPI-1L – souhrn práce a předávka (stav k 2026-11-04: rev 1.1 běží v SAPI, rev 1.2 připravená k výrobě, firmware 0.5.3)
+# DPI-1L – souhrn práce a předávka (stav k 2026-11-18: rev 1.2 vyrobená, ověřená a v SAPI místo rev 1.1, firmware 0.5.3 s opravou hlídání /RES)
 
 Shrnutí rozhodnutí a stavu, abychom mohli pokračovat z jiného počítače. Podrobnosti:
 - [navrh.md](navrh.md) – rozhodnutí, mapa GPIO, pravidla pro firmware (režim INT i BM), reset, rozmístění, otevřené body

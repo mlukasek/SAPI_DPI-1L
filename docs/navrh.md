@@ -1,7 +1,7 @@
 # DPI-1L – návrh hardware (light verze DPI-1)
 
 Stav: navrženo 2026-10-01 (rev 1.1 2026-10-02, rev 1.2 2026-11-04), rev 1.1 vyrobená a ověřená v SAPI 2026-10-15,
-rev 1.2 navržená, výrobní data hotová, zatím nevyrobená (oddíl Rev 1.2). Plná verze: `..\SAPI_DPI-1` (https://github.com/mlukasek/SAPI_DPI-1).
+rev 1.2 vyrobená a první kus ověřený v SAPI 2026-11-18 (oddíl Rev 1.2). Plná verze: `..\SAPI_DPI-1` (https://github.com/mlukasek/SAPI_DPI-1).
 Podklady (pinout sběrnice, formát karty, mapa I/O): [podklady.md](podklady.md).
 
 ## Cíl
@@ -228,7 +228,7 @@ které dekódují jen A0–A7.
 - **Prostor před USB konektorem Pico je volný** (x ~90–148, y ~94–116), aby se vešly i široké USB konektory. Proto je RN1 v rev 1.1 posunutá doleva dolů.
 - Vedení sběrnice ke Pico je dlouhé ~90 mm. Při 2 MHz a pomalém slew rate to nevadí, backplane je delší.
 
-## Rev 1.2 (2026-11-04, výrobní data hotová, zatím nevyrobená)
+## Rev 1.2 (2026-11-04, vyrobená, ověřená v SAPI 2026-11-18)
 
 Revize před veřejným vydáním: zkušenosti z rev 1.1, jen mírné změny, firmware se nemění. Desky DPI-1 a DPI-1L mají
 od rev 1.2 stejné číslo revize. **Signálové cesty zůstaly přesně jako v ověřené rev 1.1**, autorouter se nepouštěl.
@@ -255,7 +255,9 @@ Desku upravil skript `tools/rev12_pcb.py` přímo na rev 1.1 (jednorázově, na 
 - **C3** (100 nF u SD) je pod slotem (184,5; 147,4), nad SW1.
 - **R2 4k7, pull-down na /RES** (vývod 1 na cestě /RES u J1, (76,5; 90), vývod 2 do GND). Při vypnutém SAPI
   budič /RES na JPR-1V (74LS125) není napájený a /RES plaval, RP2350 A2 ho kvůli erratu E9 četl jako 1. S R2 čte L.
-  Firmware R2 nepotřebuje (SAPI vypnuté pozná i podle /IOR a /IOW), proto lze neosadit. Hodnota kvůli E9:
+  Firmware R2 nepotřebuje (SAPI vypnuté pozná i podle /IOR a /IOW), proto lze neosadit. Na stole bez SAPI drží R2
+  /RES v 0, zatímco /INT0 plave do 1: firmware 0.5.3 to bral jako zapnuté SAPI v resetu a každé 3 s držel WAIT a psal
+  do logu; opraveno po 0.5.3 (firmware `15bb761`, hlídání jednou za stažený /RES). Hodnota kvůli E9:
   slabší pull-down by vstup RP2350 A2 nestáhl.
 - Potisk „rev 1.2  2026-11  8bity.cz“, pole C1 (MPN EEU-FC1E470H) jako ve schématu.
 - **Kontrola:** ERC 0 chyb, 1 varování (DAT3 na GND, záměr). DRC 0 chyb, 0 nespojených, schéma odpovídá desce,
