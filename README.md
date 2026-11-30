@@ -92,8 +92,10 @@ Kompletní seznam pro jednu kartu rev 1.2, včetně dílů mimo schéma (patice,
 <!-- BOM end -->
 
 **Nákup u Mouseru:** soubor [production/DPI-1L_BOM_Mouser.xlsx](production/DPI-1L_BOM_Mouser.xlsx) (nebo
-[CSV](production/DPI-1L_BOM_Mouser.csv)) nahrajte do [Mouser BOM Tool](https://www.mouser.com/bom/). Sloupce se poznají
-podle záhlaví, množství je na jednu kartu.
+[CSV](production/DPI-1L_BOM_Mouser.csv)) nahrajte do [Mouser BOM Tool](https://www.mouser.com/bom/) (po přihlášení k účtu Mouser). Záhlaví sloupců
+odpovídají šabloně Mouseru, BOM Tool je přiřadí sám. Množství je na jednu kartu, pro více karet ho v BOM Tool
+vynásobte. Ověřeno 2026-11-30: BOM Tool našel všechny díly kromě konektoru FRB a jeho cena sedí s cenou níže.
+Mouser posílá zdarma většinu objednávek nad 1 800 Kč.
 
 - **Konektor FRB TY 517 6211/62** Mouser nemá, mají ho místní prodejci. Varianta 6241 nesedí, má matici M2,5.
 - **Volitelné díly:** J2, RN2 a C3 (microSD), SW1 (RESET Pico), J3/J4 (měřicí lišty), RN1 (místo něj propojky
