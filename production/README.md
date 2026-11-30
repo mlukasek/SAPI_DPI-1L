@@ -37,9 +37,12 @@ Náhledy jsou v `docs/DPI-1L_3d.png` a `docs/DPI-1L_3d_bottom.png`.
 
 ## BOM pro Mouser
 
-`DPI-1L_BOM_Mouser.csv` se nahrává do Mouser BOM Tool (https://www.mouser.com/bom/). Obsahuje i díly, které
-nejsou ve schématu: patici DIP-16 pro RN1, dutinkové lišty pod Pico a 2 zkratovací propojky pro JP1/JP2. Měřicí lišty J3/J4 se lámou z jedné lišty 1×40. Generuje se skriptem
-`python tools/gen_bom.py` z polí Manufacturer, MPN a Mouser ve schématu.
+`DPI-1L_BOM_Mouser.xlsx` (nebo `.csv`) se nahrává do Mouser BOM Tool (https://www.mouser.com/bom/). Obsahuje i díly,
+které nejsou ve schématu: patici DIP-16 pro RN1, dutinkové lišty pod Pico a 2 zkratovací propojky pro JP1/JP2. Měřicí
+lišty J3/J4 se lámou z jedné lišty 1×40. Oba soubory i tabulku v README generuje skript `python tools/gen_bom.py`
+z polí Manufacturer, MPN a Mouser ve schématu (XLSX bez dalších knihoven, `tools/xlsx.py`).
+
+- Všechna čísla ověřená na cz.mouser.com 2026-11-30, všechny díly skladem (cena v README, oddíl Součástky).
 
 - Čísla 4116R (652-4116R-1LF-100), 330R a patice DIP-16 (571-1-2199298-4) jsou odvozená z řady, potvrdí je košík Mouseru.
   Ostatní jsou převzatá z DPI-1.

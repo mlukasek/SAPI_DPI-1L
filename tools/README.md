@@ -11,7 +11,8 @@ rev 1.0/1.1 a přepíšou ruční změny. Rev 1.2 vznikla z rev 1.1 skriptem `re
 | `route.py` | KiCad python: `route.py export x.dsn` / `route.py import x.ses` | Export pro Freerouting, import výsledku, GND polygony |
 | `silk.py` | KiCad python | Úklid referencí na potisku |
 | `rules.py` | – | Netclassy a pravidla DRC |
-| `gen_bom.py` | `python tools/gen_bom.py` | BOM pro Mouser `production/DPI-1L_BOM_Mouser.csv` |
+| `gen_bom.py` | `python tools/gen_bom.py` | BOM pro Mouser `production/DPI-1L_BOM_Mouser.csv` a `.xlsx` a tabulka součástek v `README.md` |
+| `xlsx.py` | (modul) | zápis jednoduchého XLSX bez dalších knihoven, pro `gen_bom.py`; stejná data dají stejný soubor |
 | `rev12_pcb.py` | KiCad python, `--dry` jen vypíše vývody slotu | Rev 1.1 → 1.2 na hotové desce (4 vrstvy, slot push-push, R2, bez přeroutování; popis v `docs/navrh.md`). Na desce rev 1.2 už nic neudělá. V pcbnew 10.0.8 mazat `BOARD.Delete`, ne `Remove` (po `Remove` vrací vazby objekty bez typu). |
 | `build_pcb.sh` | viz níže | Celé přegenerování DPS: rozmístění, Freerouting, GND, potisk, DRC (**přepíše ruční změny**) |
 | `sexpr.py` | – | Parser S-výrazů KiCad |

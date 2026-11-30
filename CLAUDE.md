@@ -24,8 +24,8 @@ a `DPI-1L.kicad_pcb`.
 
 - KiCad CLI: `C:/Program Files/KiCad/10.0/bin/kicad-cli.exe`. Skripty, které pracují s DPS (`gen_pcb.py`,
   `route.py`, `silk.py`), se spouštějí KiCad Pythonem `C:/Program Files/KiCad/10.0/bin/python.exe`.
-- BOM pro Mouser: `python tools/gen_bom.py` → `production/DPI-1L_BOM_Mouser.csv`, z polí Manufacturer, MPN
-  a Mouser ve schématu.
+- BOM pro Mouser: `python tools/gen_bom.py` → `production/DPI-1L_BOM_Mouser.csv` a `.xlsx` (`tools/xlsx.py`, bez
+  knihoven) a tabulka v `README.md` mezi značkami BOM, z polí Manufacturer, MPN a Mouser ve schématu.
 - Gerbery, vrtání a STEP: přesné příkazy `kicad-cli` jsou v `production/README.md`. Spouštět jen na pokyn autora.
 - Náhled PDF: `python -m pip install pymupdf` (na Windows chybí pdftoppm).
 - `gen_sch.py` drží schéma aktuální (rev 1.2, spuštění dá stejný soubor). `gen_pcb.py` a `build_pcb.sh` dělají
@@ -154,4 +154,7 @@ a `DPI-1L.kicad_pcb`.
 - 2026-11-18 (firmware po 0.5.3, nevydáno): hlídání spojení Wi-Fi (rev 1.2 přes noc nedostupná, UniFi: připojená),
   log s datem, jména souborů vydání `SAPI_DPI-1L_v<verze>.uf2`; soubory po síti: na webu výběr, přesun, kopie,
   prohlížeč a adresář CP/M obrazů, **FTP server** (z Unicardu mk4). Podrobně firmware `docs/funkce/ftp.md`, `web.md`.
+- 2026-11-30: README s tabulkou součástek a XLSX pro Mouser BOM Tool ze skriptu (kamarádi s deskami). Díly DPI-1L i DPI-1
+  ověřené na cz.mouser.com (Martinův Edge): DPI-1L vše skladem, asi 680 Kč za kartu. Martin chystá testovací SD karty,
+  první veřejné vydání a přepnutí rep na public.
 - Push na GitHub jen na výslovný pokyn autora.

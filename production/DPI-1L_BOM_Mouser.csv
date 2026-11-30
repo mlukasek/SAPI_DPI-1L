@@ -2,10 +2,10 @@
 358-SC1634,Raspberry Pi,SC1634 (Pico 2 WH),1,Raspberry Pi Pico 2 WH (s kolíkovými lištami),A1
 667-EEU-FC1E470H,Panasonic,EEU-FC1E470H,1,"Elektrolyt 47u/25V 5x11, rozteč 2,0 (Panasonic FC, 105 °C)",C1
 80-C322C104K5R,KEMET,C322C104K5R5TA,2,"Keramický 100n/50V X7R, rozteč 5,08","C2,C3"
-863-1N5817G,onsemi,1N5817G,1,1N5817,D1
+863-1N5817G,onsemi,1N5817G,1,Schottkyho dioda 1N5817 (napájení +5 V → VSYS),D1
 ,Tesla,TY 517 62 11,1,"Konektor FRB 62 pin vidlice úhlová – sehnat jinde (vintage, např. ave-electro.cz)",J1
 798-DM3AT-SF-PEJM5,Hirose,DM3AT-SF-PEJM5,1,"Slot microSD push-push (SMD), volitelný",J2
-603-MFR-25FBF52-330R,Yageo,MFR-25FBF52-330R,1,330R,R1
+603-MFR-25FBF52-330R,Yageo,MFR-25FBF52-330R,1,Rezistor 330R v sérii s /RTL (nutný),R1
 603-MFR-25FBF52-4K7,Yageo,MFR-25FBF52-4K7,1,"Rezistor 4k7 (pull-down /RES), volitelný",R2
 652-4116R-1LF-100,Bourns,4116R-1-101LF,1,"Odporová síť 8x 100R izolovaná DIP16 (volitelné, jinak propojky)",RN1
 652-4605X-1LF-10K,Bourns,4605X-101-103LF,1,"Odporová síť 4x 10k SIP5 (pull-upy SD), jen se SD",RN2
