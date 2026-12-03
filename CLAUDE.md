@@ -157,4 +157,8 @@ a `DPI-1L.kicad_pcb`.
 - 2026-11-30: README s tabulkou součástek a XLSX pro Mouser BOM Tool ze skriptu (kamarádi s deskami). Díly DPI-1L i DPI-1
   ověřené na cz.mouser.com (Martinův Edge): DPI-1L vše skladem, asi 680 Kč za kartu. Martin chystá testovací SD karty,
   první veřejné vydání a přepnutí rep na public.
+- 2026-12-03 (firmware po 0.5.3, nevydáno, ověřeno na DPI-1, pro DPI-1L jen přeložené): `bench check` ověří fyzickou
+  ZRD-1V (256 čtení 60h v bráně při startu, za běhu jen na pokyn), popisky tlačítek na webu, FTP podle Unicardu (MLSD,
+  MLST, MFMT, MDTM v UTC, obraz v použití jde stáhnout, RETR 1 MB/s), MCP nástroje pro soubory a `DPI.INI`. Vydání
+  a public počkají na další změny ve firmwaru (Martin). DPI-1L rev 1.2 vypnutá, při zapnutí nahrát nový firmware.
 - Push na GitHub jen na výslovný pokyn autora.
