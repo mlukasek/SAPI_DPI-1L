@@ -161,4 +161,8 @@ a `DPI-1L.kicad_pcb`.
   ZRD-1V (256 čtení 60h v bráně při startu, za běhu jen na pokyn), popisky tlačítek na webu, FTP podle Unicardu (MLSD,
   MLST, MFMT, MDTM v UTC, obraz v použití jde stáhnout, RETR 1 MB/s), MCP nástroje pro soubory a `DPI.INI`. Vydání
   a public počkají na další změny ve firmwaru (Martin). DPI-1L rev 1.2 vypnutá, při zapnutí nahrát nový firmware.
+- 2026-12-03 večer: `tools/sapisync.py` v repu firmwaru nastaví SAPIemu podle skutečného SAPI s DPI (karty, porty,
+  ROM, na přání obrazy a obsah ZRD-1V) a pustí jeden program CP/M na železe i v emulátoru, obrazovky vedle sebe
+  (`..\SAPI_DPI-firmware\docs\funkce\sapisync.md`). Na železe zatím jen DPI-1 (`bus run`); DPI-1L nemá bus master
+  do paměti.
 - Push na GitHub jen na výslovný pokyn autora.
