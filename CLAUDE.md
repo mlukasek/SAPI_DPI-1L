@@ -165,4 +165,8 @@ a `DPI-1L.kicad_pcb`.
   ROM, na přání obrazy a obsah ZRD-1V) a pustí jeden program CP/M na železe i v emulátoru, obrazovky vedle sebe
   (`..\SAPI_DPI-firmware\docs\funkce\sapisync.md`). Na železe zatím jen DPI-1 (`bus run`); DPI-1L nemá bus master
   do paměti.
+- 2026-12-04: firmware po síti (`..\SAPI_DPI-firmware\docs\funkce\aktualizace.md`): flash rozdělená na oddíly A a B
+  po 1,5 MB a data 1 MB. Nový `.uf2` přes web, FTP nebo MCP jde do druhého oddílu a potvrdí se 3 s po startu, jinak
+  se zavaděč vrátí ke starému. Ověřeno na DPI-1. DPI-1L a DPI-1S se musí jednou převést kabelem (tabulka oddílů),
+  dokud se to nestane, `dpi update` odmítne.
 - Push na GitHub jen na výslovný pokyn autora.
