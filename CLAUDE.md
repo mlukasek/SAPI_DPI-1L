@@ -182,5 +182,6 @@ a `DPI-1L.kicad_pcb`.
   poznámek k vydání: firmware `docs/vydani-0.6.0.md`.
   Týž večer na DPI-1 přes USB (Martin zapojil kabel z Pico) ověřené první nahrání přes BOOTSEL: tabulka oddílů
   `SAPI_DPI_partitions.uf2`, disk `RP2350` zůstane, pak firmware `.uf2` (zapsán do B, naběhl); další BOOTSEL a `picotool
-  load -x -f` jdou do oddílu, ve kterém neběží. Zbývá DPI-1L (čip A2) v rámu.
+  load -x -f` jdou do oddílu, ve kterém neběží. DPI-1 má taky čip RP2350 A2 (Martin), chyba E10 je tím pokrytá.
+  Zbývá DPI-1L v rámu: převod na oddíly a regrese (Martin: později večer nebo 5. 12.).
 - Push na GitHub jen na výslovný pokyn autora.
