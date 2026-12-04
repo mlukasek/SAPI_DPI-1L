@@ -180,4 +180,7 @@ a `DPI-1L.kicad_pcb`.
   firmwaru, potvrzení v bráně studeného startu a opakované, `dpi restart` během aktualizace odmítnut, Wi-Fi kola),
   tlačítko Update firmware prošlo v Chrome bez okna. Zaseknutí PMD32-SD po dlouhém bloku se neopakuje. Návrh
   poznámek k vydání: firmware `docs/vydani-0.6.0.md`.
+  Týž večer na DPI-1 přes USB (Martin zapojil kabel z Pico) ověřené první nahrání přes BOOTSEL: tabulka oddílů
+  `SAPI_DPI_partitions.uf2`, disk `RP2350` zůstane, pak firmware `.uf2` (zapsán do B, naběhl); další BOOTSEL a `picotool
+  load -x -f` jdou do oddílu, ve kterém neběží. Zbývá DPI-1L (čip A2) v rámu.
 - Push na GitHub jen na výslovný pokyn autora.
