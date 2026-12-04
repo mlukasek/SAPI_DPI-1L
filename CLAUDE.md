@@ -172,4 +172,7 @@ a `DPI-1L.kicad_pcb`.
 - 2026-12-04 odpoledne: nouzová aktualizace ze SD přesunutá hned na start DPI (kontrola 28 ms); hlavní cesta je web
   (Martin). Co chybí k veřejnému vydání: firmware `docs/plan.md` bod 19 (DPI-1L do rámu: převod na oddíly a regrese,
   první nahrání přes BOOTSEL, tabulka oddílů `.uf2`, verze 0.6.0, README DPI-1L krok „nahrát firmware“).
+  Týž den hotové (firmware `1c85865`, ověřeno na DPI-1): víc sítí Wi-Fi (`ssid2` … `ssid8` v `SECRET.INI`, první, ke
+  které se připojí), `SAPI_DPI_partitions.uf2` z překladu, `tools/release.py` (`.HEX` ke každému `.COM`), verze `DPI.COM`,
+  úloha Flash a F5 ve VS Code do oddílu A. Vzorovou kartu chce Martin probrat podrobněji.
 - Push na GitHub jen na výslovný pokyn autora.
