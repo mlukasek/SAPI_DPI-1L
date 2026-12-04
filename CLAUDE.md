@@ -175,4 +175,9 @@ a `DPI-1L.kicad_pcb`.
   Týž den hotové (firmware `1c85865`, ověřeno na DPI-1): víc sítí Wi-Fi (`ssid2` … `ssid8` v `SECRET.INI`, první, ke
   které se připojí), `SAPI_DPI_partitions.uf2` z překladu, `tools/release.py` (`.HEX` ke každému `.COM`), verze `DPI.COM`,
   úloha Flash a F5 ve VS Code do oddílu A. Vzorovou kartu chce Martin probrat podrobněji.
+- 2026-12-04 večer (firmware `ea8a414` a dál, ověřeno na DPI-1): soubor nouzové aktualizace poslouží jednou (`.OLD`),
+  `DPI INFO` ukazuje Wi-Fi (WIFIINFO B1h), opravy z nezávislé kontroly kódu (žádná aktualizace během zkoušky nového
+  firmwaru, potvrzení v bráně studeného startu a opakované, `dpi restart` během aktualizace odmítnut, Wi-Fi kola),
+  tlačítko Update firmware prošlo v Chrome bez okna. Zaseknutí PMD32-SD po dlouhém bloku se neopakuje. Návrh
+  poznámek k vydání: firmware `docs/vydani-0.6.0.md`.
 - Push na GitHub jen na výslovný pokyn autora.
