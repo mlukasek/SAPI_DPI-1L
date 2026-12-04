@@ -169,4 +169,7 @@ a `DPI-1L.kicad_pcb`.
   po 1,5 MB a data 1 MB. Nový `.uf2` přes web, FTP nebo MCP jde do druhého oddílu a potvrdí se 3 s po startu, jinak
   se zavaděč vrátí ke starému. Ověřeno na DPI-1. DPI-1L a DPI-1S se musí jednou převést kabelem (tabulka oddílů),
   dokud se to nestane, `dpi update` odmítne.
+- 2026-12-04 odpoledne: nouzová aktualizace ze SD přesunutá hned na start DPI (kontrola 28 ms); hlavní cesta je web
+  (Martin). Co chybí k veřejnému vydání: firmware `docs/plan.md` bod 19 (DPI-1L do rámu: převod na oddíly a regrese,
+  první nahrání přes BOOTSEL, tabulka oddílů `.uf2`, verze 0.6.0, README DPI-1L krok „nahrát firmware“).
 - Push na GitHub jen na výslovný pokyn autora.
