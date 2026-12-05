@@ -196,4 +196,6 @@ a `DPI-1L.kicad_pcb`.
 - 2026-12-05: **historie repa firmwaru přepsaná** (jména domácích sítí Wi-Fi pryč před zveřejněním): na jiném počítači
   `..\SAPI_DPI-firmware` znovu naklonovat, ne `git pull`. README firmwaru rozdělené do `docs/` (funkce, první
   spuštění, stavba, historie), na vzorové kartě ukázkový `/DPI/SECRET.INI` (MojeSit / MojeHeslo).
+- 2026-12-05 večer: v rámu zase **DPI-1** (DPI-1L venku), převedená celá na 0.6.0 (firmware po síti, SD karta,
+  RAM disk A:). Podrobně firmware `docs/mereni.md`.
 - Push na GitHub jen na výslovný pokyn autora.
