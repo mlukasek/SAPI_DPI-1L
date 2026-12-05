@@ -189,4 +189,7 @@ a `DPI-1L.kicad_pcb`.
   SD a z konzole, studený start, `bench check`, CP/M, `DPI INFO`), pak po síti (192.168.1.175, `dpi1l.local`;
   domácí Wi-Fi doplnil Martin přes `sd pc`). Nové ve firmwaru: Wi-Fi `ssid` a `ssid0`–`ssid9`, BOM v INI,
   `wifi add` / `wifi forget` jen na USB konzoli (heslo skrytě), ověřené na DPI-1L.
+- **2026-12-05: firmware 0.6.0 vydaný** (první veřejné vydání, `github.com/mlukasek/SAPI_DPI-firmware/releases/tag/v0.6.0`),
+  README DPI-1L s krokem nahrání přes BOOTSEL (tabulka oddílů, pak firmware). DPI-1L v rámu běží s 0.6.0. Veřejná
+  budou repa SAPI_DPI-1, SAPI_DPI-1L a SAPI_DPI-firmware (Martin), `unicard-mk3b` soukromé.
 - Push na GitHub jen na výslovný pokyn autora.
