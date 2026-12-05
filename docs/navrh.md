@@ -257,7 +257,7 @@ Desku upravil skript `tools/rev12_pcb.py` přímo na rev 1.1 (jednorázově, na 
   budič /RES na JPR-1V (74LS125) není napájený a /RES plaval, RP2350 A2 ho kvůli erratu E9 četl jako 1. S R2 čte L.
   Firmware R2 nepotřebuje (SAPI vypnuté pozná i podle /IOR a /IOW), proto lze neosadit. Na stole bez SAPI drží R2
   /RES v 0, zatímco /INT0 plave do 1: firmware 0.5.3 to bral jako zapnuté SAPI v resetu a každé 3 s držel WAIT a psal
-  do logu; opraveno po 0.5.3 (firmware `15bb761`, hlídání jednou za stažený /RES). Hodnota kvůli E9:
+  do logu; opraveno po 0.5.3 (firmware `fbf1474`, hlídání jednou za stažený /RES). Hodnota kvůli E9:
   slabší pull-down by vstup RP2350 A2 nestáhl.
 - Potisk „rev 1.2  2026-11  8bity.cz“, pole C1 (MPN EEU-FC1E470H) jako ve schématu.
 - **Kontrola:** ERC 0 chyb, 1 varování (DAT3 na GND, záměr). DRC 0 chyb, 0 nespojených, schéma odpovídá desce,

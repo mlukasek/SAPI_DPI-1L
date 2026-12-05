@@ -150,7 +150,7 @@ a `DPI-1L.kicad_pcb`.
   `[web] name=dpi1l`, dřív výchozí `dpi`; bez sekce `[web]` je jméno pořád `dpi`).
 - 2026-11-18: **rev 1.2 vyrobená** (z Číny), první kus osazený (RP2350 A2) a ověřený na stole i v SAPI místo rev 1.1:
   push-push microSD, R2 drží /RES v 0, testy jako na rev 1.1. Na stole R2 spouštěl falešné hlídání zapnutí každé 3 s,
-  opraveno ve firmwaru (`15bb761`). Podrobně firmware `docs/mereni.md`.
+  opraveno ve firmwaru (`fbf1474`). Podrobně firmware `docs/mereni.md`.
 - 2026-11-18 (firmware po 0.5.3, nevydáno): hlídání spojení Wi-Fi (rev 1.2 přes noc nedostupná, UniFi: připojená),
   log s datem, jména souborů vydání `SAPI_DPI-1L_v<verze>.uf2`; soubory po síti: na webu výběr, přesun, kopie,
   prohlížeč a adresář CP/M obrazů, **FTP server** (z Unicardu mk4). Podrobně firmware `docs/funkce/ftp.md`, `web.md`.
@@ -172,10 +172,10 @@ a `DPI-1L.kicad_pcb`.
 - 2026-12-04 odpoledne: nouzová aktualizace ze SD přesunutá hned na start DPI (kontrola 28 ms); hlavní cesta je web
   (Martin). Co chybí k veřejnému vydání: firmware `docs/plan.md` bod 19 (DPI-1L do rámu: převod na oddíly a regrese,
   první nahrání přes BOOTSEL, tabulka oddílů `.uf2`, verze 0.6.0, README DPI-1L krok „nahrát firmware“).
-  Týž den hotové (firmware `1c85865`, ověřeno na DPI-1): víc sítí Wi-Fi (`ssid2` … `ssid8` v `SECRET.INI`, první, ke
+  Týž den hotové (firmware `a9b0e4f`, ověřeno na DPI-1): víc sítí Wi-Fi (`ssid2` … `ssid8` v `SECRET.INI`, první, ke
   které se připojí), `SAPI_DPI_partitions.uf2` z překladu, `tools/release.py` (`.HEX` ke každému `.COM`), verze `DPI.COM`,
   úloha Flash a F5 ve VS Code do oddílu A. Vzorovou kartu chce Martin probrat podrobněji.
-- 2026-12-04 večer (firmware `ea8a414` a dál, ověřeno na DPI-1): soubor nouzové aktualizace poslouží jednou (`.OLD`),
+- 2026-12-04 večer (firmware `bbff82a` a dál, ověřeno na DPI-1): soubor nouzové aktualizace poslouží jednou (`.OLD`),
   `DPI INFO` ukazuje Wi-Fi (WIFIINFO B1h), opravy z nezávislé kontroly kódu (žádná aktualizace během zkoušky nového
   firmwaru, potvrzení v bráně studeného startu a opakované, `dpi restart` během aktualizace odmítnut, Wi-Fi kola),
   tlačítko Update firmware prošlo v Chrome bez okna. Zaseknutí PMD32-SD po dlouhém bloku se neopakuje. Návrh
