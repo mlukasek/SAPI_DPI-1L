@@ -190,8 +190,9 @@ a `DPI-1L.kicad_pcb`.
   domácí Wi-Fi doplnil Martin přes `sd pc`). Nové ve firmwaru: Wi-Fi `ssid` a `ssid0`–`ssid9`, BOM v INI,
   `wifi add` / `wifi forget` jen na USB konzoli (heslo skrytě), ověřené na DPI-1L.
 - **2026-12-05: firmware 0.6.0 vydaný** (první veřejné vydání, `github.com/mlukasek/SAPI_DPI-firmware/releases/tag/v0.6.0`),
-  README DPI-1L s krokem nahrání přes BOOTSEL (tabulka oddílů, pak firmware). DPI-1L v rámu běží s 0.6.0. Veřejná
-  budou repa SAPI_DPI-1, SAPI_DPI-1L a SAPI_DPI-firmware (Martin), `unicard-mk3b` soukromé.
+  README DPI-1L s krokem nahrání přes BOOTSEL (tabulka oddílů, pak firmware). DPI-1L v rámu běží s 0.6.0. Repa SAPI_DPI-1,
+  SAPI_DPI-1L a SAPI_DPI-firmware jsou **veřejná od 2026-12-05**, `unicard-mk3b` soukromé. Spolupracovníci (dva
+  kamarádi) mají dál zápis: osobní účet GitHubu nedovolí jen čtení.
 - 2026-12-05: **historie repa firmwaru přepsaná** (jména domácích sítí Wi-Fi pryč před zveřejněním): na jiném počítači
   `..\SAPI_DPI-firmware` znovu naklonovat, ne `git pull`. README firmwaru rozdělené do `docs/` (funkce, první
   spuštění, stavba, historie), na vzorové kartě ukázkový `/DPI/SECRET.INI` (MojeSit / MojeHeslo).
