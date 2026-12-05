@@ -184,4 +184,9 @@ a `DPI-1L.kicad_pcb`.
   `SAPI_DPI_partitions.uf2`, disk `RP2350` zůstane, pak firmware `.uf2` (zapsán do B, naběhl); další BOOTSEL a `picotool
   load -x -f` jdou do oddílu, ve kterém neběží. DPI-1 má taky čip RP2350 A2 (Martin), chyba E10 je tím pokrytá.
   Zbývá DPI-1L v rámu: převod na oddíly a regrese (Martin: později večer nebo 5. 12.).
+- 2026-12-05: DPI-1L v rámu (jako DPI-1: JPR-1V, RAM-1V, CGA-1V, AND-1V, ZRMD-1, MPH-1V), USB z Pico do PC (COM22
+  konzole, COM23 DSM-1V linka A = konzole CP/M). Převedená na oddíly přes BOOTSEL, regrese bez Wi-Fi (aktualizace ze
+  SD a z konzole, studený start, `bench check`, CP/M, `DPI INFO`), pak po síti (192.168.1.175, `dpi1l.local`;
+  domácí Wi-Fi doplnil Martin přes `sd pc`). Nové ve firmwaru: Wi-Fi `ssid` a `ssid0`–`ssid9`, BOM v INI,
+  `wifi add` / `wifi forget` jen na USB konzoli (heslo skrytě), ověřené na DPI-1L.
 - Push na GitHub jen na výslovný pokyn autora.
