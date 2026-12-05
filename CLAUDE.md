@@ -198,4 +198,6 @@ a `DPI-1L.kicad_pcb`.
   spuštění, stavba, historie), na vzorové kartě ukázkový `/DPI/SECRET.INI` (MojeSit / MojeHeslo).
 - 2026-12-05 večer: v rámu zase **DPI-1** (DPI-1L venku), převedená celá na 0.6.0 (firmware po síti, SD karta,
   RAM disk A:). Podrobně firmware `docs/mereni.md`.
+- 2026-12-05 pozdě večer: **firmware 0.6.1 vydaný** (oprava nahrávání přes web: náhodné 413 po ztraceném prvním paketu),
+  README DPI-1L odkazuje na poslední vydání (jména souborů bez čísla verze). DPI-1 v rámu běží s 0.6.1.
 - Push na GitHub jen na výslovný pokyn autora.

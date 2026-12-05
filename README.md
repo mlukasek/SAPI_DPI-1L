@@ -22,7 +22,7 @@ v patici (`python tools/render_card.py`, dělá i 3D náhledy v `docs/`). Pohled
 | | |
 |---|---|
 | Hardware | **rev 1.2** (2026-11-04, vyrobená, první kus **ověřený v SAPI-1 2026-11-18**): 4 vrstvy, microSD push-push, pull-down na /RES; signálové cesty a firmware stejné jako u rev 1.1. **Rev 1.1** je vyrobená (JLCPCB), osazená a **ověřená v SAPI-1** (2026-10-14 a 15): všechny signály, RDY (WAIT), přerušení, bus master, microSD |
-| Firmware | [SAPI_DPI-firmware](https://github.com/mlukasek/SAPI_DPI-firmware), společný s kartou [DPI-1](https://github.com/mlukasek/SAPI_DPI-1), verze **0.6.0** (2026-12-05, [vydání](https://github.com/mlukasek/SAPI_DPI-firmware/releases/tag/v0.6.0) s `.uf2`, tabulkou oddílů, vzorovou SD kartou a programy pro CP/M). Rev 1.2 nepotřebuje jiný firmware než rev 1.1. Emulace karet z obrazů na microSD (řadič disket RPD-1, PMD32-SD na DPP-1, IDE-1, sériové karty DSM-1 / DSM-1V a DSP-1 s kazetou, RAM disky ZRD-1V / ZRMD-1 a RMD-1, hodiny RTC 72421 a RTC-1, tiskárna), Repository API (Unicard) pro CP/M, Wi-Fi a síť, záloha fyzického RAM disku bus masterem, web, FTP, telnet a konzole na USB, aktualizace firmwaru po síti z webu. Podrobně v README firmwaru. |
+| Firmware | [SAPI_DPI-firmware](https://github.com/mlukasek/SAPI_DPI-firmware), společný s kartou [DPI-1](https://github.com/mlukasek/SAPI_DPI-1), verze **0.6.1** (2026-12-05, [vydání](https://github.com/mlukasek/SAPI_DPI-firmware/releases/tag/v0.6.1) s `.uf2`, tabulkou oddílů, vzorovou SD kartou a `DPI.COM` pro CP/M). Rev 1.2 nepotřebuje jiný firmware než rev 1.1. Emulace karet z obrazů na microSD (řadič disket RPD-1, PMD32-SD na DPP-1, IDE-1, sériové karty DSM-1 / DSM-1V a DSP-1 s kazetou, RAM disky ZRD-1V / ZRMD-1 a RMD-1, hodiny RTC 72421 a RTC-1, tiskárna), Repository API (Unicard) pro CP/M, Wi-Fi a síť, záloha fyzického RAM disku bus masterem, web, FTP, telnet a konzole na USB, aktualizace firmwaru po síti z webu. Podrobně v README firmwaru. |
 | Síťová hra | **síťový BomberNet** ([SAPI-BomberNet](https://github.com/mlukasek/SAPI-BomberNet)) hraje na SAPI s DPI-1L proti emulátoru SAPIemu přes relay `api.mzpico.com` (2026-10-16) |
 | Výrobní data | [production/](production/README.md): gerbery pro JLCPCB, BOM pro Mouser (XLSX a CSV), 3D model |
 
@@ -111,10 +111,10 @@ Mouser posílá zdarma většinu objednávek nad 1 800 Kč.
 2. Součástky podle oddílu [Součástky](#součástky) (XLSX pro Mouser). Osazení ručně, microSD jako první. Pico
    zatím mimo patici.
 3. Bez Pico zkontrolovat zkraty +5 V a +3,3 V proti GND.
-4. Pico jen na USB a mimo SAPI: z [vydání](https://github.com/mlukasek/SAPI_DPI-firmware/releases/tag/v0.6.0) nahrát napřed tabulku oddílů a pak firmware. Podržet BOOTSEL,
-   připojit USB a na disk `RP2350` přetáhnout `SAPI_DPI_partitions.uf2`; disk zůstane připojený, na něj pak
-   přetáhnout `SAPI_DPI-1L_v0.6.0.uf2`. Ověřit USB konzoli (`status`). Další verze firmwaru se nahrávají po síti
-   z webu DPI (Update firmware). Na microSD (FAT32 nebo exFAT) zkopírovat obsah `DPI_SD_DEMO-0.6.0.zip` z téhož
+4. Pico jen na USB a mimo SAPI: z [posledního vydání](https://github.com/mlukasek/SAPI_DPI-firmware/releases/latest) nahrát napřed tabulku oddílů a pak firmware.
+   Podržet BOOTSEL, připojit USB a na disk `RP2350` přetáhnout `SAPI_DPI_partitions.uf2`; disk zůstane připojený, na
+   něj pak přetáhnout `SAPI_DPI-1L_v….uf2`. Ověřit USB konzoli (`status`). Další verze firmwaru se nahrávají po síti
+   z webu DPI (Update firmware). Na microSD (FAT32 nebo exFAT) zkopírovat obsah `DPI_SD_DEMO-….zip` z téhož
    vydání. Wi-Fi: v konzoli na USB `wifi add` (návod v `README.TXT` na kartě).
 5. Do SAPI (vypnutého) zasunout s propojkami v BM. Firmware sběrnici nejdřív jen poslouchá, příkaz konzole `bus pins`
    (po `expert`) ukáže stav signálů, `status` přehled DPI a SAPI.
