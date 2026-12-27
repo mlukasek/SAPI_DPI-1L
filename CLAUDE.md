@@ -204,4 +204,7 @@ a `DPI-1L.kicad_pcb`.
   Zkontrolovat na GitHubu). Na DPI-1 v rámu běží, pro DPI-1L jen přeložený. Podrobně firmware `docs/mereni.md`.
 - 2026-12-27 večer: firmware po 0.6.2 (vysvětlivky k volbám linky, oprava prohlížeče obrazu ve Firefoxu) na DPI-1
   v rámu, **vydání 0.6.3 počká na pokyn** (Martin ještě zkouší a píše o kartě článek na blog).
+- 2026-12-27 pozdě večer: firmware po 0.6.2 na DPI-1 má navíc opravu Wi-Fi bez adresy z DHCP (týká se i DPI-1L, tam jen
+  přeložené), PNG z terminálu a opravu stránky Ladění. SD karta v DPI-1 má vadné místo, čeká na výměnu (firmware
+  `docs/mereni.md`).
 - Push na GitHub jen na výslovný pokyn autora.
