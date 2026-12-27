@@ -202,4 +202,6 @@ a `DPI-1L.kicad_pcb`.
   README DPI-1L odkazuje na poslední vydání (jména souborů bez čísla verze). DPI-1 v rámu běží s 0.6.1.
 - 2026-12-27: **firmware 0.6.2 vydaný** (web: oko u obrazů a disk IDE na stránce Disky a kazeta, adresáře CP/M slotů IDE,
   Zkontrolovat na GitHubu). Na DPI-1 v rámu běží, pro DPI-1L jen přeložený. Podrobně firmware `docs/mereni.md`.
+- 2026-12-27 večer: firmware po 0.6.2 (vysvětlivky k volbám linky, oprava prohlížeče obrazu ve Firefoxu) na DPI-1
+  v rámu, **vydání 0.6.3 počká na pokyn** (Martin ještě zkouší a píše o kartě článek na blog).
 - Push na GitHub jen na výslovný pokyn autora.
